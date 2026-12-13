@@ -1,6 +1,8 @@
 # Dexter Elixir fixture
 
-This repository is a fixed Phoenix API project for measuring Dexter indexing, navigation and editing. The initial snapshot uses the Dexter benchmark generator's application mode with seed 67 and 100,019 Elixir source files, plus four hand-written test files. The scaffold comes from Phoenix 1.8.3. The repository includes its own dependency lockfile.
+This is a synthetic Phoenix API corpus for benchmarking Dexter, other language servers, and the Elixir compiler at the scale of a large Elixir application.
+
+The initial snapshot used the Dexter benchmark generator's application mode with seed 67 and a target of 100,019 Elixir source files. The application features come from generator templates, the scaffold comes from Phoenix 1.8.3, and the sample records are synthetic. File, route, and test counts describe this fixture.
 
 ## Benchmarking
 
