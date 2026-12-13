@@ -1,0 +1,19 @@
+defprotocol Corpus.Reports.Inventory.QuoteChecker.Export do
+  @spec export(t(), map()) :: map()
+  def export(record, options)
+end
+
+defimpl Corpus.Reports.Inventory.QuoteChecker.Export, for: Corpus.Reports.Inventory.QuoteChecker.Schema do
+  def export(%{id: id, quote_key: key} = record, options) do
+    %{id: id, key: key}
+    |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
+  end
+end
+
+defimpl Corpus.Reports.Inventory.QuoteChecker.Export, for: List do
+  def export(records, options) do
+    for %{id: id} = record <- records, into: %{} do
+      {id, Corpus.Reports.Inventory.QuoteChecker.Export.export(record, options)}
+    end
+  end
+end
