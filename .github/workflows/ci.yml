@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Format and test on stock OTP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MIX_ENV: test
+      ERL_CRASH_DUMP_SECONDS: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          otp-version: '29.2'
+          elixir-version: '1.20.5'
+      - name: Check formatting across the full corpus
+        run: |
+          mix deps.get --check-locked
+          mix format --check-formatted --force
+      - name: Run the standalone navigation fixture
+        run: elixir benchmarks/module_scope.exs
+      - name: Build the v0 smoke project
+        run: python3 scripts/smoke_fixture.py "$RUNNER_TEMP/corpus-smoke"
+      - name: Compile and test the v0 smoke project with warnings as errors
+        working-directory: ${{ runner.temp }}/corpus-smoke
+        run: |
+          mix deps.get --check-locked
+          mix deps.compile
+          mix compile --warnings-as-errors
+          mix test --warnings-as-errors

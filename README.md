@@ -45,6 +45,38 @@ dexter references Corpus.Navigation.Dispatch.Preview submit
 
 Start go-to-definition or rename on the function name at either call. Definition should land on the same row's declaration. A rename preview should edit exactly the three sites on that row. Keep the line breaks before and after the dot when editing this file. They exercise two different ways a remote call can span lines.
 
-## Running Elixir tests
+## Compiling and testing the full corpus
 
-Use `mix deps.get` and `mix test` to build and run the application. Even an individual test path requires compiling the application's 80,000-plus library files. For a quicker smoke test, the Dexter generator can build a smaller project with the same templates.
+Full compilation deliberately requires a patched Erlang/OTP build with raised module and export table limits. The reference toolchain is Elixir 1.20.5 on patched OTP 29.2. The VM flags below are understood by that patch, not by stock OTP. Source-only indexing does not require the patch.
+
+```sh
+export ERL_FLAGS='+zmml 262144 +zmel 4194304'
+export MIX_ENV=test
+mix deps.get --check-locked
+mix deps.compile
+mix compile --warnings-as-errors
+mix test --warnings-as-errors
+```
+
+Dependency compilation is separate: locked third-party packages may emit warnings even when fixture compilation is clean. For a cold fixture compile benchmark, run `mix clean` after compiling the dependencies and time `mix compile --warnings-as-errors` separately from the tests. Record the revision, toolchain, VM flags, and Mix environment with results. Even running one test file requires compiling the full application first.
+
+## Smoke test and CI
+
+CI checks formatting across the entire corpus and runs the standalone navigation script. It also extracts the checked-in `/api/v0` router shard, its 64 features and tests, and the schemas those features reference. This smaller project runs on stock OTP and checks real HTTP routing, Ash ETS persistence, and the hand-written tests, but does not replace a full-scale compile and test run.
+
+To run the same application check locally with stock OTP 29.2 and Elixir 1.20.5, leave `ERL_FLAGS` unset and run:
+
+```sh
+smoke="$(mktemp -d)/corpus-smoke"
+python3 scripts/smoke_fixture.py "$smoke"
+cd "$smoke"
+export MIX_ENV=test
+mix deps.get --check-locked
+mix deps.compile
+mix compile --warnings-as-errors
+mix test --warnings-as-errors
+```
+
+## License
+
+The fixture is [MIT licensed](LICENSE). The [third-party notice](NOTICE) covers the Phoenix scaffold.
