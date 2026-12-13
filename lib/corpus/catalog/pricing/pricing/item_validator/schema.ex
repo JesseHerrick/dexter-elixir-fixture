@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Pricing.Pricing.ItemValidator.Schema do
   schema "catalogpricingpricing_item_validator" do
     field :item_key, :string
     field :priority, :integer, default: 2
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -22,8 +23,9 @@ defmodule Corpus.Catalog.Pricing.Pricing.ItemValidator.Schema do
     record
     |> cast(attrs, [:item_key, :priority])
     |> validate_required([:item_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

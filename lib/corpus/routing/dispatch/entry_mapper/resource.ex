@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Dispatch.EntryMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Dispatch.EntryMapper.Resource
   end
 end
 
 defmodule Corpus.Routing.Dispatch.EntryMapper.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Dispatch.EntryMapper.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Dispatch.EntryMapper.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Routing.Dispatch.EntryMapper.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

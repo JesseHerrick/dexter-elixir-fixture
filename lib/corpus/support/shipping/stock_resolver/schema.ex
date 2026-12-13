@@ -6,6 +6,7 @@ defmodule Corpus.Support.Shipping.StockResolver.Schema do
   schema "supportshipping_stock_resolver" do
     field :stock_key, :string
     field :priority, :integer, default: 3
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -23,8 +24,9 @@ defmodule Corpus.Support.Shipping.StockResolver.Schema do
     record
     |> cast(attrs, [:stock_key, :priority])
     |> validate_required([:stock_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

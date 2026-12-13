@@ -1,12 +1,15 @@
 defmodule Corpus.Returns.Events.ShipmentHandler.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.Events.ShipmentHandler.Resource
   end
 end
 
 defmodule Corpus.Returns.Events.ShipmentHandler.Resource do
-  use Ash.Resource, domain: Corpus.Returns.Events.ShipmentHandler.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Returns.Events.ShipmentHandler.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Returns.Events.ShipmentHandler.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,6 +1,12 @@
 defmodule Corpus.Support.Reports.Operations.Regional.Analytics.Regional.ItemMapper.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Support.Reports.Operations.Regional.Analytics.Regional.ItemMapper.{Batch, Context, Export, Schema}
+
+  alias Corpus.Support.Reports.Operations.Regional.Analytics.Regional.ItemMapper.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("item_key")

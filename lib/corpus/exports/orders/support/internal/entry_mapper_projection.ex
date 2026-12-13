@@ -3,7 +3,8 @@ defprotocol Corpus.Orders.Support.Internal.EntryMapper.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Orders.Support.Internal.EntryMapper.Export, for: Corpus.Orders.Support.Internal.EntryMapper.Schema do
+defimpl Corpus.Orders.Support.Internal.EntryMapper.Export,
+  for: Corpus.Orders.Support.Internal.EntryMapper.Schema do
   def export(%{id: id, entry_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

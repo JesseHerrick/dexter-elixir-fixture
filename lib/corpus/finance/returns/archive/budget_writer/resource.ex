@@ -1,12 +1,15 @@
 defmodule Corpus.Finance.Returns.Archive.BudgetWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Finance.Returns.Archive.BudgetWriter.Resource
   end
 end
 
 defmodule Corpus.Finance.Returns.Archive.BudgetWriter.Resource do
-  use Ash.Resource, domain: Corpus.Finance.Returns.Archive.BudgetWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Finance.Returns.Archive.BudgetWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Finance.Returns.Archive.BudgetWriter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

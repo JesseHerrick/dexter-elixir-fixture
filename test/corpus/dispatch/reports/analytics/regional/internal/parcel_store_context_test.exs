@@ -1,6 +1,12 @@
 defmodule Corpus.Dispatch.Reports.Analytics.Regional.Internal.ParcelStore.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Dispatch.Reports.Analytics.Regional.Internal.ParcelStore.{Batch, Context, Export, Schema}
+
+  alias Corpus.Dispatch.Reports.Analytics.Regional.Internal.ParcelStore.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("parcel_key")

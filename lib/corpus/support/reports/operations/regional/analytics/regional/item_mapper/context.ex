@@ -1,6 +1,10 @@
 defmodule Corpus.Support.Reports.Operations.Regional.Analytics.Regional.ItemMapper.Context do
   use Corpus.Support.Reports.Operations.Regional.Analytics.Regional.ItemMapper.Tagged, tag: :draft
-  alias Corpus.Support.Reports.Operations.Regional.Analytics.Regional.ItemMapper.{Resource, Schema}
+
+  alias Corpus.Support.Reports.Operations.Regional.Analytics.Regional.ItemMapper.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_item_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -12,8 +16,10 @@ defmodule Corpus.Support.Reports.Operations.Regional.Analytics.Regional.ItemMapp
     for {key, {:ok, value}} <- [
           {:route_hint, fetch_route_hint(record)},
           {:record_hint, fetch_record_hint(record)},
-          {:ticket_hint, fetch_ticket_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:ticket_hint, fetch_ticket_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +27,8 @@ defmodule Corpus.Support.Reports.Operations.Regional.Analytics.Regional.ItemMapp
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.item_key) do
           {:ok, tagged(result)}
         end

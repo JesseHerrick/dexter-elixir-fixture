@@ -11,8 +11,16 @@ defmodule Corpus.Inventory.Catalog.Analytics.BudgetMapper.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:shipment_hint, :route_hint, :claim_hint, :record_hint, :item_hint, :address_hint, ] do
+      for field <- [
+            :shipment_hint,
+            :route_hint,
+            :claim_hint,
+            :record_hint,
+            :item_hint,
+            :address_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

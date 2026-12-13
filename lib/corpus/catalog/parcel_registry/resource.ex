@@ -1,5 +1,6 @@
 defmodule Corpus.Catalog.ParcelRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.ParcelRegistry.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Catalog.ParcelRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

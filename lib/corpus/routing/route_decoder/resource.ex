@@ -1,5 +1,6 @@
 defmodule Corpus.Routing.RouteDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.RouteDecoder.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Routing.RouteDecoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

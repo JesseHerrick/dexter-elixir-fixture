@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Inventory.StockCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Inventory.StockCache.Resource
   end
 end
 
 defmodule Corpus.Shipping.Inventory.StockCache.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Inventory.StockCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Inventory.StockCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Shipping.Inventory.StockCache.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

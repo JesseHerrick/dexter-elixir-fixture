@@ -13,8 +13,10 @@ defmodule Corpus.Catalog.Orders.Reports.Internal.InvoiceStore.Context do
           {:claim_hint, fetch_claim_hint(record)},
           {:route_hint, fetch_route_hint(record)},
           {:entry_hint, fetch_entry_hint(record)},
-          {:parcel_hint, fetch_parcel_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:parcel_hint, fetch_parcel_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Catalog.Orders.Reports.Internal.InvoiceStore.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.invoice_key) do
           {:ok, tagged(result)}
         end

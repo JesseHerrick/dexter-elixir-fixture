@@ -3,7 +3,8 @@ defprotocol Corpus.Support.Ledger.TicketMapper.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Support.Ledger.TicketMapper.Export, for: Corpus.Support.Ledger.TicketMapper.Schema do
+defimpl Corpus.Support.Ledger.TicketMapper.Export,
+  for: Corpus.Support.Ledger.TicketMapper.Schema do
   def export(%{id: id, ticket_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

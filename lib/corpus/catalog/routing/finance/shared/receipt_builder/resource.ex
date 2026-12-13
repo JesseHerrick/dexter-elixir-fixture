@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Routing.Finance.Shared.ReceiptBuilder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Routing.Finance.Shared.ReceiptBuilder.Resource
   end
 end
 
 defmodule Corpus.Catalog.Routing.Finance.Shared.ReceiptBuilder.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Routing.Finance.Shared.ReceiptBuilder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Routing.Finance.Shared.ReceiptBuilder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Catalog.Routing.Finance.Shared.ReceiptBuilder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

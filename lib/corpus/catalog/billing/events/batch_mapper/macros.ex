@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Billing.Events.BatchMapper.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:quote_hint, :order_hint, :route_hint, :batch_hint, :account_hint, :entry_hint, ] do
+      for field <- [
+            :quote_hint,
+            :order_hint,
+            :route_hint,
+            :batch_hint,
+            :account_hint,
+            :entry_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

@@ -1,12 +1,15 @@
 defmodule Corpus.Reports.Payments.QuoteCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Payments.QuoteCache.Resource
   end
 end
 
 defmodule Corpus.Reports.Payments.QuoteCache.Resource do
-  use Ash.Resource, domain: Corpus.Reports.Payments.QuoteCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Reports.Payments.QuoteCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Reports.Payments.QuoteCache.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

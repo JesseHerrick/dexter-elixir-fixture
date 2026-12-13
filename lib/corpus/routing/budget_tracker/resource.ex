@@ -1,5 +1,6 @@
 defmodule Corpus.Routing.BudgetTracker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.BudgetTracker.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Routing.BudgetTracker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

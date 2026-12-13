@@ -12,8 +12,10 @@ defmodule Corpus.Events.Support.OrderFilter.Context do
     for {key, {:ok, value}} <- [
           {:record_hint, fetch_record_hint(record)},
           {:order_hint, fetch_order_hint(record)},
-          {:claim_hint, fetch_claim_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:claim_hint, fetch_claim_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +23,8 @@ defmodule Corpus.Events.Support.OrderFilter.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.order_key) do
           {:ok, tagged(result)}
         end

@@ -3,7 +3,8 @@ defprotocol Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Export 
   def export(record, options)
 end
 
-defimpl Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Export, for: Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Schema do
+defimpl Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Export,
+  for: Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Export.export(record, options)}
+      {id,
+       Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Export.export(record, options)}
     end
   end
 end

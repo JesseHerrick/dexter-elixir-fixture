@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Support.Archive.CreditRouter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Support.Archive.CreditRouter.Export, for: Corpus.Ledger.Support.Archive.CreditRouter.Schema do
+defimpl Corpus.Ledger.Support.Archive.CreditRouter.Export,
+  for: Corpus.Ledger.Support.Archive.CreditRouter.Schema do
   def export(%{id: id, credit_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

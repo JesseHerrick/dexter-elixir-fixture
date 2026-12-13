@@ -1,5 +1,6 @@
 defmodule Corpus.Inventory.AddressWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.AddressWriter.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Inventory.AddressWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

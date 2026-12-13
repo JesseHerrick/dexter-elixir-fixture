@@ -1,5 +1,6 @@
 defmodule Corpus.Reports.ChargeReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.ChargeReader.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Reports.ChargeReader.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

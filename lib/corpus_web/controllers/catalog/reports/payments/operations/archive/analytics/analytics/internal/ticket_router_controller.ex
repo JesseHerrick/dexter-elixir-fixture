@@ -1,5 +1,6 @@
 defmodule CorpusWeb.Catalog.Reports.Payments.Operations.Archive.Analytics.Analytics.Internal.TicketRouter.Controller do
   use CorpusWeb, :controller
+
   alias Corpus.Catalog.Reports.Payments.Operations.Archive.Analytics.Analytics.Internal.TicketRouter.Context
 
   def show(conn, %{"key" => key}) do
@@ -11,8 +12,11 @@ defmodule CorpusWeb.Catalog.Reports.Payments.Operations.Archive.Analytics.Analyt
 
   def create(conn, attrs) do
     case Context.submit(attrs) do
-      {:ok, {_tag, %{id: id}}} -> conn |> put_status(:created) |> json(%{id: id})
-      {:error, _} -> conn |> put_status(:unprocessable_entity) |> json(%{error: "invalid ticket_key"})
+      {:ok, {_tag, %{id: id}}} ->
+        conn |> put_status(:created) |> json(%{id: id})
+
+      {:error, _} ->
+        conn |> put_status(:unprocessable_entity) |> json(%{error: "invalid ticket_key"})
     end
   end
 end

@@ -12,8 +12,10 @@ defmodule Corpus.Ledger.Dispatch.CartRegistry.Context do
     for {key, {:ok, value}} <- [
           {:parcel_hint, fetch_parcel_hint(record)},
           {:route_hint, fetch_route_hint(record)},
-          {:credit_hint, fetch_credit_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:credit_hint, fetch_credit_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +23,8 @@ defmodule Corpus.Ledger.Dispatch.CartRegistry.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.cart_key) do
           {:ok, tagged(result)}
         end

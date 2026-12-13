@@ -1,6 +1,9 @@
 defmodule Corpus.Pricing.Billing.ChargeTracker.Batch do
   alias Corpus.Pricing.Billing.ChargeTracker.Schema
-  alias Corpus.Catalog.Reports.Payments.Operations.Archive.Analytics.Analytics.Internal.TicketRouter.Schema, as: Peer
+
+  alias Corpus.Catalog.Reports.Payments.Operations.Archive.Analytics.Analytics.Internal.TicketRouter.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

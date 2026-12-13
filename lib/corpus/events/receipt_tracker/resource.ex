@@ -1,5 +1,6 @@
 defmodule Corpus.Events.ReceiptTracker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.ReceiptTracker.Resource
   end
@@ -23,7 +24,6 @@ defmodule Corpus.Events.ReceiptTracker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

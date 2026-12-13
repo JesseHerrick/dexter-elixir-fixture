@@ -3,7 +3,8 @@ defprotocol Corpus.Finance.Inventory.BudgetEncoder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Finance.Inventory.BudgetEncoder.Export, for: Corpus.Finance.Inventory.BudgetEncoder.Schema do
+defimpl Corpus.Finance.Inventory.BudgetEncoder.Export,
+  for: Corpus.Finance.Inventory.BudgetEncoder.Schema do
   def export(%{id: id, budget_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

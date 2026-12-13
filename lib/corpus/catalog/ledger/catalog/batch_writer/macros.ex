@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Ledger.Catalog.BatchWriter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:credit_hint, :shipment_hint, :address_hint, :charge_hint, :record_hint, ] do
+      for field <- [:credit_hint, :shipment_hint, :address_hint, :charge_hint, :record_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

@@ -11,8 +11,16 @@ defmodule Corpus.Inventory.Events.AddressEncoder.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:shipment_hint, :parcel_hint, :item_hint, :claim_hint, :address_hint, :entry_hint, ] do
+      for field <- [
+            :shipment_hint,
+            :parcel_hint,
+            :item_hint,
+            :claim_hint,
+            :address_hint,
+            :entry_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

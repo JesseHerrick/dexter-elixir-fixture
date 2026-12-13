@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Orders.Pricing.AddressRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Orders.Pricing.AddressRegistry.Resource
   end
 end
 
 defmodule Corpus.Catalog.Orders.Pricing.AddressRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Orders.Pricing.AddressRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Orders.Pricing.AddressRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Catalog.Orders.Pricing.AddressRegistry.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,12 +1,15 @@
 defmodule Corpus.Orders.Reports.Analytics.Operations.Archive.ShipmentRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Reports.Analytics.Operations.Archive.ShipmentRegistry.Resource
   end
 end
 
 defmodule Corpus.Orders.Reports.Analytics.Operations.Archive.ShipmentRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Orders.Reports.Analytics.Operations.Archive.ShipmentRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Orders.Reports.Analytics.Operations.Archive.ShipmentRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Orders.Reports.Analytics.Operations.Archive.ShipmentRegistry.Re
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

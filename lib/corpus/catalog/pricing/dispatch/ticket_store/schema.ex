@@ -21,7 +21,6 @@ defmodule Corpus.Catalog.Pricing.Dispatch.TicketStore.Schema do
     |> cast(attrs, [:ticket_key, :priority])
     |> validate_required([:ticket_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

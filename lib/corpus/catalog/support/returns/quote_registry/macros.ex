@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Support.Returns.QuoteRegistry.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:record_hint, :address_hint, :route_hint, :order_hint, :account_hint, :parcel_hint, ] do
+      for field <- [
+            :record_hint,
+            :address_hint,
+            :route_hint,
+            :order_hint,
+            :account_hint,
+            :parcel_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

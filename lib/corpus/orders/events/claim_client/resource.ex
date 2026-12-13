@@ -1,5 +1,6 @@
 defmodule Corpus.Orders.Events.ClaimClient.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Events.ClaimClient.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Orders.Events.ClaimClient.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

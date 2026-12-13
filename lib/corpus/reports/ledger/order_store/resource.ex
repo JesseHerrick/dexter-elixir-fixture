@@ -1,5 +1,6 @@
 defmodule Corpus.Reports.Ledger.OrderStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Ledger.OrderStore.Resource
   end
@@ -27,7 +28,6 @@ defmodule Corpus.Reports.Ledger.OrderStore.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

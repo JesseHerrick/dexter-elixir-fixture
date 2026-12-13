@@ -11,8 +11,9 @@ defmodule Corpus.Finance.Inventory.Shared.ItemFilter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:entry_hint, :claim_hint, :cart_hint, :stock_hint, ] do
+      for field <- [:entry_hint, :claim_hint, :cart_hint, :stock_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

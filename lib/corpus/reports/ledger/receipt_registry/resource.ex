@@ -1,12 +1,15 @@
 defmodule Corpus.Reports.Ledger.ReceiptRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Ledger.ReceiptRegistry.Resource
   end
 end
 
 defmodule Corpus.Reports.Ledger.ReceiptRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Reports.Ledger.ReceiptRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Reports.Ledger.ReceiptRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Reports.Ledger.ReceiptRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -11,8 +11,16 @@ defmodule Corpus.Shipping.Catalog.TicketHandler.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:receipt_hint, :item_hint, :invoice_hint, :account_hint, :ticket_hint, :batch_hint, ] do
+      for field <- [
+            :receipt_hint,
+            :item_hint,
+            :invoice_hint,
+            :account_hint,
+            :ticket_hint,
+            :batch_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

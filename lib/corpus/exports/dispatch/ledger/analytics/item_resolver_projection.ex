@@ -3,7 +3,8 @@ defprotocol Corpus.Dispatch.Ledger.Analytics.ItemResolver.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Dispatch.Ledger.Analytics.ItemResolver.Export, for: Corpus.Dispatch.Ledger.Analytics.ItemResolver.Schema do
+defimpl Corpus.Dispatch.Ledger.Analytics.ItemResolver.Export,
+  for: Corpus.Dispatch.Ledger.Analytics.ItemResolver.Schema do
   def export(%{id: id, item_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

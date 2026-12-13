@@ -1,12 +1,15 @@
 defmodule Corpus.Finance.Sales.InvoiceWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Finance.Sales.InvoiceWriter.Resource
   end
 end
 
 defmodule Corpus.Finance.Sales.InvoiceWriter.Resource do
-  use Ash.Resource, domain: Corpus.Finance.Sales.InvoiceWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Finance.Sales.InvoiceWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Finance.Sales.InvoiceWriter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

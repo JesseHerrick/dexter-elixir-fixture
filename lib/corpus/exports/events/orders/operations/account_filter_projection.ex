@@ -3,7 +3,8 @@ defprotocol Corpus.Events.Orders.Operations.AccountFilter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Events.Orders.Operations.AccountFilter.Export, for: Corpus.Events.Orders.Operations.AccountFilter.Schema do
+defimpl Corpus.Events.Orders.Operations.AccountFilter.Export,
+  for: Corpus.Events.Orders.Operations.AccountFilter.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

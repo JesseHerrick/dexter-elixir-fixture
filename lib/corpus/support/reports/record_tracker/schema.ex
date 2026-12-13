@@ -6,6 +6,7 @@ defmodule Corpus.Support.Reports.RecordTracker.Schema do
   schema "supportreports_record_tracker" do
     field :record_key, :string
     field :priority, :integer, default: 18
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -19,8 +20,9 @@ defmodule Corpus.Support.Reports.RecordTracker.Schema do
     record
     |> cast(attrs, [:record_key, :priority])
     |> validate_required([:record_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

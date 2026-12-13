@@ -1,12 +1,15 @@
 defmodule Corpus.Ledger.Catalog.Operations.Archive.OrderFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Ledger.Catalog.Operations.Archive.OrderFormatter.Resource
   end
 end
 
 defmodule Corpus.Ledger.Catalog.Operations.Archive.OrderFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Ledger.Catalog.Operations.Archive.OrderFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Ledger.Catalog.Operations.Archive.OrderFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Ledger.Catalog.Operations.Archive.OrderFormatter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

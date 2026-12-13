@@ -1,5 +1,6 @@
 defmodule Corpus.Pricing.CreditChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.CreditChecker.Resource
   end
@@ -23,7 +24,6 @@ defmodule Corpus.Pricing.CreditChecker.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

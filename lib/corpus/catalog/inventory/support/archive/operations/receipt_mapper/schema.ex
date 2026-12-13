@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Inventory.Support.Archive.Operations.ReceiptMapper.Sche
   schema "cataloginventorysupport_receipt_mapper" do
     field :receipt_key, :string
     field :priority, :integer, default: 13
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -22,8 +23,9 @@ defmodule Corpus.Catalog.Inventory.Support.Archive.Operations.ReceiptMapper.Sche
     record
     |> cast(attrs, [:receipt_key, :priority])
     |> validate_required([:receipt_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

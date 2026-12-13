@@ -1,12 +1,15 @@
 defmodule Corpus.Events.Returns.AccountBuilder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.Returns.AccountBuilder.Resource
   end
 end
 
 defmodule Corpus.Events.Returns.AccountBuilder.Resource do
-  use Ash.Resource, domain: Corpus.Events.Returns.AccountBuilder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Events.Returns.AccountBuilder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Events.Returns.AccountBuilder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

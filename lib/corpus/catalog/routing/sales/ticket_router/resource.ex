@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Routing.Sales.TicketRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Routing.Sales.TicketRouter.Resource
   end
 end
 
 defmodule Corpus.Catalog.Routing.Sales.TicketRouter.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Routing.Sales.TicketRouter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Routing.Sales.TicketRouter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Catalog.Routing.Sales.TicketRouter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

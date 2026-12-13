@@ -1,12 +1,15 @@
 defmodule Corpus.Finance.Inventory.Internal.AccountClient.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Finance.Inventory.Internal.AccountClient.Resource
   end
 end
 
 defmodule Corpus.Finance.Inventory.Internal.AccountClient.Resource do
-  use Ash.Resource, domain: Corpus.Finance.Inventory.Internal.AccountClient.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Finance.Inventory.Internal.AccountClient.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Finance.Inventory.Internal.AccountClient.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

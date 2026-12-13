@@ -6,6 +6,7 @@ defmodule Corpus.Ledger.Dispatch.ClaimReader.Schema do
   schema "ledgerdispatch_claim_reader" do
     field :claim_key, :string
     field :priority, :integer, default: 12
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Ledger.Dispatch.ClaimReader.Schema do
     record
     |> cast(attrs, [:claim_key, :priority])
     |> validate_required([:claim_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

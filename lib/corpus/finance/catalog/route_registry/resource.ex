@@ -1,12 +1,15 @@
 defmodule Corpus.Finance.Catalog.RouteRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Finance.Catalog.RouteRegistry.Resource
   end
 end
 
 defmodule Corpus.Finance.Catalog.RouteRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Finance.Catalog.RouteRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Finance.Catalog.RouteRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Finance.Catalog.RouteRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

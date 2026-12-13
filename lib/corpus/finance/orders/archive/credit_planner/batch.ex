@@ -1,6 +1,9 @@
 defmodule Corpus.Finance.Orders.Archive.CreditPlanner.Batch do
   alias Corpus.Finance.Orders.Archive.CreditPlanner.Schema
-  alias Corpus.Catalog.Reports.Pricing.Archive.Operations.Operations.Operations.CartHandler.Schema, as: Peer
+
+  alias Corpus.Catalog.Reports.Pricing.Archive.Operations.Operations.Operations.CartHandler.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

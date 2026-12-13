@@ -11,8 +11,16 @@ defmodule Corpus.Routing.Orders.ParcelAdapter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:receipt_hint, :address_hint, :claim_hint, :stock_hint, :item_hint, :record_hint, ] do
+      for field <- [
+            :receipt_hint,
+            :address_hint,
+            :claim_hint,
+            :stock_hint,
+            :item_hint,
+            :record_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

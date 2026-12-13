@@ -3,7 +3,8 @@ defprotocol Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Export d
   def export(record, options)
 end
 
-defimpl Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Export, for: Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Schema do
+defimpl Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Export,
+  for: Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Schema do
   def export(%{id: id, record_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Export.export(record, options)}
+      {id,
+       Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Export.export(record, options)}
     end
   end
 end

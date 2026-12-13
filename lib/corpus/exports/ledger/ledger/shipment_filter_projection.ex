@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Ledger.ShipmentFilter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Ledger.ShipmentFilter.Export, for: Corpus.Ledger.Ledger.ShipmentFilter.Schema do
+defimpl Corpus.Ledger.Ledger.ShipmentFilter.Export,
+  for: Corpus.Ledger.Ledger.ShipmentFilter.Schema do
   def export(%{id: id, shipment_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

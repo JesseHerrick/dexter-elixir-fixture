@@ -3,7 +3,8 @@ defprotocol Corpus.Dispatch.Events.ChargeBuilder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Dispatch.Events.ChargeBuilder.Export, for: Corpus.Dispatch.Events.ChargeBuilder.Schema do
+defimpl Corpus.Dispatch.Events.ChargeBuilder.Export,
+  for: Corpus.Dispatch.Events.ChargeBuilder.Schema do
   def export(%{id: id, charge_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

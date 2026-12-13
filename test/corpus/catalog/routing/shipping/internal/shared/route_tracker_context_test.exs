@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Routing.Shipping.Internal.Shared.RouteTracker.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Routing.Shipping.Internal.Shared.RouteTracker.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Routing.Shipping.Internal.Shared.RouteTracker.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("route_key")

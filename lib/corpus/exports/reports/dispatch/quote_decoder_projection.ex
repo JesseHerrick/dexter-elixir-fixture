@@ -3,7 +3,8 @@ defprotocol Corpus.Reports.Dispatch.QuoteDecoder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Reports.Dispatch.QuoteDecoder.Export, for: Corpus.Reports.Dispatch.QuoteDecoder.Schema do
+defimpl Corpus.Reports.Dispatch.QuoteDecoder.Export,
+  for: Corpus.Reports.Dispatch.QuoteDecoder.Schema do
   def export(%{id: id, quote_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Resource
   end
 end
 
 defmodule Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Resource 
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.Events.RouteReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Events.RouteReader.Resource
   end
@@ -23,7 +24,6 @@ defmodule Corpus.Sales.Events.RouteReader.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

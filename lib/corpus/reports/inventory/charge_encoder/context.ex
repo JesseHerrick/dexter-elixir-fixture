@@ -11,8 +11,10 @@ defmodule Corpus.Reports.Inventory.ChargeEncoder.Context do
   def hints(record) do
     for {key, {:ok, value}} <- [
           {:shipment_hint, fetch_shipment_hint(record)},
-          {:stock_hint, fetch_stock_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:stock_hint, fetch_stock_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -20,7 +22,8 @@ defmodule Corpus.Reports.Inventory.ChargeEncoder.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.charge_key) do
           {:ok, tagged(result)}
         end

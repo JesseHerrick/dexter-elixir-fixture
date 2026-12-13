@@ -1,6 +1,12 @@
 defmodule Corpus.Dispatch.Reports.Operations.Regional.RouteValidator.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Dispatch.Reports.Operations.Regional.RouteValidator.{Batch, Context, Export, Schema}
+
+  alias Corpus.Dispatch.Reports.Operations.Regional.RouteValidator.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("route_key")

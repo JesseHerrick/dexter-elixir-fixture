@@ -14,8 +14,10 @@ defmodule Corpus.Reports.Pricing.ClaimBuilder.Context do
           {:item_hint, fetch_item_hint(record)},
           {:credit_hint, fetch_credit_hint(record)},
           {:quote_hint, fetch_quote_hint(record)},
-          {:account_hint, fetch_account_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:account_hint, fetch_account_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -23,7 +25,8 @@ defmodule Corpus.Reports.Pricing.ClaimBuilder.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.claim_key) do
           {:ok, tagged(result)}
         end

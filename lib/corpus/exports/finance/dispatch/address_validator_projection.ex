@@ -3,7 +3,8 @@ defprotocol Corpus.Finance.Dispatch.AddressValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Finance.Dispatch.AddressValidator.Export, for: Corpus.Finance.Dispatch.AddressValidator.Schema do
+defimpl Corpus.Finance.Dispatch.AddressValidator.Export,
+  for: Corpus.Finance.Dispatch.AddressValidator.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -11,8 +11,11 @@ defmodule CorpusWeb.Inventory.Ledger.Operations.Archive.Analytics.Internal.Charg
 
   def create(conn, attrs) do
     case Context.submit(attrs) do
-      {:ok, {_tag, %{id: id}}} -> conn |> put_status(:created) |> json(%{id: id})
-      {:error, _} -> conn |> put_status(:unprocessable_entity) |> json(%{error: "invalid charge_key"})
+      {:ok, {_tag, %{id: id}}} ->
+        conn |> put_status(:created) |> json(%{id: id})
+
+      {:error, _} ->
+        conn |> put_status(:unprocessable_entity) |> json(%{error: "invalid charge_key"})
     end
   end
 end

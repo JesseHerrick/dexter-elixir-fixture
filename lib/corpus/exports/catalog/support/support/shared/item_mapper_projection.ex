@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Support.Support.Shared.ItemMapper.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Support.Support.Shared.ItemMapper.Export, for: Corpus.Catalog.Support.Support.Shared.ItemMapper.Schema do
+defimpl Corpus.Catalog.Support.Support.Shared.ItemMapper.Export,
+  for: Corpus.Catalog.Support.Support.Shared.ItemMapper.Schema do
   def export(%{id: id, item_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

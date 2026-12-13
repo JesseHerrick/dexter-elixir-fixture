@@ -1,12 +1,15 @@
 defmodule Corpus.Returns.Support.Archive.Archive.OrderWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.Support.Archive.Archive.OrderWriter.Resource
   end
 end
 
 defmodule Corpus.Returns.Support.Archive.Archive.OrderWriter.Resource do
-  use Ash.Resource, domain: Corpus.Returns.Support.Archive.Archive.OrderWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Returns.Support.Archive.Archive.OrderWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Returns.Support.Archive.Archive.OrderWriter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

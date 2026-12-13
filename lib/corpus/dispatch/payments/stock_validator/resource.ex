@@ -1,12 +1,15 @@
 defmodule Corpus.Dispatch.Payments.StockValidator.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.Payments.StockValidator.Resource
   end
 end
 
 defmodule Corpus.Dispatch.Payments.StockValidator.Resource do
-  use Ash.Resource, domain: Corpus.Dispatch.Payments.StockValidator.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Dispatch.Payments.StockValidator.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Dispatch.Payments.StockValidator.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

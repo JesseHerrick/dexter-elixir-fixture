@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Ledger.Catalog.OrderPlanner.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:record_hint, :receipt_hint, :item_hint, :credit_hint, :account_hint, :order_hint, ] do
+      for field <- [
+            :record_hint,
+            :receipt_hint,
+            :item_hint,
+            :credit_hint,
+            :account_hint,
+            :order_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

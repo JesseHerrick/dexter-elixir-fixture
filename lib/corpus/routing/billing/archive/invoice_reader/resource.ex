@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Billing.Archive.InvoiceReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Billing.Archive.InvoiceReader.Resource
   end
 end
 
 defmodule Corpus.Routing.Billing.Archive.InvoiceReader.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Billing.Archive.InvoiceReader.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Billing.Archive.InvoiceReader.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Routing.Billing.Archive.InvoiceReader.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

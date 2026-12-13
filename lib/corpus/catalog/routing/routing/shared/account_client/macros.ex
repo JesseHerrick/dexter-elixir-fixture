@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Routing.Routing.Shared.AccountClient.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:ticket_hint, ] do
+      for field <- [:ticket_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

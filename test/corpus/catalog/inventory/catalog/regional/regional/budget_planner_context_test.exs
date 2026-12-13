@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Inventory.Catalog.Regional.Regional.BudgetPlanner.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Inventory.Catalog.Regional.Regional.BudgetPlanner.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Inventory.Catalog.Regional.Regional.BudgetPlanner.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("budget_key")

@@ -6,6 +6,7 @@ defmodule Corpus.Inventory.Routing.Analytics.RouteBuilder.Schema do
   schema "inventoryrouting_route_builder" do
     field :route_key, :string
     field :priority, :integer, default: 7
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Inventory.Routing.Analytics.RouteBuilder.Schema do
     record
     |> cast(attrs, [:route_key, :priority])
     |> validate_required([:route_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

@@ -1,5 +1,6 @@
 defmodule Corpus.Reports.EntryBuilder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.EntryBuilder.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Reports.EntryBuilder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

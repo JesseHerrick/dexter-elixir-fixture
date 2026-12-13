@@ -11,8 +11,9 @@ defmodule Corpus.Finance.Payments.OrderRouter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:address_hint, :order_hint, :shipment_hint, :ticket_hint, :budget_hint, ] do
+      for field <- [:address_hint, :order_hint, :shipment_hint, :ticket_hint, :budget_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

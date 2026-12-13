@@ -6,6 +6,7 @@ defmodule Corpus.Billing.Finance.ParcelChecker.Schema do
   schema "billingfinance_parcel_checker" do
     field :parcel_key, :string
     field :priority, :integer, default: 3
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -19,8 +20,9 @@ defmodule Corpus.Billing.Finance.ParcelChecker.Schema do
     record
     |> cast(attrs, [:parcel_key, :priority])
     |> validate_required([:parcel_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

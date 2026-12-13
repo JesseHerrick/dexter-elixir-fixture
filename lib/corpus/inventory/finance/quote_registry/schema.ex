@@ -6,6 +6,7 @@ defmodule Corpus.Inventory.Finance.QuoteRegistry.Schema do
   schema "inventoryfinance_quote_registry" do
     field :quote_key, :string
     field :priority, :integer, default: 7
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Inventory.Finance.QuoteRegistry.Schema do
     record
     |> cast(attrs, [:quote_key, :priority])
     |> validate_required([:quote_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

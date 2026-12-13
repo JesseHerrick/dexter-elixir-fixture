@@ -1,5 +1,6 @@
 defmodule Corpus.Shipping.RecordTracker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.RecordTracker.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Shipping.RecordTracker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

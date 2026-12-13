@@ -13,8 +13,10 @@ defmodule Corpus.Ledger.Sales.ClaimBuilder.Context do
           {:parcel_hint, fetch_parcel_hint(record)},
           {:shipment_hint, fetch_shipment_hint(record)},
           {:entry_hint, fetch_entry_hint(record)},
-          {:cart_hint, fetch_cart_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:cart_hint, fetch_cart_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Ledger.Sales.ClaimBuilder.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.claim_key) do
           {:ok, tagged(result)}
         end

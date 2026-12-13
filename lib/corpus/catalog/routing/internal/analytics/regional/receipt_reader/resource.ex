@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Routing.Internal.Analytics.Regional.ReceiptReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Routing.Internal.Analytics.Regional.ReceiptReader.Resource
   end
 end
 
 defmodule Corpus.Catalog.Routing.Internal.Analytics.Regional.ReceiptReader.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Routing.Internal.Analytics.Regional.ReceiptReader.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Routing.Internal.Analytics.Regional.ReceiptReader.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Catalog.Routing.Internal.Analytics.Regional.ReceiptReader.Resou
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

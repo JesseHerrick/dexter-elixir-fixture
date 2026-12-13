@@ -12,8 +12,10 @@ defmodule Corpus.Catalog.Billing.Inventory.Shared.TicketRouter.Context do
     for {key, {:ok, value}} <- [
           {:shipment_hint, fetch_shipment_hint(record)},
           {:item_hint, fetch_item_hint(record)},
-          {:address_hint, fetch_address_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:address_hint, fetch_address_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +23,8 @@ defmodule Corpus.Catalog.Billing.Inventory.Shared.TicketRouter.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.ticket_key) do
           {:ok, tagged(result)}
         end

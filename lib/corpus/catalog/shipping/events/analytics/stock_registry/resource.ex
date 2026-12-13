@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Shipping.Events.Analytics.StockRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Shipping.Events.Analytics.StockRegistry.Resource
   end
 end
 
 defmodule Corpus.Catalog.Shipping.Events.Analytics.StockRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Shipping.Events.Analytics.StockRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Shipping.Events.Analytics.StockRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Catalog.Shipping.Events.Analytics.StockRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

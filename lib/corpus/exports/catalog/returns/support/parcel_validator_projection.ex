@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Returns.Support.ParcelValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Returns.Support.ParcelValidator.Export, for: Corpus.Catalog.Returns.Support.ParcelValidator.Schema do
+defimpl Corpus.Catalog.Returns.Support.ParcelValidator.Export,
+  for: Corpus.Catalog.Returns.Support.ParcelValidator.Schema do
   def export(%{id: id, parcel_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

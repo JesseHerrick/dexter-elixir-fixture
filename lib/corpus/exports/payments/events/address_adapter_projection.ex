@@ -3,7 +3,8 @@ defprotocol Corpus.Payments.Events.AddressAdapter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Payments.Events.AddressAdapter.Export, for: Corpus.Payments.Events.AddressAdapter.Schema do
+defimpl Corpus.Payments.Events.AddressAdapter.Export,
+  for: Corpus.Payments.Events.AddressAdapter.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -11,8 +11,16 @@ defmodule Corpus.Payments.Payments.BatchResolver.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:address_hint, :invoice_hint, :budget_hint, :route_hint, :order_hint, :record_hint, ] do
+      for field <- [
+            :address_hint,
+            :invoice_hint,
+            :budget_hint,
+            :route_hint,
+            :order_hint,
+            :record_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

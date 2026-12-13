@@ -1,12 +1,15 @@
 defmodule Corpus.Orders.Billing.BatchChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Billing.BatchChecker.Resource
   end
 end
 
 defmodule Corpus.Orders.Billing.BatchChecker.Resource do
-  use Ash.Resource, domain: Corpus.Orders.Billing.BatchChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Orders.Billing.BatchChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Orders.Billing.BatchChecker.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

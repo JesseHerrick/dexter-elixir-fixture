@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Inventory.Dispatch.Analytics.CreditRouter.Schema do
   schema "cataloginventorydispatch_credit_router" do
     field :credit_key, :string
     field :priority, :integer, default: 11
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -24,8 +25,9 @@ defmodule Corpus.Catalog.Inventory.Dispatch.Analytics.CreditRouter.Schema do
     record
     |> cast(attrs, [:credit_key, :priority])
     |> validate_required([:credit_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

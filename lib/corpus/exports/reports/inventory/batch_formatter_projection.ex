@@ -3,7 +3,8 @@ defprotocol Corpus.Reports.Inventory.BatchFormatter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Reports.Inventory.BatchFormatter.Export, for: Corpus.Reports.Inventory.BatchFormatter.Schema do
+defimpl Corpus.Reports.Inventory.BatchFormatter.Export,
+  for: Corpus.Reports.Inventory.BatchFormatter.Schema do
   def export(%{id: id, batch_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

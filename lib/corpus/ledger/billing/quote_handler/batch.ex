@@ -1,6 +1,9 @@
 defmodule Corpus.Ledger.Billing.QuoteHandler.Batch do
   alias Corpus.Ledger.Billing.QuoteHandler.Schema
-  alias Corpus.Catalog.Reports.Payments.Operations.Archive.Analytics.Analytics.Internal.TicketRouter.Schema, as: Peer
+
+  alias Corpus.Catalog.Reports.Payments.Operations.Archive.Analytics.Analytics.Internal.TicketRouter.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Support.Billing.Analytics.ClaimStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Support.Billing.Analytics.ClaimStore.Resource
   end
 end
 
 defmodule Corpus.Catalog.Support.Billing.Analytics.ClaimStore.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Support.Billing.Analytics.ClaimStore.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Support.Billing.Analytics.ClaimStore.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Catalog.Support.Billing.Analytics.ClaimStore.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -3,7 +3,8 @@ defprotocol Corpus.Routing.Dispatch.Operations.ClaimMapper.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Routing.Dispatch.Operations.ClaimMapper.Export, for: Corpus.Routing.Dispatch.Operations.ClaimMapper.Schema do
+defimpl Corpus.Routing.Dispatch.Operations.ClaimMapper.Export,
+  for: Corpus.Routing.Dispatch.Operations.ClaimMapper.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -11,8 +11,9 @@ defmodule Corpus.Support.Shipping.Regional.Regional.OrderClient.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:claim_hint, :batch_hint, :record_hint, :route_hint, :address_hint, ] do
+      for field <- [:claim_hint, :batch_hint, :record_hint, :route_hint, :address_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

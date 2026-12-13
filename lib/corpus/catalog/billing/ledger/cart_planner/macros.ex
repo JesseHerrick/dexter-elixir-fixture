@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Billing.Ledger.CartPlanner.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:invoice_hint, ] do
+      for field <- [:invoice_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

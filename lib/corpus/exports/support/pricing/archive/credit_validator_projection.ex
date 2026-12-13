@@ -3,7 +3,8 @@ defprotocol Corpus.Support.Pricing.Archive.CreditValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Support.Pricing.Archive.CreditValidator.Export, for: Corpus.Support.Pricing.Archive.CreditValidator.Schema do
+defimpl Corpus.Support.Pricing.Archive.CreditValidator.Export,
+  for: Corpus.Support.Pricing.Archive.CreditValidator.Schema do
   def export(%{id: id, credit_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

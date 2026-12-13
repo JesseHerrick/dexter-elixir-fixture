@@ -3,7 +3,8 @@ defprotocol Corpus.Events.Events.Operations.ParcelChecker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Events.Events.Operations.ParcelChecker.Export, for: Corpus.Events.Events.Operations.ParcelChecker.Schema do
+defimpl Corpus.Events.Events.Operations.ParcelChecker.Export,
+  for: Corpus.Events.Events.Operations.ParcelChecker.Schema do
   def export(%{id: id, parcel_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

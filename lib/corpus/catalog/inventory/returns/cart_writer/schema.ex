@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Inventory.Returns.CartWriter.Schema do
   schema "cataloginventoryreturns_cart_writer" do
     field :cart_key, :string
     field :priority, :integer, default: 4
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -24,8 +25,9 @@ defmodule Corpus.Catalog.Inventory.Returns.CartWriter.Schema do
     record
     |> cast(attrs, [:cart_key, :priority])
     |> validate_required([:cart_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

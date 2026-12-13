@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Orders.ParcelAdapter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Orders.ParcelAdapter.Resource
   end
 end
 
 defmodule Corpus.Routing.Orders.ParcelAdapter.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Orders.ParcelAdapter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Orders.ParcelAdapter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Routing.Orders.ParcelAdapter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

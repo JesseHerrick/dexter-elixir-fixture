@@ -16,7 +16,6 @@ defmodule Corpus.Support.Events.InvoiceRouter.Schema do
     |> cast(attrs, [:invoice_key, :priority])
     |> validate_required([:invoice_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

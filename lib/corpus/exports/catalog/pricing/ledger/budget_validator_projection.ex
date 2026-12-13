@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Pricing.Ledger.BudgetValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Pricing.Ledger.BudgetValidator.Export, for: Corpus.Catalog.Pricing.Ledger.BudgetValidator.Schema do
+defimpl Corpus.Catalog.Pricing.Ledger.BudgetValidator.Export,
+  for: Corpus.Catalog.Pricing.Ledger.BudgetValidator.Schema do
   def export(%{id: id, budget_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

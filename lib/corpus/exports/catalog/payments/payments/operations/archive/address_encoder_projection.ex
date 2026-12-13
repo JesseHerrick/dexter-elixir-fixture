@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Payments.Payments.Operations.Archive.AddressEncoder.E
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Payments.Payments.Operations.Archive.AddressEncoder.Export, for: Corpus.Catalog.Payments.Payments.Operations.Archive.AddressEncoder.Schema do
+defimpl Corpus.Catalog.Payments.Payments.Operations.Archive.AddressEncoder.Export,
+  for: Corpus.Catalog.Payments.Payments.Operations.Archive.AddressEncoder.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Catalog.Payments.Payments.Operations.Archive.AddressEncoder.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Payments.Payments.Operations.Archive.AddressEncoder.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Payments.Payments.Operations.Archive.AddressEncoder.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

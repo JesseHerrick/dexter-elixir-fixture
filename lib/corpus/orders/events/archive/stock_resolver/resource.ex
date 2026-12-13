@@ -1,12 +1,15 @@
 defmodule Corpus.Orders.Events.Archive.StockResolver.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Events.Archive.StockResolver.Resource
   end
 end
 
 defmodule Corpus.Orders.Events.Archive.StockResolver.Resource do
-  use Ash.Resource, domain: Corpus.Orders.Events.Archive.StockResolver.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Orders.Events.Archive.StockResolver.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Orders.Events.Archive.StockResolver.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

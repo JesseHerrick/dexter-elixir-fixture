@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Finance.Operations.Shared.BatchStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Finance.Operations.Shared.BatchStore.Resource
   end
 end
 
 defmodule Corpus.Routing.Finance.Operations.Shared.BatchStore.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Finance.Operations.Shared.BatchStore.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Finance.Operations.Shared.BatchStore.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Routing.Finance.Operations.Shared.BatchStore.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

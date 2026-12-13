@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Pricing.Ledger.CartValidator.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:charge_hint, :parcel_hint, :quote_hint, :claim_hint, ] do
+      for field <- [:charge_hint, :parcel_hint, :quote_hint, :claim_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

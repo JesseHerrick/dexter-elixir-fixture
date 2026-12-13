@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Routing.Pricing.CreditValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Routing.Pricing.CreditValidator.Export, for: Corpus.Catalog.Routing.Pricing.CreditValidator.Schema do
+defimpl Corpus.Catalog.Routing.Pricing.CreditValidator.Export,
+  for: Corpus.Catalog.Routing.Pricing.CreditValidator.Schema do
   def export(%{id: id, credit_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

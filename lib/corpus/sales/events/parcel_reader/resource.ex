@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.Events.ParcelReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Events.ParcelReader.Resource
   end
@@ -21,7 +22,6 @@ defmodule Corpus.Sales.Events.ParcelReader.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

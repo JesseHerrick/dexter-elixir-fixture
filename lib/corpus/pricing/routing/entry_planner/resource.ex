@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Routing.EntryPlanner.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Routing.EntryPlanner.Resource
   end
 end
 
 defmodule Corpus.Pricing.Routing.EntryPlanner.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Routing.EntryPlanner.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Routing.EntryPlanner.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Pricing.Routing.EntryPlanner.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

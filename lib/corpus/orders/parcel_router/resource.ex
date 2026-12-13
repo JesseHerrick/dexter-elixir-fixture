@@ -1,5 +1,6 @@
 defmodule Corpus.Orders.ParcelRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.ParcelRouter.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Orders.ParcelRouter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

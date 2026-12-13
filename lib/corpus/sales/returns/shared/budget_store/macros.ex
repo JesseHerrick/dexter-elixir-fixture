@@ -11,8 +11,16 @@ defmodule Corpus.Sales.Returns.Shared.BudgetStore.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:ticket_hint, :entry_hint, :order_hint, :route_hint, :quote_hint, :credit_hint, ] do
+      for field <- [
+            :ticket_hint,
+            :entry_hint,
+            :order_hint,
+            :route_hint,
+            :quote_hint,
+            :credit_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

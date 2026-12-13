@@ -11,8 +11,9 @@ defmodule Corpus.Dispatch.Routing.AddressReader.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:stock_hint, :budget_hint, :charge_hint, :shipment_hint, :address_hint, ] do
+      for field <- [:stock_hint, :budget_hint, :charge_hint, :shipment_hint, :address_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

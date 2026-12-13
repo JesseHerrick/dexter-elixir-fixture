@@ -1,12 +1,15 @@
 defmodule Corpus.Support.Shipping.QuoteWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Shipping.QuoteWriter.Resource
   end
 end
 
 defmodule Corpus.Support.Shipping.QuoteWriter.Resource do
-  use Ash.Resource, domain: Corpus.Support.Shipping.QuoteWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Support.Shipping.QuoteWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Support.Shipping.QuoteWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

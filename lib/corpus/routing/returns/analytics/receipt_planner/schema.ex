@@ -6,6 +6,7 @@ defmodule Corpus.Routing.Returns.Analytics.ReceiptPlanner.Schema do
   schema "routingreturns_receipt_planner" do
     field :receipt_key, :string
     field :priority, :integer, default: 6
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -23,8 +24,9 @@ defmodule Corpus.Routing.Returns.Analytics.ReceiptPlanner.Schema do
     record
     |> cast(attrs, [:receipt_key, :priority])
     |> validate_required([:receipt_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

@@ -19,7 +19,6 @@ defmodule Corpus.Orders.Inventory.Regional.Operations.Regional.ShipmentMapper.Sc
     |> cast(attrs, [:shipment_key, :priority])
     |> validate_required([:shipment_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

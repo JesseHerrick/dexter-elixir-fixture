@@ -3,7 +3,8 @@ defprotocol Corpus.Inventory.Reports.Operations.ReceiptCache.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Inventory.Reports.Operations.ReceiptCache.Export, for: Corpus.Inventory.Reports.Operations.ReceiptCache.Schema do
+defimpl Corpus.Inventory.Reports.Operations.ReceiptCache.Export,
+  for: Corpus.Inventory.Reports.Operations.ReceiptCache.Schema do
   def export(%{id: id, receipt_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

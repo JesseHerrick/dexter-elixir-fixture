@@ -1,12 +1,15 @@
 defmodule Corpus.Sales.Ledger.ParcelDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Ledger.ParcelDecoder.Resource
   end
 end
 
 defmodule Corpus.Sales.Ledger.ParcelDecoder.Resource do
-  use Ash.Resource, domain: Corpus.Sales.Ledger.ParcelDecoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Sales.Ledger.ParcelDecoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Sales.Ledger.ParcelDecoder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

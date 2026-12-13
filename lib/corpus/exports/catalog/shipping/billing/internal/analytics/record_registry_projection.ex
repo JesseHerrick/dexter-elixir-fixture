@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Shipping.Billing.Internal.Analytics.RecordRegistry.Ex
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Shipping.Billing.Internal.Analytics.RecordRegistry.Export, for: Corpus.Catalog.Shipping.Billing.Internal.Analytics.RecordRegistry.Schema do
+defimpl Corpus.Catalog.Shipping.Billing.Internal.Analytics.RecordRegistry.Export,
+  for: Corpus.Catalog.Shipping.Billing.Internal.Analytics.RecordRegistry.Schema do
   def export(%{id: id, record_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Catalog.Shipping.Billing.Internal.Analytics.RecordRegistry.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Shipping.Billing.Internal.Analytics.RecordRegistry.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Shipping.Billing.Internal.Analytics.RecordRegistry.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

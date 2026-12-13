@@ -3,7 +3,8 @@ defprotocol Corpus.Orders.Ledger.AddressHandler.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Orders.Ledger.AddressHandler.Export, for: Corpus.Orders.Ledger.AddressHandler.Schema do
+defimpl Corpus.Orders.Ledger.AddressHandler.Export,
+  for: Corpus.Orders.Ledger.AddressHandler.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

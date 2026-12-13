@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Returns.BudgetTracker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Returns.BudgetTracker.Export, for: Corpus.Ledger.Returns.BudgetTracker.Schema do
+defimpl Corpus.Ledger.Returns.BudgetTracker.Export,
+  for: Corpus.Ledger.Returns.BudgetTracker.Schema do
   def export(%{id: id, budget_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

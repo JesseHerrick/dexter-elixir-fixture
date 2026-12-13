@@ -1,6 +1,12 @@
 defmodule Corpus.Dispatch.Finance.Analytics.Internal.Regional.OrderValidator.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Dispatch.Finance.Analytics.Internal.Regional.OrderValidator.{Batch, Context, Export, Schema}
+
+  alias Corpus.Dispatch.Finance.Analytics.Internal.Regional.OrderValidator.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("order_key")

@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Finance.Events.CreditPlanner.Schema do
   schema "catalogfinanceevents_credit_planner" do
     field :credit_key, :string
     field :priority, :integer, default: 19
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -19,8 +20,9 @@ defmodule Corpus.Catalog.Finance.Events.CreditPlanner.Schema do
     record
     |> cast(attrs, [:credit_key, :priority])
     |> validate_required([:credit_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

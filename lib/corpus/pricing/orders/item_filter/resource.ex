@@ -1,5 +1,6 @@
 defmodule Corpus.Pricing.Orders.ItemFilter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Orders.ItemFilter.Resource
   end
@@ -26,7 +27,6 @@ defmodule Corpus.Pricing.Orders.ItemFilter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

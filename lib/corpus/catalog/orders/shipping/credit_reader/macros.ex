@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Orders.Shipping.CreditReader.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:entry_hint, :quote_hint, :credit_hint, :charge_hint, :shipment_hint, :budget_hint, ] do
+      for field <- [
+            :entry_hint,
+            :quote_hint,
+            :credit_hint,
+            :charge_hint,
+            :shipment_hint,
+            :budget_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

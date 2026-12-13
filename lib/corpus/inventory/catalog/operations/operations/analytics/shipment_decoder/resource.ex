@@ -1,12 +1,15 @@
 defmodule Corpus.Inventory.Catalog.Operations.Operations.Analytics.ShipmentDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.Catalog.Operations.Operations.Analytics.ShipmentDecoder.Resource
   end
 end
 
 defmodule Corpus.Inventory.Catalog.Operations.Operations.Analytics.ShipmentDecoder.Resource do
-  use Ash.Resource, domain: Corpus.Inventory.Catalog.Operations.Operations.Analytics.ShipmentDecoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Inventory.Catalog.Operations.Operations.Analytics.ShipmentDecoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Inventory.Catalog.Operations.Operations.Analytics.ShipmentDecod
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

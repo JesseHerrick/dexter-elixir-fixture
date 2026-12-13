@@ -1,6 +1,10 @@
 defmodule Corpus.Catalog.Routing.Billing.Operations.Analytics.Shared.OrderValidator.Processor do
   use GenServer
-  alias Corpus.Catalog.Routing.Billing.Operations.Analytics.Shared.OrderValidator.{Context, Export}
+
+  alias Corpus.Catalog.Routing.Billing.Operations.Analytics.Shared.OrderValidator.{
+    Context,
+    Export
+  }
 
   def start_link(opts), do: GenServer.start_link(__MODULE__, opts)
   def snapshot(pid), do: GenServer.call(pid, :snapshot)
@@ -18,5 +22,7 @@ defmodule Corpus.Catalog.Routing.Billing.Operations.Analytics.Shared.OrderValida
 
   @impl true
   def handle_call(:snapshot, _from, state), do: {:reply, state.items, state}
-  def handle_call({:export, record}, _from, state), do: {:reply, Export.export(record, %{}), state}
+
+  def handle_call({:export, record}, _from, state),
+    do: {:reply, Export.export(record, %{}), state}
 end

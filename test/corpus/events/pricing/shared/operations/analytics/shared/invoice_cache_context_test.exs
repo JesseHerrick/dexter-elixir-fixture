@@ -1,6 +1,12 @@
 defmodule Corpus.Events.Pricing.Shared.Operations.Analytics.Shared.InvoiceCache.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Events.Pricing.Shared.Operations.Analytics.Shared.InvoiceCache.{Batch, Context, Export, Schema}
+
+  alias Corpus.Events.Pricing.Shared.Operations.Analytics.Shared.InvoiceCache.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("invoice_key")

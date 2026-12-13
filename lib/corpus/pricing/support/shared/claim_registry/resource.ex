@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Support.Shared.ClaimRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Support.Shared.ClaimRegistry.Resource
   end
 end
 
 defmodule Corpus.Pricing.Support.Shared.ClaimRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Support.Shared.ClaimRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Support.Shared.ClaimRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Pricing.Support.Shared.ClaimRegistry.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

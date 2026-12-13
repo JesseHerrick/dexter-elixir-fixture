@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Shared.Shared.ShipmentCache.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Shared.Shared.ShipmentCache.Export, for: Corpus.Catalog.Shared.Shared.ShipmentCache.Schema do
+defimpl Corpus.Catalog.Shared.Shared.ShipmentCache.Export,
+  for: Corpus.Catalog.Shared.Shared.ShipmentCache.Schema do
   def export(%{id: id, shipment_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

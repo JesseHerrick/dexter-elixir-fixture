@@ -1,6 +1,9 @@
 defmodule Corpus.Catalog.Billing.Reports.Operations.ShipmentPlanner.Batch do
   alias Corpus.Catalog.Billing.Reports.Operations.ShipmentPlanner.Schema
-  alias Corpus.Dispatch.Returns.Analytics.Archive.Operations.Regional.EntryHandler.Schema, as: Peer
+
+  alias Corpus.Dispatch.Returns.Analytics.Archive.Operations.Regional.EntryHandler.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

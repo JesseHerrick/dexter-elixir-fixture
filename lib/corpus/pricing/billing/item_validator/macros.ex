@@ -11,8 +11,9 @@ defmodule Corpus.Pricing.Billing.ItemValidator.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:claim_hint, :stock_hint, :invoice_hint, :order_hint, ] do
+      for field <- [:claim_hint, :stock_hint, :invoice_hint, :order_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

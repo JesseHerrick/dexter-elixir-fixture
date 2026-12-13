@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.Orders.AddressCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Orders.AddressCache.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Sales.Orders.AddressCache.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

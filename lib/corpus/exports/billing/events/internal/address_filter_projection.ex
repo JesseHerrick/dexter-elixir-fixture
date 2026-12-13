@@ -3,7 +3,8 @@ defprotocol Corpus.Billing.Events.Internal.AddressFilter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Billing.Events.Internal.AddressFilter.Export, for: Corpus.Billing.Events.Internal.AddressFilter.Schema do
+defimpl Corpus.Billing.Events.Internal.AddressFilter.Export,
+  for: Corpus.Billing.Events.Internal.AddressFilter.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -3,7 +3,8 @@ defprotocol Corpus.Billing.Dispatch.Operations.Archive.Regional.RouteMapper.Expo
   def export(record, options)
 end
 
-defimpl Corpus.Billing.Dispatch.Operations.Archive.Regional.RouteMapper.Export, for: Corpus.Billing.Dispatch.Operations.Archive.Regional.RouteMapper.Schema do
+defimpl Corpus.Billing.Dispatch.Operations.Archive.Regional.RouteMapper.Export,
+  for: Corpus.Billing.Dispatch.Operations.Archive.Regional.RouteMapper.Schema do
   def export(%{id: id, route_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Billing.Dispatch.Operations.Archive.Regional.RouteMapper.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Billing.Dispatch.Operations.Archive.Regional.RouteMapper.Export.export(record, options)}
+      {id,
+       Corpus.Billing.Dispatch.Operations.Archive.Regional.RouteMapper.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

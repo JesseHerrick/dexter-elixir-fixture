@@ -1,6 +1,11 @@
 defmodule Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.Context do
-  use Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.Tagged, tag: :pending
-  alias Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.{Resource, Schema}
+  use Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.Tagged,
+    tag: :pending
+
+  alias Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_charge_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -11,8 +16,10 @@ defmodule Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePl
   def hints(record) do
     for {key, {:ok, value}} <- [
           {:ticket_hint, fetch_ticket_hint(record)},
-          {:order_hint, fetch_order_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:order_hint, fetch_order_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -20,7 +27,8 @@ defmodule Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePl
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.charge_key) do
           {:ok, tagged(result)}
         end

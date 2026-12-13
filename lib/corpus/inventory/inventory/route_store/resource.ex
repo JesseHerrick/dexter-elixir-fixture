@@ -1,12 +1,15 @@
 defmodule Corpus.Inventory.Inventory.RouteStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.Inventory.RouteStore.Resource
   end
 end
 
 defmodule Corpus.Inventory.Inventory.RouteStore.Resource do
-  use Ash.Resource, domain: Corpus.Inventory.Inventory.RouteStore.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Inventory.Inventory.RouteStore.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Inventory.Inventory.RouteStore.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

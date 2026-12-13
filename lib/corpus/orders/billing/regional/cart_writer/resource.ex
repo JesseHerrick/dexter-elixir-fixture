@@ -1,12 +1,15 @@
 defmodule Corpus.Orders.Billing.Regional.CartWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Billing.Regional.CartWriter.Resource
   end
 end
 
 defmodule Corpus.Orders.Billing.Regional.CartWriter.Resource do
-  use Ash.Resource, domain: Corpus.Orders.Billing.Regional.CartWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Orders.Billing.Regional.CartWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Orders.Billing.Regional.CartWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

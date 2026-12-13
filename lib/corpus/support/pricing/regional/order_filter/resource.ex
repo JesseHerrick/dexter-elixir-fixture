@@ -1,12 +1,15 @@
 defmodule Corpus.Support.Pricing.Regional.OrderFilter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Pricing.Regional.OrderFilter.Resource
   end
 end
 
 defmodule Corpus.Support.Pricing.Regional.OrderFilter.Resource do
-  use Ash.Resource, domain: Corpus.Support.Pricing.Regional.OrderFilter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Support.Pricing.Regional.OrderFilter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Support.Pricing.Regional.OrderFilter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Billing.BatchValidator.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Billing.BatchValidator.Resource
   end
 end
 
 defmodule Corpus.Shipping.Billing.BatchValidator.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Billing.BatchValidator.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Billing.BatchValidator.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Shipping.Billing.BatchValidator.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

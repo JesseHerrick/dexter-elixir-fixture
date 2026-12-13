@@ -1,5 +1,6 @@
 defmodule Corpus.Returns.Ledger.BatchStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.Ledger.BatchStore.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Returns.Ledger.BatchStore.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

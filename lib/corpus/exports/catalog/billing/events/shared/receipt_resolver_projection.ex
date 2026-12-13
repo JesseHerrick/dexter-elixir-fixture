@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Billing.Events.Shared.ReceiptResolver.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Billing.Events.Shared.ReceiptResolver.Export, for: Corpus.Catalog.Billing.Events.Shared.ReceiptResolver.Schema do
+defimpl Corpus.Catalog.Billing.Events.Shared.ReceiptResolver.Export,
+  for: Corpus.Catalog.Billing.Events.Shared.ReceiptResolver.Schema do
   def export(%{id: id, receipt_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

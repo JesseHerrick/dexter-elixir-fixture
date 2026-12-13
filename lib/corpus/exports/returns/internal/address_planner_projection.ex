@@ -3,7 +3,8 @@ defprotocol Corpus.Returns.Internal.AddressPlanner.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Returns.Internal.AddressPlanner.Export, for: Corpus.Returns.Internal.AddressPlanner.Schema do
+defimpl Corpus.Returns.Internal.AddressPlanner.Export,
+  for: Corpus.Returns.Internal.AddressPlanner.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

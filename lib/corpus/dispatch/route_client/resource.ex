@@ -1,5 +1,6 @@
 defmodule Corpus.Dispatch.RouteClient.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.RouteClient.Resource
   end
@@ -26,7 +27,6 @@ defmodule Corpus.Dispatch.RouteClient.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

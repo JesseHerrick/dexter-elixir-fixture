@@ -11,8 +11,9 @@ defmodule Corpus.Returns.Ledger.BudgetWriter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:order_hint, :route_hint, :budget_hint, :entry_hint, :parcel_hint, ] do
+      for field <- [:order_hint, :route_hint, :budget_hint, :entry_hint, :parcel_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

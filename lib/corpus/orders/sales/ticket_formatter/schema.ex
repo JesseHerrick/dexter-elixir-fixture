@@ -6,6 +6,7 @@ defmodule Corpus.Orders.Sales.TicketFormatter.Schema do
   schema "orderssales_ticket_formatter" do
     field :ticket_key, :string
     field :priority, :integer, default: 13
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -20,8 +21,9 @@ defmodule Corpus.Orders.Sales.TicketFormatter.Schema do
     record
     |> cast(attrs, [:ticket_key, :priority])
     |> validate_required([:ticket_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

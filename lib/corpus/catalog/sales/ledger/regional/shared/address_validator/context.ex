@@ -13,8 +13,10 @@ defmodule Corpus.Catalog.Sales.Ledger.Regional.Shared.AddressValidator.Context d
           {:budget_hint, fetch_budget_hint(record)},
           {:entry_hint, fetch_entry_hint(record)},
           {:ticket_hint, fetch_ticket_hint(record)},
-          {:quote_hint, fetch_quote_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:quote_hint, fetch_quote_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Catalog.Sales.Ledger.Regional.Shared.AddressValidator.Context d
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.address_key) do
           {:ok, tagged(result)}
         end

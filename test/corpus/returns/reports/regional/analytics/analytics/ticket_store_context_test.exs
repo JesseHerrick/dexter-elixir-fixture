@@ -1,6 +1,12 @@
 defmodule Corpus.Returns.Reports.Regional.Analytics.Analytics.TicketStore.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Returns.Reports.Regional.Analytics.Analytics.TicketStore.{Batch, Context, Export, Schema}
+
+  alias Corpus.Returns.Reports.Regional.Analytics.Analytics.TicketStore.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("ticket_key")

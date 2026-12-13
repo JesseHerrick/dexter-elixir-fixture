@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.ChargeRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.ChargeRouter.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Sales.ChargeRouter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

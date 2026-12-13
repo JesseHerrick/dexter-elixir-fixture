@@ -1,12 +1,15 @@
 defmodule Corpus.Orders.Dispatch.ReceiptFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Dispatch.ReceiptFormatter.Resource
   end
 end
 
 defmodule Corpus.Orders.Dispatch.ReceiptFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Orders.Dispatch.ReceiptFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Orders.Dispatch.ReceiptFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Orders.Dispatch.ReceiptFormatter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

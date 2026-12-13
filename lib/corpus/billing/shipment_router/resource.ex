@@ -1,5 +1,6 @@
 defmodule Corpus.Billing.ShipmentRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Billing.ShipmentRouter.Resource
   end
@@ -26,7 +27,6 @@ defmodule Corpus.Billing.ShipmentRouter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

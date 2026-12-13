@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Inventory.Catalog.Regional.Archive.OrderFilter.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Inventory.Catalog.Regional.Archive.OrderFilter.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Inventory.Catalog.Regional.Archive.OrderFilter.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("order_key")

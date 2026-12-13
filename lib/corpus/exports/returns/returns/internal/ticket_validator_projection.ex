@@ -3,7 +3,8 @@ defprotocol Corpus.Returns.Returns.Internal.TicketValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Returns.Returns.Internal.TicketValidator.Export, for: Corpus.Returns.Returns.Internal.TicketValidator.Schema do
+defimpl Corpus.Returns.Returns.Internal.TicketValidator.Export,
+  for: Corpus.Returns.Returns.Internal.TicketValidator.Schema do
   def export(%{id: id, ticket_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

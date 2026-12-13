@@ -16,7 +16,6 @@ defmodule Corpus.Catalog.Ledger.Inventory.AddressResolver.Schema do
     |> cast(attrs, [:address_key, :priority])
     |> validate_required([:address_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

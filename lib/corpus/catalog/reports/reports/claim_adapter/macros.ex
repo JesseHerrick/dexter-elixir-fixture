@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Reports.Reports.ClaimAdapter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:cart_hint, :shipment_hint, :ticket_hint, :parcel_hint, :credit_hint, :order_hint, ] do
+      for field <- [
+            :cart_hint,
+            :shipment_hint,
+            :ticket_hint,
+            :parcel_hint,
+            :credit_hint,
+            :order_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

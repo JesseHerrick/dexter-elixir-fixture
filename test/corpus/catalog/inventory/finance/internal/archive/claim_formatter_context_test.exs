@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Inventory.Finance.Internal.Archive.ClaimFormatter.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Inventory.Finance.Internal.Archive.ClaimFormatter.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Inventory.Finance.Internal.Archive.ClaimFormatter.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("claim_key")

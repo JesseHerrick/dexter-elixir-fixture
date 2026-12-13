@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.AccountWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.AccountWriter.Resource
   end
 end
 
 defmodule Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.AccountWriter.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.AccountWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.AccountWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.Accou
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

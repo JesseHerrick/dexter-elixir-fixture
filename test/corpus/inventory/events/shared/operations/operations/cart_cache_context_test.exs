@@ -1,6 +1,12 @@
 defmodule Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.{Batch, Context, Export, Schema}
+
+  alias Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("cart_key")

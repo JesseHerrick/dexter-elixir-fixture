@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Reports.Inventory.BudgetRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Reports.Inventory.BudgetRegistry.Resource
   end
 end
 
 defmodule Corpus.Catalog.Reports.Inventory.BudgetRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Reports.Inventory.BudgetRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Reports.Inventory.BudgetRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Catalog.Reports.Inventory.BudgetRegistry.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

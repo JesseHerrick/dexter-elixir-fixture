@@ -1,5 +1,6 @@
 defmodule Corpus.Events.AddressResolver.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.AddressResolver.Resource
   end
@@ -21,7 +22,6 @@ defmodule Corpus.Events.AddressResolver.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

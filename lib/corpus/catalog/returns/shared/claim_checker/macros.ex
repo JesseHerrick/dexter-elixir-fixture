@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Returns.Shared.ClaimChecker.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:cart_hint, :item_hint, :route_hint, :ticket_hint, ] do
+      for field <- [:cart_hint, :item_hint, :route_hint, :ticket_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

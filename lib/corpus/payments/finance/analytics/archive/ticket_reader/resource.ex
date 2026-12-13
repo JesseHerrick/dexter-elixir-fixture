@@ -1,12 +1,15 @@
 defmodule Corpus.Payments.Finance.Analytics.Archive.TicketReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.Finance.Analytics.Archive.TicketReader.Resource
   end
 end
 
 defmodule Corpus.Payments.Finance.Analytics.Archive.TicketReader.Resource do
-  use Ash.Resource, domain: Corpus.Payments.Finance.Analytics.Archive.TicketReader.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Payments.Finance.Analytics.Archive.TicketReader.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Payments.Finance.Analytics.Archive.TicketReader.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

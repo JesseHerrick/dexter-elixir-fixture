@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Shipping.Ledger.BudgetWriter.Schema do
   schema "catalogshippingledger_budget_writer" do
     field :budget_key, :string
     field :priority, :integer, default: 5
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -24,8 +25,9 @@ defmodule Corpus.Catalog.Shipping.Ledger.BudgetWriter.Schema do
     record
     |> cast(attrs, [:budget_key, :priority])
     |> validate_required([:budget_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

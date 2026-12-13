@@ -1,5 +1,6 @@
 defmodule CorpusWeb.Catalog.Pricing.Dispatch.Regional.Shared.Internal.Archive.Shared.Archive.ShipmentStore.Controller do
   use CorpusWeb, :controller
+
   alias Corpus.Catalog.Pricing.Dispatch.Regional.Shared.Internal.Archive.Shared.Archive.ShipmentStore.Context
 
   def show(conn, %{"key" => key}) do
@@ -11,8 +12,11 @@ defmodule CorpusWeb.Catalog.Pricing.Dispatch.Regional.Shared.Internal.Archive.Sh
 
   def create(conn, attrs) do
     case Context.submit(attrs) do
-      {:ok, {_tag, %{id: id}}} -> conn |> put_status(:created) |> json(%{id: id})
-      {:error, _} -> conn |> put_status(:unprocessable_entity) |> json(%{error: "invalid shipment_key"})
+      {:ok, {_tag, %{id: id}}} ->
+        conn |> put_status(:created) |> json(%{id: id})
+
+      {:error, _} ->
+        conn |> put_status(:unprocessable_entity) |> json(%{error: "invalid shipment_key"})
     end
   end
 end

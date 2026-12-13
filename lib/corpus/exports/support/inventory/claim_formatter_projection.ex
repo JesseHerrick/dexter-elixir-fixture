@@ -3,7 +3,8 @@ defprotocol Corpus.Support.Inventory.ClaimFormatter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Support.Inventory.ClaimFormatter.Export, for: Corpus.Support.Inventory.ClaimFormatter.Schema do
+defimpl Corpus.Support.Inventory.ClaimFormatter.Export,
+  for: Corpus.Support.Inventory.ClaimFormatter.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

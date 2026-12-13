@@ -11,15 +11,18 @@ defmodule Corpus.Catalog.Reports.Pricing.Regional.Shared.ItemBuilder.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:route_hint, :budget_hint, :claim_hint, :quote_hint, ] do
+      for field <- [:route_hint, :budget_hint, :claim_hint, :quote_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end
       end
 
     quote do
-      import Corpus.Catalog.Reports.Pricing.Regional.Shared.ItemBuilder.Tagged, only: [dispatch: 2]
+      import Corpus.Catalog.Reports.Pricing.Regional.Shared.ItemBuilder.Tagged,
+        only: [dispatch: 2]
+
       unquote_splicing(accessors)
       def tagged(value), do: {unquote(tag), value}
       defoverridable tagged: 1

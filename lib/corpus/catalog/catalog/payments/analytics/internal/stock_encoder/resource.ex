@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Catalog.Payments.Analytics.Internal.StockEncoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Catalog.Payments.Analytics.Internal.StockEncoder.Resource
   end
 end
 
 defmodule Corpus.Catalog.Catalog.Payments.Analytics.Internal.StockEncoder.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Catalog.Payments.Analytics.Internal.StockEncoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Catalog.Payments.Analytics.Internal.StockEncoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Catalog.Catalog.Payments.Analytics.Internal.StockEncoder.Resour
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

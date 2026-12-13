@@ -1,12 +1,15 @@
 defmodule Corpus.Ledger.Dispatch.ShipmentEncoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Ledger.Dispatch.ShipmentEncoder.Resource
   end
 end
 
 defmodule Corpus.Ledger.Dispatch.ShipmentEncoder.Resource do
-  use Ash.Resource, domain: Corpus.Ledger.Dispatch.ShipmentEncoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Ledger.Dispatch.ShipmentEncoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Ledger.Dispatch.ShipmentEncoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

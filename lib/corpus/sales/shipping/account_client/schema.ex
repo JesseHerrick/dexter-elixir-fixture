@@ -6,6 +6,7 @@ defmodule Corpus.Sales.Shipping.AccountClient.Schema do
   schema "salesshipping_account_client" do
     field :account_key, :string
     field :priority, :integer, default: 0
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -23,8 +24,9 @@ defmodule Corpus.Sales.Shipping.AccountClient.Schema do
     record
     |> cast(attrs, [:account_key, :priority])
     |> validate_required([:account_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

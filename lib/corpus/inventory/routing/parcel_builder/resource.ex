@@ -1,12 +1,15 @@
 defmodule Corpus.Inventory.Routing.ParcelBuilder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.Routing.ParcelBuilder.Resource
   end
 end
 
 defmodule Corpus.Inventory.Routing.ParcelBuilder.Resource do
-  use Ash.Resource, domain: Corpus.Inventory.Routing.ParcelBuilder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Inventory.Routing.ParcelBuilder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Inventory.Routing.ParcelBuilder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

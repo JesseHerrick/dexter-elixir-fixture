@@ -14,8 +14,10 @@ defmodule Corpus.Catalog.Reports.Sales.Analytics.Shared.Internal.ItemHandler.Con
           {:address_hint, fetch_address_hint(record)},
           {:shipment_hint, fetch_shipment_hint(record)},
           {:route_hint, fetch_route_hint(record)},
-          {:cart_hint, fetch_cart_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:cart_hint, fetch_cart_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -23,7 +25,8 @@ defmodule Corpus.Catalog.Reports.Sales.Analytics.Shared.Internal.ItemHandler.Con
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.item_key) do
           {:ok, tagged(result)}
         end

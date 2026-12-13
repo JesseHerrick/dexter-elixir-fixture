@@ -3,7 +3,8 @@ defprotocol Corpus.Events.Dispatch.AddressReader.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Events.Dispatch.AddressReader.Export, for: Corpus.Events.Dispatch.AddressReader.Schema do
+defimpl Corpus.Events.Dispatch.AddressReader.Export,
+  for: Corpus.Events.Dispatch.AddressReader.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Sales.Pricing.Archive.ChargeBuilder.Schema do
   schema "catalogsalespricing_charge_builder" do
     field :charge_key, :string
     field :priority, :integer, default: 2
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Catalog.Sales.Pricing.Archive.ChargeBuilder.Schema do
     record
     |> cast(attrs, [:charge_key, :priority])
     |> validate_required([:charge_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

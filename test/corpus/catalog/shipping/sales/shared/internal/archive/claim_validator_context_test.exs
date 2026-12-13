@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Shipping.Sales.Shared.Internal.Archive.ClaimValidator.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Shipping.Sales.Shared.Internal.Archive.ClaimValidator.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Shipping.Sales.Shared.Internal.Archive.ClaimValidator.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("claim_key")

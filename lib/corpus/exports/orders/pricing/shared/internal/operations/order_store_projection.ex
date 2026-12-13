@@ -3,7 +3,8 @@ defprotocol Corpus.Orders.Pricing.Shared.Internal.Operations.OrderStore.Export d
   def export(record, options)
 end
 
-defimpl Corpus.Orders.Pricing.Shared.Internal.Operations.OrderStore.Export, for: Corpus.Orders.Pricing.Shared.Internal.Operations.OrderStore.Schema do
+defimpl Corpus.Orders.Pricing.Shared.Internal.Operations.OrderStore.Export,
+  for: Corpus.Orders.Pricing.Shared.Internal.Operations.OrderStore.Schema do
   def export(%{id: id, order_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Orders.Pricing.Shared.Internal.Operations.OrderStore.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Orders.Pricing.Shared.Internal.Operations.OrderStore.Export.export(record, options)}
+      {id,
+       Corpus.Orders.Pricing.Shared.Internal.Operations.OrderStore.Export.export(record, options)}
     end
   end
 end

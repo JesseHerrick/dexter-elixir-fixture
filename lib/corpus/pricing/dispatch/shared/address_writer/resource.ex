@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Dispatch.Shared.AddressWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Dispatch.Shared.AddressWriter.Resource
   end
 end
 
 defmodule Corpus.Pricing.Dispatch.Shared.AddressWriter.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Dispatch.Shared.AddressWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Dispatch.Shared.AddressWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Pricing.Dispatch.Shared.AddressWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

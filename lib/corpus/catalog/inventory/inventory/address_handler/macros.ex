@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Inventory.Inventory.AddressHandler.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:order_hint, :ticket_hint, :receipt_hint, ] do
+      for field <- [:order_hint, :ticket_hint, :receipt_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

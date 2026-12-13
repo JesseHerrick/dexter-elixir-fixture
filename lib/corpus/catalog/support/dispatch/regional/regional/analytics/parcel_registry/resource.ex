@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Resource
   end
 end
 
 defmodule Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegi
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

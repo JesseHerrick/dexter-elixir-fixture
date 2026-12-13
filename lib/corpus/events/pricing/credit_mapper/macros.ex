@@ -11,8 +11,9 @@ defmodule Corpus.Events.Pricing.CreditMapper.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:claim_hint, :parcel_hint, :record_hint, :stock_hint, ] do
+      for field <- [:claim_hint, :parcel_hint, :record_hint, :stock_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

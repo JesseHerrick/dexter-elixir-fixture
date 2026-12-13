@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Sales.Orders.Analytics.StockCache.Schema do
   schema "catalogsalesorders_stock_cache" do
     field :stock_key, :string
     field :priority, :integer, default: 15
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -20,8 +21,9 @@ defmodule Corpus.Catalog.Sales.Orders.Analytics.StockCache.Schema do
     record
     |> cast(attrs, [:stock_key, :priority])
     |> validate_required([:stock_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

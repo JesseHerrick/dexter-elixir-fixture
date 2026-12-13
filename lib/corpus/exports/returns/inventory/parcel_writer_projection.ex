@@ -3,7 +3,8 @@ defprotocol Corpus.Returns.Inventory.ParcelWriter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Returns.Inventory.ParcelWriter.Export, for: Corpus.Returns.Inventory.ParcelWriter.Schema do
+defimpl Corpus.Returns.Inventory.ParcelWriter.Export,
+  for: Corpus.Returns.Inventory.ParcelWriter.Schema do
   def export(%{id: id, parcel_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

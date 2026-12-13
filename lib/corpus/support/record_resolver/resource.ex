@@ -1,5 +1,6 @@
 defmodule Corpus.Support.RecordResolver.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.RecordResolver.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Support.RecordResolver.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

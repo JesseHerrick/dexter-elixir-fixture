@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Shipping.Shipping.ChargeValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Shipping.Shipping.ChargeValidator.Export, for: Corpus.Catalog.Shipping.Shipping.ChargeValidator.Schema do
+defimpl Corpus.Catalog.Shipping.Shipping.ChargeValidator.Export,
+  for: Corpus.Catalog.Shipping.Shipping.ChargeValidator.Schema do
   def export(%{id: id, charge_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

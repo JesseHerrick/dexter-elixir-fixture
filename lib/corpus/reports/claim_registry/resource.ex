@@ -1,5 +1,6 @@
 defmodule Corpus.Reports.ClaimRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.ClaimRegistry.Resource
   end
@@ -23,7 +24,6 @@ defmodule Corpus.Reports.ClaimRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -1,5 +1,6 @@
 defmodule Corpus.Finance.Sales.ItemCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Finance.Sales.ItemCache.Resource
   end
@@ -26,7 +27,6 @@ defmodule Corpus.Finance.Sales.ItemCache.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

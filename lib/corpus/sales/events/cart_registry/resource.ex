@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.Events.CartRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Events.CartRegistry.Resource
   end
@@ -23,7 +24,6 @@ defmodule Corpus.Sales.Events.CartRegistry.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

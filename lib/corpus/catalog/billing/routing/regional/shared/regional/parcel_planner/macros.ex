@@ -11,15 +11,25 @@ defmodule Corpus.Catalog.Billing.Routing.Regional.Shared.Regional.ParcelPlanner.
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:record_hint, :batch_hint, :charge_hint, :item_hint, :budget_hint, :credit_hint, ] do
+      for field <- [
+            :record_hint,
+            :batch_hint,
+            :charge_hint,
+            :item_hint,
+            :budget_hint,
+            :credit_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end
       end
 
     quote do
-      import Corpus.Catalog.Billing.Routing.Regional.Shared.Regional.ParcelPlanner.Tagged, only: [dispatch: 2]
+      import Corpus.Catalog.Billing.Routing.Regional.Shared.Regional.ParcelPlanner.Tagged,
+        only: [dispatch: 2]
+
       unquote_splicing(accessors)
       def tagged(value), do: {unquote(tag), value}
       defoverridable tagged: 1

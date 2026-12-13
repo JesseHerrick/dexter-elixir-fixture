@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Inventory.Inventory.Shared.Archive.ReceiptCache.Expor
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Inventory.Inventory.Shared.Archive.ReceiptCache.Export, for: Corpus.Catalog.Inventory.Inventory.Shared.Archive.ReceiptCache.Schema do
+defimpl Corpus.Catalog.Inventory.Inventory.Shared.Archive.ReceiptCache.Export,
+  for: Corpus.Catalog.Inventory.Inventory.Shared.Archive.ReceiptCache.Schema do
   def export(%{id: id, receipt_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Catalog.Inventory.Inventory.Shared.Archive.ReceiptCache.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Inventory.Inventory.Shared.Archive.ReceiptCache.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Inventory.Inventory.Shared.Archive.ReceiptCache.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

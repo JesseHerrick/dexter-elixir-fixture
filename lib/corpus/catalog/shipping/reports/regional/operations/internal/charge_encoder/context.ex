@@ -1,6 +1,11 @@
 defmodule Corpus.Catalog.Shipping.Reports.Regional.Operations.Internal.ChargeEncoder.Context do
-  use Corpus.Catalog.Shipping.Reports.Regional.Operations.Internal.ChargeEncoder.Tagged, tag: :pending
-  alias Corpus.Catalog.Shipping.Reports.Regional.Operations.Internal.ChargeEncoder.{Resource, Schema}
+  use Corpus.Catalog.Shipping.Reports.Regional.Operations.Internal.ChargeEncoder.Tagged,
+    tag: :pending
+
+  alias Corpus.Catalog.Shipping.Reports.Regional.Operations.Internal.ChargeEncoder.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_charge_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -12,8 +17,10 @@ defmodule Corpus.Catalog.Shipping.Reports.Regional.Operations.Internal.ChargeEnc
     for {key, {:ok, value}} <- [
           {:claim_hint, fetch_claim_hint(record)},
           {:record_hint, fetch_record_hint(record)},
-          {:address_hint, fetch_address_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:address_hint, fetch_address_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +28,8 @@ defmodule Corpus.Catalog.Shipping.Reports.Regional.Operations.Internal.ChargeEnc
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.charge_key) do
           {:ok, tagged(result)}
         end

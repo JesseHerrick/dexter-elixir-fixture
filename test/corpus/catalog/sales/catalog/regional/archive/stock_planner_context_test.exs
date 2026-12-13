@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Sales.Catalog.Regional.Archive.StockPlanner.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Sales.Catalog.Regional.Archive.StockPlanner.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Sales.Catalog.Regional.Archive.StockPlanner.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("stock_key")

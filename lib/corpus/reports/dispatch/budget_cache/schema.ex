@@ -17,7 +17,6 @@ defmodule Corpus.Reports.Dispatch.BudgetCache.Schema do
     |> cast(attrs, [:budget_key, :priority])
     |> validate_required([:budget_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

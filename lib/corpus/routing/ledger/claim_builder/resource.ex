@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Ledger.ClaimBuilder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Ledger.ClaimBuilder.Resource
   end
 end
 
 defmodule Corpus.Routing.Ledger.ClaimBuilder.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Ledger.ClaimBuilder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Ledger.ClaimBuilder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Routing.Ledger.ClaimBuilder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,5 +1,6 @@
 defmodule CorpusWeb.Catalog.Support.Dispatch.Analytics.Operations.Operations.Internal.RoutePlanner.Controller do
   use CorpusWeb, :controller
+
   alias Corpus.Catalog.Support.Dispatch.Analytics.Operations.Operations.Internal.RoutePlanner.Context
 
   def show(conn, %{"key" => key}) do
@@ -11,8 +12,11 @@ defmodule CorpusWeb.Catalog.Support.Dispatch.Analytics.Operations.Operations.Int
 
   def create(conn, attrs) do
     case Context.submit(attrs) do
-      {:ok, {_tag, %{id: id}}} -> conn |> put_status(:created) |> json(%{id: id})
-      {:error, _} -> conn |> put_status(:unprocessable_entity) |> json(%{error: "invalid route_key"})
+      {:ok, {_tag, %{id: id}}} ->
+        conn |> put_status(:created) |> json(%{id: id})
+
+      {:error, _} ->
+        conn |> put_status(:unprocessable_entity) |> json(%{error: "invalid route_key"})
     end
   end
 end

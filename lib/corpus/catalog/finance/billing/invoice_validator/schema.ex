@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Finance.Billing.InvoiceValidator.Schema do
   schema "catalogfinancebilling_invoice_validator" do
     field :invoice_key, :string
     field :priority, :integer, default: 7
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -20,8 +21,9 @@ defmodule Corpus.Catalog.Finance.Billing.InvoiceValidator.Schema do
     record
     |> cast(attrs, [:invoice_key, :priority])
     |> validate_required([:invoice_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

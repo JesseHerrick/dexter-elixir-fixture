@@ -1,12 +1,15 @@
 defmodule Corpus.Returns.Finance.TicketMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.Finance.TicketMapper.Resource
   end
 end
 
 defmodule Corpus.Returns.Finance.TicketMapper.Resource do
-  use Ash.Resource, domain: Corpus.Returns.Finance.TicketMapper.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Returns.Finance.TicketMapper.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Returns.Finance.TicketMapper.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

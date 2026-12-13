@@ -1,5 +1,6 @@
 defmodule Corpus.Support.Ledger.ItemReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Ledger.ItemReader.Resource
   end
@@ -21,7 +22,6 @@ defmodule Corpus.Support.Ledger.ItemReader.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

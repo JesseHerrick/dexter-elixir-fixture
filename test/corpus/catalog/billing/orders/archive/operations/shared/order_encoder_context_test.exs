@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Billing.Orders.Archive.Operations.Shared.OrderEncoder.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Billing.Orders.Archive.Operations.Shared.OrderEncoder.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Billing.Orders.Archive.Operations.Shared.OrderEncoder.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("order_key")

@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Dispatch.Routing.CartReader.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:cart_hint, :quote_hint, :credit_hint, :entry_hint, :budget_hint, :invoice_hint, ] do
+      for field <- [
+            :cart_hint,
+            :quote_hint,
+            :credit_hint,
+            :entry_hint,
+            :budget_hint,
+            :invoice_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

@@ -1,12 +1,15 @@
 defmodule Corpus.Support.Finance.ClaimValidator.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Finance.ClaimValidator.Resource
   end
 end
 
 defmodule Corpus.Support.Finance.ClaimValidator.Resource do
-  use Ash.Resource, domain: Corpus.Support.Finance.ClaimValidator.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Support.Finance.ClaimValidator.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Support.Finance.ClaimValidator.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,6 +1,12 @@
 defmodule Corpus.Payments.Orders.Shared.Regional.Analytics.ClaimAdapter.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Payments.Orders.Shared.Regional.Analytics.ClaimAdapter.{Batch, Context, Export, Schema}
+
+  alias Corpus.Payments.Orders.Shared.Regional.Analytics.ClaimAdapter.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("claim_key")

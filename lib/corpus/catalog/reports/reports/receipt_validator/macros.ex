@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Reports.Reports.ReceiptValidator.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:order_hint, :route_hint, :stock_hint, :record_hint, ] do
+      for field <- [:order_hint, :route_hint, :stock_hint, :record_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

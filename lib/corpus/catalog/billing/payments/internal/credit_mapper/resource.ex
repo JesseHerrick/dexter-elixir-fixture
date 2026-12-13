@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Billing.Payments.Internal.CreditMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Billing.Payments.Internal.CreditMapper.Resource
   end
 end
 
 defmodule Corpus.Catalog.Billing.Payments.Internal.CreditMapper.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Billing.Payments.Internal.CreditMapper.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Billing.Payments.Internal.CreditMapper.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Catalog.Billing.Payments.Internal.CreditMapper.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

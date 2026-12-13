@@ -1,12 +1,15 @@
 defmodule Corpus.Payments.Billing.TicketCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.Billing.TicketCache.Resource
   end
 end
 
 defmodule Corpus.Payments.Billing.TicketCache.Resource do
-  use Ash.Resource, domain: Corpus.Payments.Billing.TicketCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Payments.Billing.TicketCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Payments.Billing.TicketCache.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

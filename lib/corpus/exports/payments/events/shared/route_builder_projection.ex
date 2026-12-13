@@ -3,7 +3,8 @@ defprotocol Corpus.Payments.Events.Shared.RouteBuilder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Payments.Events.Shared.RouteBuilder.Export, for: Corpus.Payments.Events.Shared.RouteBuilder.Schema do
+defimpl Corpus.Payments.Events.Shared.RouteBuilder.Export,
+  for: Corpus.Payments.Events.Shared.RouteBuilder.Schema do
   def export(%{id: id, route_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

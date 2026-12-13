@@ -11,8 +11,16 @@ defmodule Corpus.Ledger.Events.OrderDecoder.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:credit_hint, :budget_hint, :ticket_hint, :cart_hint, :order_hint, :stock_hint, ] do
+      for field <- [
+            :credit_hint,
+            :budget_hint,
+            :ticket_hint,
+            :cart_hint,
+            :order_hint,
+            :stock_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

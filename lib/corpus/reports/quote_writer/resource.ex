@@ -1,5 +1,6 @@
 defmodule Corpus.Reports.QuoteWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.QuoteWriter.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Reports.QuoteWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

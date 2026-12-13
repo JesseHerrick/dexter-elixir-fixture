@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Support.Dispatch.Analytics.Operations.Operations.Intern
   schema "catalogsupportdispatch_route_planner" do
     field :route_key, :string
     field :priority, :integer, default: 11
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -22,8 +23,9 @@ defmodule Corpus.Catalog.Support.Dispatch.Analytics.Operations.Operations.Intern
     record
     |> cast(attrs, [:route_key, :priority])
     |> validate_required([:route_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

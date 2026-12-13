@@ -1,5 +1,6 @@
 defmodule Corpus.Orders.Routing.CartStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Routing.CartStore.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Orders.Routing.CartStore.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

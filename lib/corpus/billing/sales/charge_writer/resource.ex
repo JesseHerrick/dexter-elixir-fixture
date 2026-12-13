@@ -1,12 +1,15 @@
 defmodule Corpus.Billing.Sales.ChargeWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Billing.Sales.ChargeWriter.Resource
   end
 end
 
 defmodule Corpus.Billing.Sales.ChargeWriter.Resource do
-  use Ash.Resource, domain: Corpus.Billing.Sales.ChargeWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Billing.Sales.ChargeWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Billing.Sales.ChargeWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

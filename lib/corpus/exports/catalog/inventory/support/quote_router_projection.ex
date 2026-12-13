@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Inventory.Support.QuoteRouter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Inventory.Support.QuoteRouter.Export, for: Corpus.Catalog.Inventory.Support.QuoteRouter.Schema do
+defimpl Corpus.Catalog.Inventory.Support.QuoteRouter.Export,
+  for: Corpus.Catalog.Inventory.Support.QuoteRouter.Schema do
   def export(%{id: id, quote_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

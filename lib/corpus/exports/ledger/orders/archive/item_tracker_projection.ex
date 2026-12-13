@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Orders.Archive.ItemTracker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Orders.Archive.ItemTracker.Export, for: Corpus.Ledger.Orders.Archive.ItemTracker.Schema do
+defimpl Corpus.Ledger.Orders.Archive.ItemTracker.Export,
+  for: Corpus.Ledger.Orders.Archive.ItemTracker.Schema do
   def export(%{id: id, item_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

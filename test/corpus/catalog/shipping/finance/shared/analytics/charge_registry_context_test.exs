@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Shipping.Finance.Shared.Analytics.ChargeRegistry.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Shipping.Finance.Shared.Analytics.ChargeRegistry.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Shipping.Finance.Shared.Analytics.ChargeRegistry.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("charge_key")

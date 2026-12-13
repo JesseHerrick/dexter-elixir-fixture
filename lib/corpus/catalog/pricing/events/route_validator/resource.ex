@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Pricing.Events.RouteValidator.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Pricing.Events.RouteValidator.Resource
   end
 end
 
 defmodule Corpus.Catalog.Pricing.Events.RouteValidator.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Pricing.Events.RouteValidator.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Pricing.Events.RouteValidator.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Catalog.Pricing.Events.RouteValidator.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

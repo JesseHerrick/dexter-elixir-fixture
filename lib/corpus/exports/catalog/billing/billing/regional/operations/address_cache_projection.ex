@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Billing.Billing.Regional.Operations.AddressCache.Expo
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Billing.Billing.Regional.Operations.AddressCache.Export, for: Corpus.Catalog.Billing.Billing.Regional.Operations.AddressCache.Schema do
+defimpl Corpus.Catalog.Billing.Billing.Regional.Operations.AddressCache.Export,
+  for: Corpus.Catalog.Billing.Billing.Regional.Operations.AddressCache.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Catalog.Billing.Billing.Regional.Operations.AddressCache.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Billing.Billing.Regional.Operations.AddressCache.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Billing.Billing.Regional.Operations.AddressCache.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

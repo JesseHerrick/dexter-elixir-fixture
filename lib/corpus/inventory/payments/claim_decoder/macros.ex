@@ -11,8 +11,9 @@ defmodule Corpus.Inventory.Payments.ClaimDecoder.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:receipt_hint, :shipment_hint, :budget_hint, :entry_hint, ] do
+      for field <- [:receipt_hint, :shipment_hint, :budget_hint, :entry_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

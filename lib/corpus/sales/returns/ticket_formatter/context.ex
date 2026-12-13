@@ -12,8 +12,10 @@ defmodule Corpus.Sales.Returns.TicketFormatter.Context do
     for {key, {:ok, value}} <- [
           {:account_hint, fetch_account_hint(record)},
           {:entry_hint, fetch_entry_hint(record)},
-          {:item_hint, fetch_item_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:item_hint, fetch_item_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +23,8 @@ defmodule Corpus.Sales.Returns.TicketFormatter.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.ticket_key) do
           {:ok, tagged(result)}
         end

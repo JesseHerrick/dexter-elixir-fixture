@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Pricing.Dispatch.Internal.Archive.ItemReader.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Pricing.Dispatch.Internal.Archive.ItemReader.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Pricing.Dispatch.Internal.Archive.ItemReader.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("item_key")

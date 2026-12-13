@@ -1,6 +1,12 @@
 defmodule Corpus.Inventory.Sales.Internal.Analytics.Regional.CartTracker.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Inventory.Sales.Internal.Analytics.Regional.CartTracker.{Batch, Context, Export, Schema}
+
+  alias Corpus.Inventory.Sales.Internal.Analytics.Regional.CartTracker.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("cart_key")

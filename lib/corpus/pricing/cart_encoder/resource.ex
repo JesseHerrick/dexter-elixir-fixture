@@ -1,5 +1,6 @@
 defmodule Corpus.Pricing.CartEncoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.CartEncoder.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Pricing.CartEncoder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

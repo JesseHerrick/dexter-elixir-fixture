@@ -1,5 +1,6 @@
 defmodule Corpus.Routing.Ledger.ItemFilter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Ledger.ItemFilter.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Routing.Ledger.ItemFilter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

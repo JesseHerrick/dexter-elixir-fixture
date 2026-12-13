@@ -1,5 +1,6 @@
 defmodule Corpus.Orders.OrderTracker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.OrderTracker.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Orders.OrderTracker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -11,15 +11,25 @@ defmodule Corpus.Catalog.Dispatch.Billing.Operations.Internal.BatchPlanner.Tagge
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:order_hint, :address_hint, :cart_hint, :charge_hint, :invoice_hint, :stock_hint, ] do
+      for field <- [
+            :order_hint,
+            :address_hint,
+            :cart_hint,
+            :charge_hint,
+            :invoice_hint,
+            :stock_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end
       end
 
     quote do
-      import Corpus.Catalog.Dispatch.Billing.Operations.Internal.BatchPlanner.Tagged, only: [dispatch: 2]
+      import Corpus.Catalog.Dispatch.Billing.Operations.Internal.BatchPlanner.Tagged,
+        only: [dispatch: 2]
+
       unquote_splicing(accessors)
       def tagged(value), do: {unquote(tag), value}
       defoverridable tagged: 1

@@ -21,7 +21,6 @@ defmodule Corpus.Catalog.Dispatch.Dispatch.Analytics.Analytics.BatchResolver.Sch
     |> cast(attrs, [:batch_key, :priority])
     |> validate_required([:batch_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

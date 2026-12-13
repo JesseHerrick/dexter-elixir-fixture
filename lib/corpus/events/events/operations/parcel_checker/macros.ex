@@ -11,8 +11,16 @@ defmodule Corpus.Events.Events.Operations.ParcelChecker.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:credit_hint, :parcel_hint, :account_hint, :ticket_hint, :charge_hint, :quote_hint, ] do
+      for field <- [
+            :credit_hint,
+            :parcel_hint,
+            :account_hint,
+            :ticket_hint,
+            :charge_hint,
+            :quote_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

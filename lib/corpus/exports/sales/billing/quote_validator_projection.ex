@@ -3,7 +3,8 @@ defprotocol Corpus.Sales.Billing.QuoteValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Sales.Billing.QuoteValidator.Export, for: Corpus.Sales.Billing.QuoteValidator.Schema do
+defimpl Corpus.Sales.Billing.QuoteValidator.Export,
+  for: Corpus.Sales.Billing.QuoteValidator.Schema do
   def export(%{id: id, quote_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

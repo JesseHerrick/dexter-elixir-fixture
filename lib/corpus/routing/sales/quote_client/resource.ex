@@ -1,5 +1,6 @@
 defmodule Corpus.Routing.Sales.QuoteClient.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Sales.QuoteClient.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Routing.Sales.QuoteClient.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -1,5 +1,6 @@
 defmodule Corpus.Inventory.AccountStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.AccountStore.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Inventory.AccountStore.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

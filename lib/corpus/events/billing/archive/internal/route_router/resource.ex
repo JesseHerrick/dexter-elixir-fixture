@@ -1,12 +1,15 @@
 defmodule Corpus.Events.Billing.Archive.Internal.RouteRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.Billing.Archive.Internal.RouteRouter.Resource
   end
 end
 
 defmodule Corpus.Events.Billing.Archive.Internal.RouteRouter.Resource do
-  use Ash.Resource, domain: Corpus.Events.Billing.Archive.Internal.RouteRouter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Events.Billing.Archive.Internal.RouteRouter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Events.Billing.Archive.Internal.RouteRouter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

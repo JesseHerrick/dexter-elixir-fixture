@@ -1,5 +1,6 @@
 defmodule Corpus.Pricing.ChargeClient.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.ChargeClient.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Pricing.ChargeClient.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,12 +1,15 @@
 defmodule Corpus.Inventory.Dispatch.ReceiptChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.Dispatch.ReceiptChecker.Resource
   end
 end
 
 defmodule Corpus.Inventory.Dispatch.ReceiptChecker.Resource do
-  use Ash.Resource, domain: Corpus.Inventory.Dispatch.ReceiptChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Inventory.Dispatch.ReceiptChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Inventory.Dispatch.ReceiptChecker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

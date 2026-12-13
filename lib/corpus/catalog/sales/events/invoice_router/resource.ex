@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Sales.Events.InvoiceRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Sales.Events.InvoiceRouter.Resource
   end
 end
 
 defmodule Corpus.Catalog.Sales.Events.InvoiceRouter.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Sales.Events.InvoiceRouter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Sales.Events.InvoiceRouter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Catalog.Sales.Events.InvoiceRouter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

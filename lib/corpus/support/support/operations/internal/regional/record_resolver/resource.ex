@@ -1,12 +1,15 @@
 defmodule Corpus.Support.Support.Operations.Internal.Regional.RecordResolver.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Support.Operations.Internal.Regional.RecordResolver.Resource
   end
 end
 
 defmodule Corpus.Support.Support.Operations.Internal.Regional.RecordResolver.Resource do
-  use Ash.Resource, domain: Corpus.Support.Support.Operations.Internal.Regional.RecordResolver.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Support.Support.Operations.Internal.Regional.RecordResolver.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Support.Support.Operations.Internal.Regional.RecordResolver.Res
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

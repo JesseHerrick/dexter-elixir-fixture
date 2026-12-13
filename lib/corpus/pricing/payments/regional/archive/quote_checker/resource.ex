@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Payments.Regional.Archive.QuoteChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Payments.Regional.Archive.QuoteChecker.Resource
   end
 end
 
 defmodule Corpus.Pricing.Payments.Regional.Archive.QuoteChecker.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Payments.Regional.Archive.QuoteChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Payments.Regional.Archive.QuoteChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Pricing.Payments.Regional.Archive.QuoteChecker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

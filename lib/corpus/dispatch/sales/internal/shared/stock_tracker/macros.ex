@@ -11,8 +11,16 @@ defmodule Corpus.Dispatch.Sales.Internal.Shared.StockTracker.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:claim_hint, :receipt_hint, :route_hint, :credit_hint, :charge_hint, :entry_hint, ] do
+      for field <- [
+            :claim_hint,
+            :receipt_hint,
+            :route_hint,
+            :credit_hint,
+            :charge_hint,
+            :entry_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

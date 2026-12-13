@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Shipping.Events.AddressRegistry.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Shipping.Events.AddressRegistry.Export, for: Corpus.Catalog.Shipping.Events.AddressRegistry.Schema do
+defimpl Corpus.Catalog.Shipping.Events.AddressRegistry.Export,
+  for: Corpus.Catalog.Shipping.Events.AddressRegistry.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

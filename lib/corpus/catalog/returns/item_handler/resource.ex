@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Returns.ItemHandler.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Returns.ItemHandler.Resource
   end
 end
 
 defmodule Corpus.Catalog.Returns.ItemHandler.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Returns.ItemHandler.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Returns.ItemHandler.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Catalog.Returns.ItemHandler.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

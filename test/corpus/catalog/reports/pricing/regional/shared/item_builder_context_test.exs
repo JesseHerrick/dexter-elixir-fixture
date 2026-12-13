@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Reports.Pricing.Regional.Shared.ItemBuilder.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Reports.Pricing.Regional.Shared.ItemBuilder.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Reports.Pricing.Regional.Shared.ItemBuilder.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("item_key")

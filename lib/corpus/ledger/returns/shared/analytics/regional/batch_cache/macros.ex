@@ -11,15 +11,18 @@ defmodule Corpus.Ledger.Returns.Shared.Analytics.Regional.BatchCache.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:account_hint, ] do
+      for field <- [:account_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end
       end
 
     quote do
-      import Corpus.Ledger.Returns.Shared.Analytics.Regional.BatchCache.Tagged, only: [dispatch: 2]
+      import Corpus.Ledger.Returns.Shared.Analytics.Regional.BatchCache.Tagged,
+        only: [dispatch: 2]
+
       unquote_splicing(accessors)
       def tagged(value), do: {unquote(tag), value}
       defoverridable tagged: 1

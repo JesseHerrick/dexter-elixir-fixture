@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.Ledger.TicketClient.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Ledger.TicketClient.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Sales.Ledger.TicketClient.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Dispatch.Support.Operations.AddressTracker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Dispatch.Support.Operations.AddressTracker.Export, for: Corpus.Catalog.Dispatch.Support.Operations.AddressTracker.Schema do
+defimpl Corpus.Catalog.Dispatch.Support.Operations.AddressTracker.Export,
+  for: Corpus.Catalog.Dispatch.Support.Operations.AddressTracker.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Catalog.Dispatch.Support.Operations.AddressTracker.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Dispatch.Support.Operations.AddressTracker.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Dispatch.Support.Operations.AddressTracker.Export.export(record, options)}
     end
   end
 end

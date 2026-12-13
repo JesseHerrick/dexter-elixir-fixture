@@ -1,12 +1,15 @@
 defmodule Corpus.Support.Payments.ClaimEncoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Payments.ClaimEncoder.Resource
   end
 end
 
 defmodule Corpus.Support.Payments.ClaimEncoder.Resource do
-  use Ash.Resource, domain: Corpus.Support.Payments.ClaimEncoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Support.Payments.ClaimEncoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Support.Payments.ClaimEncoder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

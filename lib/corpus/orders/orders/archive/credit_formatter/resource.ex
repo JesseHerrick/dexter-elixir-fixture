@@ -1,12 +1,15 @@
 defmodule Corpus.Orders.Orders.Archive.CreditFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Orders.Archive.CreditFormatter.Resource
   end
 end
 
 defmodule Corpus.Orders.Orders.Archive.CreditFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Orders.Orders.Archive.CreditFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Orders.Orders.Archive.CreditFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Orders.Orders.Archive.CreditFormatter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -15,8 +15,10 @@ defmodule Corpus.Catalog.Returns.Support.Regional.Regional.InvoiceFormatter.Cont
           {:stock_hint, fetch_stock_hint(record)},
           {:record_hint, fetch_record_hint(record)},
           {:batch_hint, fetch_batch_hint(record)},
-          {:claim_hint, fetch_claim_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:claim_hint, fetch_claim_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -24,7 +26,8 @@ defmodule Corpus.Catalog.Returns.Support.Regional.Regional.InvoiceFormatter.Cont
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.invoice_key) do
           {:ok, tagged(result)}
         end

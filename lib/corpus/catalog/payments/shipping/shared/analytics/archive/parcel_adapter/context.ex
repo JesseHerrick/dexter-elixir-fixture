@@ -1,5 +1,7 @@
 defmodule Corpus.Catalog.Payments.Shipping.Shared.Analytics.Archive.ParcelAdapter.Context do
-  use Corpus.Catalog.Payments.Shipping.Shared.Analytics.Archive.ParcelAdapter.Tagged, tag: :pending
+  use Corpus.Catalog.Payments.Shipping.Shared.Analytics.Archive.ParcelAdapter.Tagged,
+    tag: :pending
+
   alias Corpus.Catalog.Payments.Shipping.Shared.Analytics.Archive.ParcelAdapter.{Resource, Schema}
 
   defdelegate lookup(key), to: Resource, as: :find_parcel_key
@@ -11,8 +13,10 @@ defmodule Corpus.Catalog.Payments.Shipping.Shared.Analytics.Archive.ParcelAdapte
   def hints(record) do
     for {key, {:ok, value}} <- [
           {:route_hint, fetch_route_hint(record)},
-          {:order_hint, fetch_order_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:order_hint, fetch_order_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -20,7 +24,8 @@ defmodule Corpus.Catalog.Payments.Shipping.Shared.Analytics.Archive.ParcelAdapte
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.parcel_key) do
           {:ok, tagged(result)}
         end

@@ -14,8 +14,10 @@ defmodule Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Context d
           {:stock_hint, fetch_stock_hint(record)},
           {:credit_hint, fetch_credit_hint(record)},
           {:charge_hint, fetch_charge_hint(record)},
-          {:order_hint, fetch_order_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:order_hint, fetch_order_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -23,7 +25,8 @@ defmodule Corpus.Billing.Operations.Internal.Internal.AccountFormatter.Context d
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.account_key) do
           {:ok, tagged(result)}
         end

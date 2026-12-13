@@ -3,7 +3,8 @@ defprotocol Corpus.Orders.Dispatch.ParcelDecoder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Orders.Dispatch.ParcelDecoder.Export, for: Corpus.Orders.Dispatch.ParcelDecoder.Schema do
+defimpl Corpus.Orders.Dispatch.ParcelDecoder.Export,
+  for: Corpus.Orders.Dispatch.ParcelDecoder.Schema do
   def export(%{id: id, parcel_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

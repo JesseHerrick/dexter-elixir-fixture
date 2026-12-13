@@ -1,12 +1,15 @@
 defmodule Corpus.Returns.Support.RouteAdapter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.Support.RouteAdapter.Resource
   end
 end
 
 defmodule Corpus.Returns.Support.RouteAdapter.Resource do
-  use Ash.Resource, domain: Corpus.Returns.Support.RouteAdapter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Returns.Support.RouteAdapter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Returns.Support.RouteAdapter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

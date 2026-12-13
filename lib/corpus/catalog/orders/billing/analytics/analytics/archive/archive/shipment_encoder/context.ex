@@ -1,6 +1,11 @@
 defmodule Corpus.Catalog.Orders.Billing.Analytics.Analytics.Archive.Archive.ShipmentEncoder.Context do
-  use Corpus.Catalog.Orders.Billing.Analytics.Analytics.Archive.Archive.ShipmentEncoder.Tagged, tag: :queued
-  alias Corpus.Catalog.Orders.Billing.Analytics.Analytics.Archive.Archive.ShipmentEncoder.{Resource, Schema}
+  use Corpus.Catalog.Orders.Billing.Analytics.Analytics.Archive.Archive.ShipmentEncoder.Tagged,
+    tag: :queued
+
+  alias Corpus.Catalog.Orders.Billing.Analytics.Analytics.Archive.Archive.ShipmentEncoder.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_shipment_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -12,8 +17,10 @@ defmodule Corpus.Catalog.Orders.Billing.Analytics.Analytics.Archive.Archive.Ship
     for {key, {:ok, value}} <- [
           {:stock_hint, fetch_stock_hint(record)},
           {:order_hint, fetch_order_hint(record)},
-          {:shipment_hint, fetch_shipment_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:shipment_hint, fetch_shipment_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +28,8 @@ defmodule Corpus.Catalog.Orders.Billing.Analytics.Analytics.Archive.Archive.Ship
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.shipment_key) do
           {:ok, tagged(result)}
         end

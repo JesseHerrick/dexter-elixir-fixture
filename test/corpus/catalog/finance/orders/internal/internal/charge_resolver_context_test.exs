@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Finance.Orders.Internal.Internal.ChargeResolver.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Finance.Orders.Internal.Internal.ChargeResolver.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Finance.Orders.Internal.Internal.ChargeResolver.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("charge_key")

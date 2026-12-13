@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Returns.Ledger.ParcelReader.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:record_hint, :charge_hint, :claim_hint, :address_hint, :invoice_hint, ] do
+      for field <- [:record_hint, :charge_hint, :claim_hint, :address_hint, :invoice_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

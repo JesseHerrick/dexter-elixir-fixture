@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Dispatch.Events.Analytics.QuoteResolver.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:address_hint, :order_hint, :batch_hint, :ticket_hint, :entry_hint, :account_hint, ] do
+      for field <- [
+            :address_hint,
+            :order_hint,
+            :batch_hint,
+            :ticket_hint,
+            :entry_hint,
+            :account_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

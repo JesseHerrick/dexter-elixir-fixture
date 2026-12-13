@@ -11,8 +11,9 @@ defmodule Corpus.Returns.Events.TicketFilter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:claim_hint, :quote_hint, :batch_hint, :record_hint, :parcel_hint, :item_hint, ] do
+      for field <- [:claim_hint, :quote_hint, :batch_hint, :record_hint, :parcel_hint, :item_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

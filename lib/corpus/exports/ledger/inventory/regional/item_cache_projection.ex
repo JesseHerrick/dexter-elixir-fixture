@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Inventory.Regional.ItemCache.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Inventory.Regional.ItemCache.Export, for: Corpus.Ledger.Inventory.Regional.ItemCache.Schema do
+defimpl Corpus.Ledger.Inventory.Regional.ItemCache.Export,
+  for: Corpus.Ledger.Inventory.Regional.ItemCache.Schema do
   def export(%{id: id, item_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -6,6 +6,7 @@ defmodule Corpus.Routing.Catalog.OrderBuilder.Schema do
   schema "routingcatalog_order_builder" do
     field :order_key, :string
     field :priority, :integer, default: 11
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Routing.Catalog.OrderBuilder.Schema do
     record
     |> cast(attrs, [:order_key, :priority])
     |> validate_required([:order_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

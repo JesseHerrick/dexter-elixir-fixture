@@ -13,8 +13,10 @@ defmodule Corpus.Catalog.Inventory.Ledger.EntryTracker.Context do
           {:account_hint, fetch_account_hint(record)},
           {:receipt_hint, fetch_receipt_hint(record)},
           {:shipment_hint, fetch_shipment_hint(record)},
-          {:entry_hint, fetch_entry_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:entry_hint, fetch_entry_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Catalog.Inventory.Ledger.EntryTracker.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.entry_key) do
           {:ok, tagged(result)}
         end

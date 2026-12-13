@@ -3,7 +3,8 @@ defprotocol Corpus.Pricing.Events.Regional.Internal.AccountRegistry.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Pricing.Events.Regional.Internal.AccountRegistry.Export, for: Corpus.Pricing.Events.Regional.Internal.AccountRegistry.Schema do
+defimpl Corpus.Pricing.Events.Regional.Internal.AccountRegistry.Export,
+  for: Corpus.Pricing.Events.Regional.Internal.AccountRegistry.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

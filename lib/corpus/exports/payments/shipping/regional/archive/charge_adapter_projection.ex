@@ -3,7 +3,8 @@ defprotocol Corpus.Payments.Shipping.Regional.Archive.ChargeAdapter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Payments.Shipping.Regional.Archive.ChargeAdapter.Export, for: Corpus.Payments.Shipping.Regional.Archive.ChargeAdapter.Schema do
+defimpl Corpus.Payments.Shipping.Regional.Archive.ChargeAdapter.Export,
+  for: Corpus.Payments.Shipping.Regional.Archive.ChargeAdapter.Schema do
   def export(%{id: id, charge_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

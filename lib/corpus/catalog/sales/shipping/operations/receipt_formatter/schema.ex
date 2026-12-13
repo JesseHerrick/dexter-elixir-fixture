@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Sales.Shipping.Operations.ReceiptFormatter.Schema do
   schema "catalogsalesshipping_receipt_formatter" do
     field :receipt_key, :string
     field :priority, :integer, default: 8
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -24,8 +25,9 @@ defmodule Corpus.Catalog.Sales.Shipping.Operations.ReceiptFormatter.Schema do
     record
     |> cast(attrs, [:receipt_key, :priority])
     |> validate_required([:receipt_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

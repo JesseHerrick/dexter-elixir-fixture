@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Returns.Pricing.ShipmentChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Returns.Pricing.ShipmentChecker.Resource
   end
 end
 
 defmodule Corpus.Catalog.Returns.Pricing.ShipmentChecker.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Returns.Pricing.ShipmentChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Returns.Pricing.ShipmentChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Catalog.Returns.Pricing.ShipmentChecker.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

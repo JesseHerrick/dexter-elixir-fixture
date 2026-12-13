@@ -1,6 +1,11 @@
 defmodule Corpus.Support.Inventory.Analytics.Regional.Regional.Operations.AccountClient.Context do
-  use Corpus.Support.Inventory.Analytics.Regional.Regional.Operations.AccountClient.Tagged, tag: :draft
-  alias Corpus.Support.Inventory.Analytics.Regional.Regional.Operations.AccountClient.{Resource, Schema}
+  use Corpus.Support.Inventory.Analytics.Regional.Regional.Operations.AccountClient.Tagged,
+    tag: :draft
+
+  alias Corpus.Support.Inventory.Analytics.Regional.Regional.Operations.AccountClient.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_account_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -12,8 +17,10 @@ defmodule Corpus.Support.Inventory.Analytics.Regional.Regional.Operations.Accoun
     for {key, {:ok, value}} <- [
           {:cart_hint, fetch_cart_hint(record)},
           {:account_hint, fetch_account_hint(record)},
-          {:entry_hint, fetch_entry_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:entry_hint, fetch_entry_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +28,8 @@ defmodule Corpus.Support.Inventory.Analytics.Regional.Regional.Operations.Accoun
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.account_key) do
           {:ok, tagged(result)}
         end

@@ -1,12 +1,15 @@
 defmodule Corpus.Inventory.Pricing.BudgetFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.Pricing.BudgetFormatter.Resource
   end
 end
 
 defmodule Corpus.Inventory.Pricing.BudgetFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Inventory.Pricing.BudgetFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Inventory.Pricing.BudgetFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Inventory.Pricing.BudgetFormatter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

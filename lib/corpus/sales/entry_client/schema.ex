@@ -6,6 +6,7 @@ defmodule Corpus.Sales.EntryClient.Schema do
   schema "sales_entry_client" do
     field :entry_key, :string
     field :priority, :integer, default: 5
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -23,8 +24,9 @@ defmodule Corpus.Sales.EntryClient.Schema do
     record
     |> cast(attrs, [:entry_key, :priority])
     |> validate_required([:entry_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

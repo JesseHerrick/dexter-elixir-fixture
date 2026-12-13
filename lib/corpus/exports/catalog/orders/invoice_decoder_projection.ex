@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Orders.InvoiceDecoder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Orders.InvoiceDecoder.Export, for: Corpus.Catalog.Orders.InvoiceDecoder.Schema do
+defimpl Corpus.Catalog.Orders.InvoiceDecoder.Export,
+  for: Corpus.Catalog.Orders.InvoiceDecoder.Schema do
   def export(%{id: id, invoice_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -11,8 +11,16 @@ defmodule Corpus.Payments.Finance.Analytics.Regional.ReceiptClient.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:record_hint, :order_hint, :address_hint, :shipment_hint, :item_hint, :receipt_hint, ] do
+      for field <- [
+            :record_hint,
+            :order_hint,
+            :address_hint,
+            :shipment_hint,
+            :item_hint,
+            :receipt_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

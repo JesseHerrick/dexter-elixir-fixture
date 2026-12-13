@@ -3,7 +3,8 @@ defprotocol Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Export 
   def export(record, options)
 end
 
-defimpl Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Export, for: Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Schema do
+defimpl Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Export,
+  for: Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Export.export(record, options)}
+      {id,
+       Corpus.Routing.Inventory.Shared.Archive.Analytics.ClaimStore.Export.export(record, options)}
     end
   end
 end

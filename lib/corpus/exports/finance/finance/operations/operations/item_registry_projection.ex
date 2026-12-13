@@ -3,7 +3,8 @@ defprotocol Corpus.Finance.Finance.Operations.Operations.ItemRegistry.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Finance.Finance.Operations.Operations.ItemRegistry.Export, for: Corpus.Finance.Finance.Operations.Operations.ItemRegistry.Schema do
+defimpl Corpus.Finance.Finance.Operations.Operations.ItemRegistry.Export,
+  for: Corpus.Finance.Finance.Operations.Operations.ItemRegistry.Schema do
   def export(%{id: id, item_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Finance.Finance.Operations.Operations.ItemRegistry.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Finance.Finance.Operations.Operations.ItemRegistry.Export.export(record, options)}
+      {id,
+       Corpus.Finance.Finance.Operations.Operations.ItemRegistry.Export.export(record, options)}
     end
   end
 end

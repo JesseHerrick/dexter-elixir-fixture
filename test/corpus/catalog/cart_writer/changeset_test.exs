@@ -16,8 +16,10 @@ defmodule Corpus.Catalog.CartWriter.ChangesetTest do
       multi = Batch.transaction([{:skip, %{}} | entries], :retry)
 
       assert [first, second] =
-               for {{_, index}, {:insert, changeset, _}} <- Ecto.Multi.to_list(multi),
-                   do: {index, Ecto.Changeset.get_field(changeset, :cart_key)}
+               for(
+                 {{_, index}, {:insert, changeset, _}} <- Ecto.Multi.to_list(multi),
+                 do: {index, Ecto.Changeset.get_field(changeset, :cart_key)}
+               )
 
       assert {first, second} == {{0, "first"}, {1, "second"}}
     end

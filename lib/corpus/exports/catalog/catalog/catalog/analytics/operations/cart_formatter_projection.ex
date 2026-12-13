@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Catalog.Catalog.Analytics.Operations.CartFormatter.Ex
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Catalog.Catalog.Analytics.Operations.CartFormatter.Export, for: Corpus.Catalog.Catalog.Catalog.Analytics.Operations.CartFormatter.Schema do
+defimpl Corpus.Catalog.Catalog.Catalog.Analytics.Operations.CartFormatter.Export,
+  for: Corpus.Catalog.Catalog.Catalog.Analytics.Operations.CartFormatter.Schema do
   def export(%{id: id, cart_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Catalog.Catalog.Catalog.Analytics.Operations.CartFormatter.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Catalog.Catalog.Analytics.Operations.CartFormatter.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Catalog.Catalog.Analytics.Operations.CartFormatter.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

@@ -3,7 +3,8 @@ defprotocol Corpus.Inventory.Support.OrderCache.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Inventory.Support.OrderCache.Export, for: Corpus.Inventory.Support.OrderCache.Schema do
+defimpl Corpus.Inventory.Support.OrderCache.Export,
+  for: Corpus.Inventory.Support.OrderCache.Schema do
   def export(%{id: id, order_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

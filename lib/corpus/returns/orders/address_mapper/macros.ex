@@ -11,8 +11,9 @@ defmodule Corpus.Returns.Orders.AddressMapper.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:cart_hint, :entry_hint, :claim_hint, :order_hint, :quote_hint, ] do
+      for field <- [:cart_hint, :entry_hint, :claim_hint, :order_hint, :quote_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

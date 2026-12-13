@@ -1,12 +1,15 @@
 defmodule Corpus.Returns.Reports.Internal.Operations.BatchRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.Reports.Internal.Operations.BatchRegistry.Resource
   end
 end
 
 defmodule Corpus.Returns.Reports.Internal.Operations.BatchRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Returns.Reports.Internal.Operations.BatchRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Returns.Reports.Internal.Operations.BatchRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Returns.Reports.Internal.Operations.BatchRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

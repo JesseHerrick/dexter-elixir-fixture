@@ -6,6 +6,7 @@ defmodule Corpus.Reports.Finance.ItemMapper.Schema do
   schema "reportsfinance_item_mapper" do
     field :item_key, :string
     field :priority, :integer, default: 10
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -20,8 +21,9 @@ defmodule Corpus.Reports.Finance.ItemMapper.Schema do
     record
     |> cast(attrs, [:item_key, :priority])
     |> validate_required([:item_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

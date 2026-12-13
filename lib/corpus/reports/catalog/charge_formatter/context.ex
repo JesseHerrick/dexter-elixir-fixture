@@ -14,8 +14,10 @@ defmodule Corpus.Reports.Catalog.ChargeFormatter.Context do
           {:quote_hint, fetch_quote_hint(record)},
           {:shipment_hint, fetch_shipment_hint(record)},
           {:parcel_hint, fetch_parcel_hint(record)},
-          {:entry_hint, fetch_entry_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:entry_hint, fetch_entry_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -23,7 +25,8 @@ defmodule Corpus.Reports.Catalog.ChargeFormatter.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.charge_key) do
           {:ok, tagged(result)}
         end

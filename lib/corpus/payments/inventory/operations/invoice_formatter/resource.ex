@@ -1,12 +1,15 @@
 defmodule Corpus.Payments.Inventory.Operations.InvoiceFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.Inventory.Operations.InvoiceFormatter.Resource
   end
 end
 
 defmodule Corpus.Payments.Inventory.Operations.InvoiceFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Payments.Inventory.Operations.InvoiceFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Payments.Inventory.Operations.InvoiceFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Payments.Inventory.Operations.InvoiceFormatter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Routing.RecordChecker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Routing.RecordChecker.Export, for: Corpus.Ledger.Routing.RecordChecker.Schema do
+defimpl Corpus.Ledger.Routing.RecordChecker.Export,
+  for: Corpus.Ledger.Routing.RecordChecker.Schema do
   def export(%{id: id, record_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

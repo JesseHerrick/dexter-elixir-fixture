@@ -1,6 +1,12 @@
 defmodule Corpus.Shipping.Dispatch.Regional.Regional.Archive.CreditFormatter.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Shipping.Dispatch.Regional.Regional.Archive.CreditFormatter.{Batch, Context, Export, Schema}
+
+  alias Corpus.Shipping.Dispatch.Regional.Regional.Archive.CreditFormatter.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("credit_key")

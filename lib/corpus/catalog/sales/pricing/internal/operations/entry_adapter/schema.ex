@@ -20,7 +20,6 @@ defmodule Corpus.Catalog.Sales.Pricing.Internal.Operations.EntryAdapter.Schema d
     |> cast(attrs, [:entry_key, :priority])
     |> validate_required([:entry_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Support.Events.AddressPlanner.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:shipment_hint, :stock_hint, :quote_hint, :invoice_hint, :route_hint, :order_hint, ] do
+      for field <- [
+            :shipment_hint,
+            :stock_hint,
+            :quote_hint,
+            :invoice_hint,
+            :route_hint,
+            :order_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

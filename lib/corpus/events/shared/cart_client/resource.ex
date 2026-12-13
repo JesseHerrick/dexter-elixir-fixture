@@ -1,5 +1,6 @@
 defmodule Corpus.Events.Shared.CartClient.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.Shared.CartClient.Resource
   end
@@ -21,7 +22,6 @@ defmodule Corpus.Events.Shared.CartClient.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -6,6 +6,7 @@ defmodule Corpus.Reports.Events.RouteCache.Schema do
   schema "reportsevents_route_cache" do
     field :route_key, :string
     field :priority, :integer, default: 17
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -24,8 +25,9 @@ defmodule Corpus.Reports.Events.RouteCache.Schema do
     record
     |> cast(attrs, [:route_key, :priority])
     |> validate_required([:route_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

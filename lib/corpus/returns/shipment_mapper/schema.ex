@@ -6,6 +6,7 @@ defmodule Corpus.Returns.ShipmentMapper.Schema do
   schema "returns_shipment_mapper" do
     field :shipment_key, :string
     field :priority, :integer, default: 12
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -23,8 +24,9 @@ defmodule Corpus.Returns.ShipmentMapper.Schema do
     record
     |> cast(attrs, [:shipment_key, :priority])
     |> validate_required([:shipment_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

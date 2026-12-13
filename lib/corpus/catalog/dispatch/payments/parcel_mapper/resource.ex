@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Dispatch.Payments.ParcelMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Dispatch.Payments.ParcelMapper.Resource
   end
 end
 
 defmodule Corpus.Catalog.Dispatch.Payments.ParcelMapper.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Dispatch.Payments.ParcelMapper.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Dispatch.Payments.ParcelMapper.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Catalog.Dispatch.Payments.ParcelMapper.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

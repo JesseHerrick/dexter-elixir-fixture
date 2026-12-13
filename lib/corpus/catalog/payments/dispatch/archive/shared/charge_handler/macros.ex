@@ -11,15 +11,18 @@ defmodule Corpus.Catalog.Payments.Dispatch.Archive.Shared.ChargeHandler.Tagged d
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:quote_hint, :shipment_hint, :budget_hint, :batch_hint, ] do
+      for field <- [:quote_hint, :shipment_hint, :budget_hint, :batch_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end
       end
 
     quote do
-      import Corpus.Catalog.Payments.Dispatch.Archive.Shared.ChargeHandler.Tagged, only: [dispatch: 2]
+      import Corpus.Catalog.Payments.Dispatch.Archive.Shared.ChargeHandler.Tagged,
+        only: [dispatch: 2]
+
       unquote_splicing(accessors)
       def tagged(value), do: {unquote(tag), value}
       defoverridable tagged: 1

@@ -11,8 +11,10 @@ defmodule Corpus.Catalog.Sales.Finance.Operations.Operations.CreditCache.Context
   def hints(record) do
     for {key, {:ok, value}} <- [
           {:quote_hint, fetch_quote_hint(record)},
-          {:item_hint, fetch_item_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:item_hint, fetch_item_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -20,7 +22,8 @@ defmodule Corpus.Catalog.Sales.Finance.Operations.Operations.CreditCache.Context
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.credit_key) do
           {:ok, tagged(result)}
         end

@@ -11,8 +11,9 @@ defmodule Corpus.Returns.Sales.CartWriter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:stock_hint, :claim_hint, :invoice_hint, :batch_hint, :account_hint, ] do
+      for field <- [:stock_hint, :claim_hint, :invoice_hint, :batch_hint, :account_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

@@ -1,5 +1,6 @@
 defmodule Corpus.Payments.ChargePlanner.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.ChargePlanner.Resource
   end
@@ -23,7 +24,6 @@ defmodule Corpus.Payments.ChargePlanner.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

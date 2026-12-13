@@ -12,8 +12,10 @@ defmodule Corpus.Finance.Events.OrderFormatter.Context do
     for {key, {:ok, value}} <- [
           {:record_hint, fetch_record_hint(record)},
           {:batch_hint, fetch_batch_hint(record)},
-          {:shipment_hint, fetch_shipment_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:shipment_hint, fetch_shipment_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +23,8 @@ defmodule Corpus.Finance.Events.OrderFormatter.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.order_key) do
           {:ok, tagged(result)}
         end

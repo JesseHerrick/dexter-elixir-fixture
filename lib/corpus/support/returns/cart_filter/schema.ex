@@ -6,6 +6,7 @@ defmodule Corpus.Support.Returns.CartFilter.Schema do
   schema "supportreturns_cart_filter" do
     field :cart_key, :string
     field :priority, :integer, default: 2
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Support.Returns.CartFilter.Schema do
     record
     |> cast(attrs, [:cart_key, :priority])
     |> validate_required([:cart_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

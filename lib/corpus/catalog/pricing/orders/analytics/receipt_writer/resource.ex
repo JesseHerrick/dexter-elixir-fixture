@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Pricing.Orders.Analytics.ReceiptWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Pricing.Orders.Analytics.ReceiptWriter.Resource
   end
 end
 
 defmodule Corpus.Catalog.Pricing.Orders.Analytics.ReceiptWriter.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Pricing.Orders.Analytics.ReceiptWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Pricing.Orders.Analytics.ReceiptWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Catalog.Pricing.Orders.Analytics.ReceiptWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

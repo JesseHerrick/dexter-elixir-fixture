@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Payments.Orders.AddressFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Payments.Orders.AddressFormatter.Resource
   end
 end
 
 defmodule Corpus.Catalog.Payments.Orders.AddressFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Payments.Orders.AddressFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Payments.Orders.AddressFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Catalog.Payments.Orders.AddressFormatter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

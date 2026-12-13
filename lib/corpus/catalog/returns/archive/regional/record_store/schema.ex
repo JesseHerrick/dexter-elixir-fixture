@@ -18,7 +18,6 @@ defmodule Corpus.Catalog.Returns.Archive.Regional.RecordStore.Schema do
     |> cast(attrs, [:record_key, :priority])
     |> validate_required([:record_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

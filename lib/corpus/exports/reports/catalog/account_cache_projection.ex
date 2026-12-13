@@ -3,7 +3,8 @@ defprotocol Corpus.Reports.Catalog.AccountCache.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Reports.Catalog.AccountCache.Export, for: Corpus.Reports.Catalog.AccountCache.Schema do
+defimpl Corpus.Reports.Catalog.AccountCache.Export,
+  for: Corpus.Reports.Catalog.AccountCache.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

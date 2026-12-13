@@ -11,8 +11,9 @@ defmodule Corpus.Sales.Inventory.ParcelWriter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:entry_hint, :address_hint, :batch_hint, :claim_hint, ] do
+      for field <- [:entry_hint, :address_hint, :batch_hint, :claim_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

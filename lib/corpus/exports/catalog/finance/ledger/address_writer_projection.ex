@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Finance.Ledger.AddressWriter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Finance.Ledger.AddressWriter.Export, for: Corpus.Catalog.Finance.Ledger.AddressWriter.Schema do
+defimpl Corpus.Catalog.Finance.Ledger.AddressWriter.Export,
+  for: Corpus.Catalog.Finance.Ledger.AddressWriter.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -3,7 +3,8 @@ defprotocol Corpus.Payments.Support.StockHandler.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Payments.Support.StockHandler.Export, for: Corpus.Payments.Support.StockHandler.Schema do
+defimpl Corpus.Payments.Support.StockHandler.Export,
+  for: Corpus.Payments.Support.StockHandler.Schema do
   def export(%{id: id, stock_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

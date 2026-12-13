@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Sales.Operations.ParcelWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Sales.Operations.ParcelWriter.Resource
   end
 end
 
 defmodule Corpus.Pricing.Sales.Operations.ParcelWriter.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Sales.Operations.ParcelWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Sales.Operations.ParcelWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Pricing.Sales.Operations.ParcelWriter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

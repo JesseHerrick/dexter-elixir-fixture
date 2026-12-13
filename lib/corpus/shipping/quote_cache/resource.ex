@@ -1,5 +1,6 @@
 defmodule Corpus.Shipping.QuoteCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.QuoteCache.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Shipping.QuoteCache.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

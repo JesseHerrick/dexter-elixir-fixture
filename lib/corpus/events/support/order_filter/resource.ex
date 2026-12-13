@@ -1,12 +1,15 @@
 defmodule Corpus.Events.Support.OrderFilter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.Support.OrderFilter.Resource
   end
 end
 
 defmodule Corpus.Events.Support.OrderFilter.Resource do
-  use Ash.Resource, domain: Corpus.Events.Support.OrderFilter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Events.Support.OrderFilter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Events.Support.OrderFilter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -1,6 +1,12 @@
 defmodule Corpus.Pricing.Support.Archive.Shared.Analytics.Internal.BatchMapper.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Pricing.Support.Archive.Shared.Analytics.Internal.BatchMapper.{Batch, Context, Export, Schema}
+
+  alias Corpus.Pricing.Support.Archive.Shared.Analytics.Internal.BatchMapper.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("batch_key")

@@ -3,7 +3,8 @@ defprotocol Corpus.Payments.Routing.EntryReader.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Payments.Routing.EntryReader.Export, for: Corpus.Payments.Routing.EntryReader.Schema do
+defimpl Corpus.Payments.Routing.EntryReader.Export,
+  for: Corpus.Payments.Routing.EntryReader.Schema do
   def export(%{id: id, entry_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

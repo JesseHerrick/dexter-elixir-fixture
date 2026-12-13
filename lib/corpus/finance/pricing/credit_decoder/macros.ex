@@ -11,8 +11,9 @@ defmodule Corpus.Finance.Pricing.CreditDecoder.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:ticket_hint, :route_hint, :order_hint, :quote_hint, :account_hint, ] do
+      for field <- [:ticket_hint, :route_hint, :order_hint, :quote_hint, :account_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

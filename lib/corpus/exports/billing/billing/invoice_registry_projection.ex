@@ -3,7 +3,8 @@ defprotocol Corpus.Billing.Billing.InvoiceRegistry.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Billing.Billing.InvoiceRegistry.Export, for: Corpus.Billing.Billing.InvoiceRegistry.Schema do
+defimpl Corpus.Billing.Billing.InvoiceRegistry.Export,
+  for: Corpus.Billing.Billing.InvoiceRegistry.Schema do
   def export(%{id: id, invoice_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

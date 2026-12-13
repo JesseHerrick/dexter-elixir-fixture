@@ -1,12 +1,15 @@
 defmodule Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Resource
   end
 end
 
 defmodule Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Resource do
-  use Ash.Resource, domain: Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.Resource d
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

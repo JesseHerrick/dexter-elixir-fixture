@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Finance.Inventory.TicketResolver.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Finance.Inventory.TicketResolver.Resource
   end
 end
 
 defmodule Corpus.Catalog.Finance.Inventory.TicketResolver.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Finance.Inventory.TicketResolver.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Finance.Inventory.TicketResolver.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Catalog.Finance.Inventory.TicketResolver.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

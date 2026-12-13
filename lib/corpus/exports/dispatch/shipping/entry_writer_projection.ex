@@ -3,7 +3,8 @@ defprotocol Corpus.Dispatch.Shipping.EntryWriter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Dispatch.Shipping.EntryWriter.Export, for: Corpus.Dispatch.Shipping.EntryWriter.Schema do
+defimpl Corpus.Dispatch.Shipping.EntryWriter.Export,
+  for: Corpus.Dispatch.Shipping.EntryWriter.Schema do
   def export(%{id: id, entry_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

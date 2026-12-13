@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Returns.Returns.TicketEncoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Returns.Returns.TicketEncoder.Resource
   end
 end
 
 defmodule Corpus.Catalog.Returns.Returns.TicketEncoder.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Returns.Returns.TicketEncoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Returns.Returns.TicketEncoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Catalog.Returns.Returns.TicketEncoder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

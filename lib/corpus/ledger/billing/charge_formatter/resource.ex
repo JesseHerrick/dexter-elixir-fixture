@@ -1,12 +1,15 @@
 defmodule Corpus.Ledger.Billing.ChargeFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Ledger.Billing.ChargeFormatter.Resource
   end
 end
 
 defmodule Corpus.Ledger.Billing.ChargeFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Ledger.Billing.ChargeFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Ledger.Billing.ChargeFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Ledger.Billing.ChargeFormatter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

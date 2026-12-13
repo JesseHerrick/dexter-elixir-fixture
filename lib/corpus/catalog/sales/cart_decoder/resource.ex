@@ -1,5 +1,6 @@
 defmodule Corpus.Catalog.Sales.CartDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Sales.CartDecoder.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Catalog.Sales.CartDecoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

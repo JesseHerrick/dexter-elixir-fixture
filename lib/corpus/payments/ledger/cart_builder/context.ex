@@ -13,8 +13,10 @@ defmodule Corpus.Payments.Ledger.CartBuilder.Context do
           {:credit_hint, fetch_credit_hint(record)},
           {:quote_hint, fetch_quote_hint(record)},
           {:cart_hint, fetch_cart_hint(record)},
-          {:receipt_hint, fetch_receipt_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:receipt_hint, fetch_receipt_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Payments.Ledger.CartBuilder.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.cart_key) do
           {:ok, tagged(result)}
         end

@@ -1,6 +1,9 @@
 defmodule Corpus.Events.Finance.ParcelResolver.Batch do
   alias Corpus.Events.Finance.ParcelResolver.Schema
-  alias Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.AccountWriter.Schema, as: Peer
+
+  alias Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.AccountWriter.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

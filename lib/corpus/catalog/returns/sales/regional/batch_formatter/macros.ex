@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Returns.Sales.Regional.BatchFormatter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:account_hint, :credit_hint, :shipment_hint, :budget_hint, :charge_hint, :claim_hint, ] do
+      for field <- [
+            :account_hint,
+            :credit_hint,
+            :shipment_hint,
+            :budget_hint,
+            :charge_hint,
+            :claim_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

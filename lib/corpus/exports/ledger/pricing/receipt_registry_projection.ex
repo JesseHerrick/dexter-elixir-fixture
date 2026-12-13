@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Pricing.ReceiptRegistry.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Pricing.ReceiptRegistry.Export, for: Corpus.Ledger.Pricing.ReceiptRegistry.Schema do
+defimpl Corpus.Ledger.Pricing.ReceiptRegistry.Export,
+  for: Corpus.Ledger.Pricing.ReceiptRegistry.Schema do
   def export(%{id: id, receipt_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

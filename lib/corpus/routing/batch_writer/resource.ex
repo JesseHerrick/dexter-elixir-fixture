@@ -1,5 +1,6 @@
 defmodule Corpus.Routing.BatchWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.BatchWriter.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Routing.BatchWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

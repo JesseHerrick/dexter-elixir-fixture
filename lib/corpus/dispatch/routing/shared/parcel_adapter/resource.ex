@@ -1,12 +1,15 @@
 defmodule Corpus.Dispatch.Routing.Shared.ParcelAdapter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.Routing.Shared.ParcelAdapter.Resource
   end
 end
 
 defmodule Corpus.Dispatch.Routing.Shared.ParcelAdapter.Resource do
-  use Ash.Resource, domain: Corpus.Dispatch.Routing.Shared.ParcelAdapter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Dispatch.Routing.Shared.ParcelAdapter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Dispatch.Routing.Shared.ParcelAdapter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Finance.Dispatch.Analytics.ShipmentCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Finance.Dispatch.Analytics.ShipmentCache.Resource
   end
 end
 
 defmodule Corpus.Catalog.Finance.Dispatch.Analytics.ShipmentCache.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Finance.Dispatch.Analytics.ShipmentCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Finance.Dispatch.Analytics.ShipmentCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Catalog.Finance.Dispatch.Analytics.ShipmentCache.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

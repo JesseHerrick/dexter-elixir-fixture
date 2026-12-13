@@ -1,5 +1,6 @@
 defmodule Corpus.Support.CartPlanner.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.CartPlanner.Resource
   end
@@ -26,7 +27,6 @@ defmodule Corpus.Support.CartPlanner.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.Returns.ItemRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Returns.ItemRouter.Resource
   end
@@ -26,7 +27,6 @@ defmodule Corpus.Sales.Returns.ItemRouter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

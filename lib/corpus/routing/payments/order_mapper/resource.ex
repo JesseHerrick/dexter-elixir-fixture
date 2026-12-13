@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Payments.OrderMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Payments.OrderMapper.Resource
   end
 end
 
 defmodule Corpus.Routing.Payments.OrderMapper.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Payments.OrderMapper.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Payments.OrderMapper.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Routing.Payments.OrderMapper.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

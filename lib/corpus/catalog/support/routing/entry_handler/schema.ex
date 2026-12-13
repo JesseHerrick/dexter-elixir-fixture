@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Support.Routing.EntryHandler.Schema do
   schema "catalogsupportrouting_entry_handler" do
     field :entry_key, :string
     field :priority, :integer, default: 5
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Catalog.Support.Routing.EntryHandler.Schema do
     record
     |> cast(attrs, [:entry_key, :priority])
     |> validate_required([:entry_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

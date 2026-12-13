@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Sales.Archive.ChargeDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Sales.Archive.ChargeDecoder.Resource
   end
 end
 
 defmodule Corpus.Shipping.Sales.Archive.ChargeDecoder.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Sales.Archive.ChargeDecoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Sales.Archive.ChargeDecoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Shipping.Sales.Archive.ChargeDecoder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

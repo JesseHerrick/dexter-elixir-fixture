@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Dispatch.Ledger.OrderValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Dispatch.Ledger.OrderValidator.Export, for: Corpus.Catalog.Dispatch.Ledger.OrderValidator.Schema do
+defimpl Corpus.Catalog.Dispatch.Ledger.OrderValidator.Export,
+  for: Corpus.Catalog.Dispatch.Ledger.OrderValidator.Schema do
   def export(%{id: id, order_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

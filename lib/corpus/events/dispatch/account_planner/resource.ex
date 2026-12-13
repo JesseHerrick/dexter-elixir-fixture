@@ -1,12 +1,15 @@
 defmodule Corpus.Events.Dispatch.AccountPlanner.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.Dispatch.AccountPlanner.Resource
   end
 end
 
 defmodule Corpus.Events.Dispatch.AccountPlanner.Resource do
-  use Ash.Resource, domain: Corpus.Events.Dispatch.AccountPlanner.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Events.Dispatch.AccountPlanner.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Events.Dispatch.AccountPlanner.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

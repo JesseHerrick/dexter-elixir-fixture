@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Routing.Returns.Internal.Operations.Operations.CreditStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Routing.Returns.Internal.Operations.Operations.CreditStore.Resource
   end
 end
 
 defmodule Corpus.Catalog.Routing.Returns.Internal.Operations.Operations.CreditStore.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Routing.Returns.Internal.Operations.Operations.CreditStore.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Routing.Returns.Internal.Operations.Operations.CreditStore.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Catalog.Routing.Returns.Internal.Operations.Operations.CreditSt
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

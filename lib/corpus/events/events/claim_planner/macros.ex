@@ -11,8 +11,9 @@ defmodule Corpus.Events.Events.ClaimPlanner.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:item_hint, :parcel_hint, :claim_hint, :ticket_hint, ] do
+      for field <- [:item_hint, :parcel_hint, :claim_hint, :ticket_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

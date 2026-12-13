@@ -6,6 +6,7 @@ defmodule Corpus.Billing.Returns.BatchCache.Schema do
   schema "billingreturns_batch_cache" do
     field :batch_key, :string
     field :priority, :integer, default: 12
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -24,8 +25,9 @@ defmodule Corpus.Billing.Returns.BatchCache.Schema do
     record
     |> cast(attrs, [:batch_key, :priority])
     |> validate_required([:batch_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

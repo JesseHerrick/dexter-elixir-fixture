@@ -1,12 +1,15 @@
 defmodule Corpus.Payments.Orders.Shared.Regional.Analytics.ClaimAdapter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.Orders.Shared.Regional.Analytics.ClaimAdapter.Resource
   end
 end
 
 defmodule Corpus.Payments.Orders.Shared.Regional.Analytics.ClaimAdapter.Resource do
-  use Ash.Resource, domain: Corpus.Payments.Orders.Shared.Regional.Analytics.ClaimAdapter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Payments.Orders.Shared.Regional.Analytics.ClaimAdapter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Payments.Orders.Shared.Regional.Analytics.ClaimAdapter.Resource
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

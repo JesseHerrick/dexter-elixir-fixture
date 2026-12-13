@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.Orders.EntryAdapter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Orders.EntryAdapter.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Sales.Orders.EntryAdapter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

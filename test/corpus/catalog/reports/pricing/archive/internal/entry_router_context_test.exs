@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Reports.Pricing.Archive.Internal.EntryRouter.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Reports.Pricing.Archive.Internal.EntryRouter.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Reports.Pricing.Archive.Internal.EntryRouter.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("entry_key")

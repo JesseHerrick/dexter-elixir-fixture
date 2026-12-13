@@ -13,8 +13,10 @@ defmodule Corpus.Catalog.Sales.Returns.CartMapper.Context do
           {:cart_hint, fetch_cart_hint(record)},
           {:account_hint, fetch_account_hint(record)},
           {:order_hint, fetch_order_hint(record)},
-          {:parcel_hint, fetch_parcel_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:parcel_hint, fetch_parcel_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Catalog.Sales.Returns.CartMapper.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.cart_key) do
           {:ok, tagged(result)}
         end

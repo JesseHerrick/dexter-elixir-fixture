@@ -11,8 +11,16 @@ defmodule Corpus.Returns.Shipping.Archive.Internal.ParcelClient.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:budget_hint, :address_hint, :shipment_hint, :stock_hint, :route_hint, :record_hint, ] do
+      for field <- [
+            :budget_hint,
+            :address_hint,
+            :shipment_hint,
+            :stock_hint,
+            :route_hint,
+            :record_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

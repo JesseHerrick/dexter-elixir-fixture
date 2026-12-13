@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Orders.InvoiceEncoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Orders.InvoiceEncoder.Resource
   end
 end
 
 defmodule Corpus.Shipping.Orders.InvoiceEncoder.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Orders.InvoiceEncoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Orders.InvoiceEncoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Shipping.Orders.InvoiceEncoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

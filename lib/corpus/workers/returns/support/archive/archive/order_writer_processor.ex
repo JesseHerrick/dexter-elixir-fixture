@@ -18,5 +18,7 @@ defmodule Corpus.Returns.Support.Archive.Archive.OrderWriter.Processor do
 
   @impl true
   def handle_call(:snapshot, _from, state), do: {:reply, state.items, state}
-  def handle_call({:export, record}, _from, state), do: {:reply, Export.export(record, %{}), state}
+
+  def handle_call({:export, record}, _from, state),
+    do: {:reply, Export.export(record, %{}), state}
 end

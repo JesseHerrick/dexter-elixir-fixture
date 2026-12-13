@@ -1,5 +1,6 @@
 defmodule Corpus.Inventory.ParcelWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.ParcelWriter.Resource
   end
@@ -27,7 +28,6 @@ defmodule Corpus.Inventory.ParcelWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

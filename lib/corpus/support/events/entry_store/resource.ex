@@ -1,5 +1,6 @@
 defmodule Corpus.Support.Events.EntryStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Events.EntryStore.Resource
   end
@@ -23,7 +24,6 @@ defmodule Corpus.Support.Events.EntryStore.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

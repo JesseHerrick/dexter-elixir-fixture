@@ -1,5 +1,6 @@
 defmodule Corpus.Reports.Ledger.CartMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Ledger.CartMapper.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Reports.Ledger.CartMapper.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

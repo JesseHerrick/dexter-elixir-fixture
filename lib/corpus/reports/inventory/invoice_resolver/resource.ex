@@ -1,12 +1,15 @@
 defmodule Corpus.Reports.Inventory.InvoiceResolver.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Inventory.InvoiceResolver.Resource
   end
 end
 
 defmodule Corpus.Reports.Inventory.InvoiceResolver.Resource do
-  use Ash.Resource, domain: Corpus.Reports.Inventory.InvoiceResolver.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Reports.Inventory.InvoiceResolver.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Reports.Inventory.InvoiceResolver.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,6 +1,10 @@
 defmodule Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.Processor do
   use GenServer
-  alias Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.{Context, Export}
+
+  alias Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.{
+    Context,
+    Export
+  }
 
   def start_link(opts), do: GenServer.start_link(__MODULE__, opts)
   def snapshot(pid), do: GenServer.call(pid, :snapshot)
@@ -18,5 +22,7 @@ defmodule Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePl
 
   @impl true
   def handle_call(:snapshot, _from, state), do: {:reply, state.items, state}
-  def handle_call({:export, record}, _from, state), do: {:reply, Export.export(record, %{}), state}
+
+  def handle_call({:export, record}, _from, state),
+    do: {:reply, Export.export(record, %{}), state}
 end

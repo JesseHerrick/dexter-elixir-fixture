@@ -1,12 +1,15 @@
 defmodule Corpus.Orders.Finance.ParcelPlanner.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Finance.ParcelPlanner.Resource
   end
 end
 
 defmodule Corpus.Orders.Finance.ParcelPlanner.Resource do
-  use Ash.Resource, domain: Corpus.Orders.Finance.ParcelPlanner.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Orders.Finance.ParcelPlanner.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Orders.Finance.ParcelPlanner.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

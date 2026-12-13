@@ -1,6 +1,12 @@
 defmodule Corpus.Finance.Catalog.Shared.Operations.Operations.RecordPlanner.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Finance.Catalog.Shared.Operations.Operations.RecordPlanner.{Batch, Context, Export, Schema}
+
+  alias Corpus.Finance.Catalog.Shared.Operations.Operations.RecordPlanner.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("record_key")

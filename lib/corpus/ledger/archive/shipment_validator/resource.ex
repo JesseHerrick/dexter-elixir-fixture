@@ -1,12 +1,15 @@
 defmodule Corpus.Ledger.Archive.ShipmentValidator.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Ledger.Archive.ShipmentValidator.Resource
   end
 end
 
 defmodule Corpus.Ledger.Archive.ShipmentValidator.Resource do
-  use Ash.Resource, domain: Corpus.Ledger.Archive.ShipmentValidator.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Ledger.Archive.ShipmentValidator.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Ledger.Archive.ShipmentValidator.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

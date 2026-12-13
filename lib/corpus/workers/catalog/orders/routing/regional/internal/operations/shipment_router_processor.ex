@@ -1,6 +1,10 @@
 defmodule Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRouter.Processor do
   use GenServer
-  alias Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRouter.{Context, Export}
+
+  alias Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRouter.{
+    Context,
+    Export
+  }
 
   def start_link(opts), do: GenServer.start_link(__MODULE__, opts)
   def snapshot(pid), do: GenServer.call(pid, :snapshot)
@@ -18,5 +22,7 @@ defmodule Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRou
 
   @impl true
   def handle_call(:snapshot, _from, state), do: {:reply, state.items, state}
-  def handle_call({:export, record}, _from, state), do: {:reply, Export.export(record, %{}), state}
+
+  def handle_call({:export, record}, _from, state),
+    do: {:reply, Export.export(record, %{}), state}
 end

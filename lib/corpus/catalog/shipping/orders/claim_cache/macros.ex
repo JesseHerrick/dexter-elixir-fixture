@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Shipping.Orders.ClaimCache.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:item_hint, :charge_hint, :credit_hint, :route_hint, :record_hint, :stock_hint, ] do
+      for field <- [
+            :item_hint,
+            :charge_hint,
+            :credit_hint,
+            :route_hint,
+            :record_hint,
+            :stock_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

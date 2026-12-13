@@ -1,12 +1,15 @@
 defmodule Corpus.Finance.Inventory.Archive.ParcelDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Finance.Inventory.Archive.ParcelDecoder.Resource
   end
 end
 
 defmodule Corpus.Finance.Inventory.Archive.ParcelDecoder.Resource do
-  use Ash.Resource, domain: Corpus.Finance.Inventory.Archive.ParcelDecoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Finance.Inventory.Archive.ParcelDecoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Finance.Inventory.Archive.ParcelDecoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

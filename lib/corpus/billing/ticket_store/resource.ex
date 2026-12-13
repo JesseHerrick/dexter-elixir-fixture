@@ -1,5 +1,6 @@
 defmodule Corpus.Billing.TicketStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Billing.TicketStore.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Billing.TicketStore.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

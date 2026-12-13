@@ -1,12 +1,15 @@
 defmodule Corpus.Ledger.Returns.Operations.Analytics.CreditReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Ledger.Returns.Operations.Analytics.CreditReader.Resource
   end
 end
 
 defmodule Corpus.Ledger.Returns.Operations.Analytics.CreditReader.Resource do
-  use Ash.Resource, domain: Corpus.Ledger.Returns.Operations.Analytics.CreditReader.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Ledger.Returns.Operations.Analytics.CreditReader.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Ledger.Returns.Operations.Analytics.CreditReader.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

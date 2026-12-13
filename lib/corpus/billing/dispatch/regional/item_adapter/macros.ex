@@ -11,8 +11,9 @@ defmodule Corpus.Billing.Dispatch.Regional.ItemAdapter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:order_hint, :cart_hint, :stock_hint, :record_hint, :budget_hint, ] do
+      for field <- [:order_hint, :cart_hint, :stock_hint, :record_hint, :budget_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

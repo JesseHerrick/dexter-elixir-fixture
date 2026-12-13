@@ -1,12 +1,15 @@
 defmodule Corpus.Returns.Reports.Regional.Analytics.Analytics.TicketStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.Reports.Regional.Analytics.Analytics.TicketStore.Resource
   end
 end
 
 defmodule Corpus.Returns.Reports.Regional.Analytics.Analytics.TicketStore.Resource do
-  use Ash.Resource, domain: Corpus.Returns.Reports.Regional.Analytics.Analytics.TicketStore.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Returns.Reports.Regional.Analytics.Analytics.TicketStore.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Returns.Reports.Regional.Analytics.Analytics.TicketStore.Resour
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

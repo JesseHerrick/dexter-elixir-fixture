@@ -1,6 +1,9 @@
 defmodule Corpus.Catalog.Pricing.Pricing.BudgetRegistry.Batch do
   alias Corpus.Catalog.Pricing.Pricing.BudgetRegistry.Schema
-  alias Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.AccountWriter.Schema, as: Peer
+
+  alias Corpus.Catalog.Sales.Inventory.Internal.Shared.Regional.Internal.AccountWriter.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

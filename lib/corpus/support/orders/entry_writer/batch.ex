@@ -1,6 +1,9 @@
 defmodule Corpus.Support.Orders.EntryWriter.Batch do
   alias Corpus.Support.Orders.EntryWriter.Schema
-  alias Corpus.Catalog.Support.Payments.Archive.Operations.Operations.Shared.BatchBuilder.Schema, as: Peer
+
+  alias Corpus.Catalog.Support.Payments.Archive.Operations.Operations.Shared.BatchBuilder.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

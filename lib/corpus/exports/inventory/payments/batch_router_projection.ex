@@ -3,7 +3,8 @@ defprotocol Corpus.Inventory.Payments.BatchRouter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Inventory.Payments.BatchRouter.Export, for: Corpus.Inventory.Payments.BatchRouter.Schema do
+defimpl Corpus.Inventory.Payments.BatchRouter.Export,
+  for: Corpus.Inventory.Payments.BatchRouter.Schema do
   def export(%{id: id, batch_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

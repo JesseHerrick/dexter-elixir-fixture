@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Pricing.Shared.Internal.QuoteFilter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Pricing.Shared.Internal.QuoteFilter.Export, for: Corpus.Catalog.Pricing.Shared.Internal.QuoteFilter.Schema do
+defimpl Corpus.Catalog.Pricing.Shared.Internal.QuoteFilter.Export,
+  for: Corpus.Catalog.Pricing.Shared.Internal.QuoteFilter.Schema do
   def export(%{id: id, quote_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

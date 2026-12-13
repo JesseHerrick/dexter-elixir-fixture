@@ -11,8 +11,9 @@ defmodule Corpus.Dispatch.Support.Archive.Archive.ReceiptDecoder.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:item_hint, :record_hint, :quote_hint, :receipt_hint, :invoice_hint, ] do
+      for field <- [:item_hint, :record_hint, :quote_hint, :receipt_hint, :invoice_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

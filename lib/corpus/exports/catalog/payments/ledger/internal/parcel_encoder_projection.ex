@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Payments.Ledger.Internal.ParcelEncoder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Payments.Ledger.Internal.ParcelEncoder.Export, for: Corpus.Catalog.Payments.Ledger.Internal.ParcelEncoder.Schema do
+defimpl Corpus.Catalog.Payments.Ledger.Internal.ParcelEncoder.Export,
+  for: Corpus.Catalog.Payments.Ledger.Internal.ParcelEncoder.Schema do
   def export(%{id: id, parcel_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

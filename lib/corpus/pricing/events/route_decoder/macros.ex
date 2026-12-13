@@ -11,8 +11,16 @@ defmodule Corpus.Pricing.Events.RouteDecoder.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:record_hint, :parcel_hint, :item_hint, :receipt_hint, :budget_hint, :route_hint, ] do
+      for field <- [
+            :record_hint,
+            :parcel_hint,
+            :item_hint,
+            :receipt_hint,
+            :budget_hint,
+            :route_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

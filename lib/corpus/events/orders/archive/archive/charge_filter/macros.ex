@@ -11,8 +11,16 @@ defmodule Corpus.Events.Orders.Archive.Archive.ChargeFilter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:stock_hint, :quote_hint, :invoice_hint, :receipt_hint, :credit_hint, :parcel_hint, ] do
+      for field <- [
+            :stock_hint,
+            :quote_hint,
+            :invoice_hint,
+            :receipt_hint,
+            :credit_hint,
+            :parcel_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

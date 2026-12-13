@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Inventory.Analytics.ClaimFormatter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Inventory.Analytics.ClaimFormatter.Export, for: Corpus.Ledger.Inventory.Analytics.ClaimFormatter.Schema do
+defimpl Corpus.Ledger.Inventory.Analytics.ClaimFormatter.Export,
+  for: Corpus.Ledger.Inventory.Analytics.ClaimFormatter.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -6,6 +6,7 @@ defmodule Corpus.Routing.Orders.Archive.StockTracker.Schema do
   schema "routingorders_stock_tracker" do
     field :stock_key, :string
     field :priority, :integer, default: 13
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -24,8 +25,9 @@ defmodule Corpus.Routing.Orders.Archive.StockTracker.Schema do
     record
     |> cast(attrs, [:stock_key, :priority])
     |> validate_required([:stock_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

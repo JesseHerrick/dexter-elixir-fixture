@@ -12,8 +12,10 @@ defmodule Corpus.Routing.Support.ReceiptBuilder.Context do
     for {key, {:ok, value}} <- [
           {:cart_hint, fetch_cart_hint(record)},
           {:receipt_hint, fetch_receipt_hint(record)},
-          {:invoice_hint, fetch_invoice_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:invoice_hint, fetch_invoice_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +23,8 @@ defmodule Corpus.Routing.Support.ReceiptBuilder.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.receipt_key) do
           {:ok, tagged(result)}
         end

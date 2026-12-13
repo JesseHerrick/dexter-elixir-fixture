@@ -1,12 +1,15 @@
 defmodule Corpus.Sales.Pricing.AccountMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Pricing.AccountMapper.Resource
   end
 end
 
 defmodule Corpus.Sales.Pricing.AccountMapper.Resource do
-  use Ash.Resource, domain: Corpus.Sales.Pricing.AccountMapper.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Sales.Pricing.AccountMapper.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Sales.Pricing.AccountMapper.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

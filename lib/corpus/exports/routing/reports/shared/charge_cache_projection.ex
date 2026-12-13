@@ -3,7 +3,8 @@ defprotocol Corpus.Routing.Reports.Shared.ChargeCache.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Routing.Reports.Shared.ChargeCache.Export, for: Corpus.Routing.Reports.Shared.ChargeCache.Schema do
+defimpl Corpus.Routing.Reports.Shared.ChargeCache.Export,
+  for: Corpus.Routing.Reports.Shared.ChargeCache.Schema do
   def export(%{id: id, charge_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

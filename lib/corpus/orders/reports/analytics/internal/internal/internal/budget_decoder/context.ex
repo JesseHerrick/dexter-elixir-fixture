@@ -1,6 +1,10 @@
 defmodule Corpus.Orders.Reports.Analytics.Internal.Internal.Internal.BudgetDecoder.Context do
   use Corpus.Orders.Reports.Analytics.Internal.Internal.Internal.BudgetDecoder.Tagged, tag: :draft
-  alias Corpus.Orders.Reports.Analytics.Internal.Internal.Internal.BudgetDecoder.{Resource, Schema}
+
+  alias Corpus.Orders.Reports.Analytics.Internal.Internal.Internal.BudgetDecoder.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_budget_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -15,8 +19,10 @@ defmodule Corpus.Orders.Reports.Analytics.Internal.Internal.Internal.BudgetDecod
           {:ticket_hint, fetch_ticket_hint(record)},
           {:claim_hint, fetch_claim_hint(record)},
           {:account_hint, fetch_account_hint(record)},
-          {:budget_hint, fetch_budget_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:budget_hint, fetch_budget_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -24,7 +30,8 @@ defmodule Corpus.Orders.Reports.Analytics.Internal.Internal.Internal.BudgetDecod
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.budget_key) do
           {:ok, tagged(result)}
         end

@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Returns.Shared.Regional.OrderValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Returns.Shared.Regional.OrderValidator.Export, for: Corpus.Ledger.Returns.Shared.Regional.OrderValidator.Schema do
+defimpl Corpus.Ledger.Returns.Shared.Regional.OrderValidator.Export,
+  for: Corpus.Ledger.Returns.Shared.Regional.OrderValidator.Schema do
   def export(%{id: id, order_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

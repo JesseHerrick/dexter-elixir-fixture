@@ -1,12 +1,15 @@
 defmodule Corpus.Returns.Dispatch.StockDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.Dispatch.StockDecoder.Resource
   end
 end
 
 defmodule Corpus.Returns.Dispatch.StockDecoder.Resource do
-  use Ash.Resource, domain: Corpus.Returns.Dispatch.StockDecoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Returns.Dispatch.StockDecoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Returns.Dispatch.StockDecoder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

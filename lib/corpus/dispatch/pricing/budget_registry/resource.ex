@@ -1,12 +1,15 @@
 defmodule Corpus.Dispatch.Pricing.BudgetRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.Pricing.BudgetRegistry.Resource
   end
 end
 
 defmodule Corpus.Dispatch.Pricing.BudgetRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Dispatch.Pricing.BudgetRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Dispatch.Pricing.BudgetRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Dispatch.Pricing.BudgetRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

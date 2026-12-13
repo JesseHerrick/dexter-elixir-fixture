@@ -12,8 +12,10 @@ defmodule Corpus.Events.Routing.Regional.Operations.Analytics.ReceiptMapper.Cont
     for {key, {:ok, value}} <- [
           {:budget_hint, fetch_budget_hint(record)},
           {:account_hint, fetch_account_hint(record)},
-          {:claim_hint, fetch_claim_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:claim_hint, fetch_claim_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +23,8 @@ defmodule Corpus.Events.Routing.Regional.Operations.Analytics.ReceiptMapper.Cont
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.receipt_key) do
           {:ok, tagged(result)}
         end

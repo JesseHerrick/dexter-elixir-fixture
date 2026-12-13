@@ -1,6 +1,12 @@
 defmodule Corpus.Events.Orders.Internal.Operations.Analytics.ReceiptReader.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Events.Orders.Internal.Operations.Analytics.ReceiptReader.{Batch, Context, Export, Schema}
+
+  alias Corpus.Events.Orders.Internal.Operations.Analytics.ReceiptReader.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("receipt_key")

@@ -1,6 +1,12 @@
 defmodule Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.{Batch, Context, Export, Schema}
+
+  alias Corpus.Events.Dispatch.Shared.Shared.Analytics.RecordMapper.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("record_key")

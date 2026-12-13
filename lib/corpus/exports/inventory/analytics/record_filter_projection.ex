@@ -3,7 +3,8 @@ defprotocol Corpus.Inventory.Analytics.RecordFilter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Inventory.Analytics.RecordFilter.Export, for: Corpus.Inventory.Analytics.RecordFilter.Schema do
+defimpl Corpus.Inventory.Analytics.RecordFilter.Export,
+  for: Corpus.Inventory.Analytics.RecordFilter.Schema do
   def export(%{id: id, record_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

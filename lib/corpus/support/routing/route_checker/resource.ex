@@ -1,12 +1,15 @@
 defmodule Corpus.Support.Routing.RouteChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Routing.RouteChecker.Resource
   end
 end
 
 defmodule Corpus.Support.Routing.RouteChecker.Resource do
-  use Ash.Resource, domain: Corpus.Support.Routing.RouteChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Support.Routing.RouteChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Support.Routing.RouteChecker.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

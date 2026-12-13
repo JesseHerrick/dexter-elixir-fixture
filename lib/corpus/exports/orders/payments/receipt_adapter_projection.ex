@@ -3,7 +3,8 @@ defprotocol Corpus.Orders.Payments.ReceiptAdapter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Orders.Payments.ReceiptAdapter.Export, for: Corpus.Orders.Payments.ReceiptAdapter.Schema do
+defimpl Corpus.Orders.Payments.ReceiptAdapter.Export,
+  for: Corpus.Orders.Payments.ReceiptAdapter.Schema do
   def export(%{id: id, receipt_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

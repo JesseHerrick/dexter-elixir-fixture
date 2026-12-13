@@ -3,7 +3,8 @@ defprotocol Corpus.Inventory.Routing.BudgetRouter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Inventory.Routing.BudgetRouter.Export, for: Corpus.Inventory.Routing.BudgetRouter.Schema do
+defimpl Corpus.Inventory.Routing.BudgetRouter.Export,
+  for: Corpus.Inventory.Routing.BudgetRouter.Schema do
   def export(%{id: id, budget_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

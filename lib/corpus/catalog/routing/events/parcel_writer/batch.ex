@@ -1,6 +1,9 @@
 defmodule Corpus.Catalog.Routing.Events.ParcelWriter.Batch do
   alias Corpus.Catalog.Routing.Events.ParcelWriter.Schema
-  alias Corpus.Catalog.Inventory.Catalog.Operations.Analytics.Regional.Analytics.Analytics.TicketMapper.Schema, as: Peer
+
+  alias Corpus.Catalog.Inventory.Catalog.Operations.Analytics.Regional.Analytics.Analytics.TicketMapper.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

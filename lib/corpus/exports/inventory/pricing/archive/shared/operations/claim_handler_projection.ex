@@ -3,7 +3,8 @@ defprotocol Corpus.Inventory.Pricing.Archive.Shared.Operations.ClaimHandler.Expo
   def export(record, options)
 end
 
-defimpl Corpus.Inventory.Pricing.Archive.Shared.Operations.ClaimHandler.Export, for: Corpus.Inventory.Pricing.Archive.Shared.Operations.ClaimHandler.Schema do
+defimpl Corpus.Inventory.Pricing.Archive.Shared.Operations.ClaimHandler.Export,
+  for: Corpus.Inventory.Pricing.Archive.Shared.Operations.ClaimHandler.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Inventory.Pricing.Archive.Shared.Operations.ClaimHandler.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Inventory.Pricing.Archive.Shared.Operations.ClaimHandler.Export.export(record, options)}
+      {id,
+       Corpus.Inventory.Pricing.Archive.Shared.Operations.ClaimHandler.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

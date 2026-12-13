@@ -1,6 +1,12 @@
 defmodule Corpus.Events.Returns.Archive.Analytics.Archive.EntryFormatter.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Events.Returns.Archive.Analytics.Archive.EntryFormatter.{Batch, Context, Export, Schema}
+
+  alias Corpus.Events.Returns.Archive.Analytics.Archive.EntryFormatter.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("entry_key")

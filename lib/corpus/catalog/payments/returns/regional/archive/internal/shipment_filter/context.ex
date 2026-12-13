@@ -1,6 +1,11 @@
 defmodule Corpus.Catalog.Payments.Returns.Regional.Archive.Internal.ShipmentFilter.Context do
-  use Corpus.Catalog.Payments.Returns.Regional.Archive.Internal.ShipmentFilter.Tagged, tag: :queued
-  alias Corpus.Catalog.Payments.Returns.Regional.Archive.Internal.ShipmentFilter.{Resource, Schema}
+  use Corpus.Catalog.Payments.Returns.Regional.Archive.Internal.ShipmentFilter.Tagged,
+    tag: :queued
+
+  alias Corpus.Catalog.Payments.Returns.Regional.Archive.Internal.ShipmentFilter.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_shipment_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -12,8 +17,10 @@ defmodule Corpus.Catalog.Payments.Returns.Regional.Archive.Internal.ShipmentFilt
     for {key, {:ok, value}} <- [
           {:stock_hint, fetch_stock_hint(record)},
           {:claim_hint, fetch_claim_hint(record)},
-          {:invoice_hint, fetch_invoice_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:invoice_hint, fetch_invoice_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +28,8 @@ defmodule Corpus.Catalog.Payments.Returns.Regional.Archive.Internal.ShipmentFilt
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.shipment_key) do
           {:ok, tagged(result)}
         end

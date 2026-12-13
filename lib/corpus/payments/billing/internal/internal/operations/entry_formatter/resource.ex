@@ -1,12 +1,15 @@
 defmodule Corpus.Payments.Billing.Internal.Internal.Operations.EntryFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.Billing.Internal.Internal.Operations.EntryFormatter.Resource
   end
 end
 
 defmodule Corpus.Payments.Billing.Internal.Internal.Operations.EntryFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Payments.Billing.Internal.Internal.Operations.EntryFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Payments.Billing.Internal.Internal.Operations.EntryFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Payments.Billing.Internal.Internal.Operations.EntryFormatter.Re
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

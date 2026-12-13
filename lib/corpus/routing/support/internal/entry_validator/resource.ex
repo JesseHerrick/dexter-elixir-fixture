@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Support.Internal.EntryValidator.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Support.Internal.EntryValidator.Resource
   end
 end
 
 defmodule Corpus.Routing.Support.Internal.EntryValidator.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Support.Internal.EntryValidator.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Support.Internal.EntryValidator.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Routing.Support.Internal.EntryValidator.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

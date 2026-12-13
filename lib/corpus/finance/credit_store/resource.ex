@@ -1,5 +1,6 @@
 defmodule Corpus.Finance.CreditStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Finance.CreditStore.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Finance.CreditStore.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

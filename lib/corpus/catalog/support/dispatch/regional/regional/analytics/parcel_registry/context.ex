@@ -1,6 +1,11 @@
 defmodule Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Context do
-  use Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Tagged, tag: :pending
-  alias Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.{Resource, Schema}
+  use Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Tagged,
+    tag: :pending
+
+  alias Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_parcel_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -14,8 +19,10 @@ defmodule Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegi
           {:parcel_hint, fetch_parcel_hint(record)},
           {:receipt_hint, fetch_receipt_hint(record)},
           {:route_hint, fetch_route_hint(record)},
-          {:shipment_hint, fetch_shipment_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:shipment_hint, fetch_shipment_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -23,7 +30,8 @@ defmodule Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegi
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.parcel_key) do
           {:ok, tagged(result)}
         end

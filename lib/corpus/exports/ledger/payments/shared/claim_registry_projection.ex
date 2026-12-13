@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Payments.Shared.ClaimRegistry.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Payments.Shared.ClaimRegistry.Export, for: Corpus.Ledger.Payments.Shared.ClaimRegistry.Schema do
+defimpl Corpus.Ledger.Payments.Shared.ClaimRegistry.Export,
+  for: Corpus.Ledger.Payments.Shared.ClaimRegistry.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Sales.Shared.BudgetFilter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Sales.Shared.BudgetFilter.Resource
   end
 end
 
 defmodule Corpus.Pricing.Sales.Shared.BudgetFilter.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Sales.Shared.BudgetFilter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Sales.Shared.BudgetFilter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Pricing.Sales.Shared.BudgetFilter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

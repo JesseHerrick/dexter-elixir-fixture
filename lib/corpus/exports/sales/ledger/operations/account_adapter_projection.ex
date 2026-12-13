@@ -3,7 +3,8 @@ defprotocol Corpus.Sales.Ledger.Operations.AccountAdapter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Sales.Ledger.Operations.AccountAdapter.Export, for: Corpus.Sales.Ledger.Operations.AccountAdapter.Schema do
+defimpl Corpus.Sales.Ledger.Operations.AccountAdapter.Export,
+  for: Corpus.Sales.Ledger.Operations.AccountAdapter.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

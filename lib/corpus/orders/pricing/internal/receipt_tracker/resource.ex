@@ -1,12 +1,15 @@
 defmodule Corpus.Orders.Pricing.Internal.ReceiptTracker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Pricing.Internal.ReceiptTracker.Resource
   end
 end
 
 defmodule Corpus.Orders.Pricing.Internal.ReceiptTracker.Resource do
-  use Ash.Resource, domain: Corpus.Orders.Pricing.Internal.ReceiptTracker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Orders.Pricing.Internal.ReceiptTracker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Orders.Pricing.Internal.ReceiptTracker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

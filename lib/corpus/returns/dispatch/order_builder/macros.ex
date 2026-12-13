@@ -11,8 +11,9 @@ defmodule Corpus.Returns.Dispatch.OrderBuilder.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:batch_hint, :charge_hint, ] do
+      for field <- [:batch_hint, :charge_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

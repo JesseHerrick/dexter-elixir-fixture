@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Reports.AccountStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Reports.AccountStore.Resource
   end
 end
 
 defmodule Corpus.Pricing.Reports.AccountStore.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Reports.AccountStore.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Reports.AccountStore.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Pricing.Reports.AccountStore.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

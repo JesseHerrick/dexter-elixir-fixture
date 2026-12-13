@@ -16,7 +16,6 @@ defmodule Corpus.Catalog.Support.Ledger.Analytics.RouteAdapter.Schema do
     |> cast(attrs, [:route_key, :priority])
     |> validate_required([:route_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

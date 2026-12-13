@@ -1,12 +1,15 @@
 defmodule Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Resource
   end
 end
 
 defmodule Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Resource do
-  use Ash.Resource, domain: Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Resourc
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

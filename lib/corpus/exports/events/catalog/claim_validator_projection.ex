@@ -3,7 +3,8 @@ defprotocol Corpus.Events.Catalog.ClaimValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Events.Catalog.ClaimValidator.Export, for: Corpus.Events.Catalog.ClaimValidator.Schema do
+defimpl Corpus.Events.Catalog.ClaimValidator.Export,
+  for: Corpus.Events.Catalog.ClaimValidator.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

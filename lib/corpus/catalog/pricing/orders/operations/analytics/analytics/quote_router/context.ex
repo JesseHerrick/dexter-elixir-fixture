@@ -1,6 +1,10 @@
 defmodule Corpus.Catalog.Pricing.Orders.Operations.Analytics.Analytics.QuoteRouter.Context do
   use Corpus.Catalog.Pricing.Orders.Operations.Analytics.Analytics.QuoteRouter.Tagged, tag: :draft
-  alias Corpus.Catalog.Pricing.Orders.Operations.Analytics.Analytics.QuoteRouter.{Resource, Schema}
+
+  alias Corpus.Catalog.Pricing.Orders.Operations.Analytics.Analytics.QuoteRouter.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_quote_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -11,8 +15,10 @@ defmodule Corpus.Catalog.Pricing.Orders.Operations.Analytics.Analytics.QuoteRout
   def hints(record) do
     for {key, {:ok, value}} <- [
           {:item_hint, fetch_item_hint(record)},
-          {:quote_hint, fetch_quote_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:quote_hint, fetch_quote_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -20,7 +26,8 @@ defmodule Corpus.Catalog.Pricing.Orders.Operations.Analytics.Analytics.QuoteRout
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.quote_key) do
           {:ok, tagged(result)}
         end

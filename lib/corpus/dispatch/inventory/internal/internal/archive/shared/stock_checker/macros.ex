@@ -11,15 +11,18 @@ defmodule Corpus.Dispatch.Inventory.Internal.Internal.Archive.Shared.StockChecke
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:cart_hint, :credit_hint, :entry_hint, :route_hint, :item_hint, :receipt_hint, ] do
+      for field <- [:cart_hint, :credit_hint, :entry_hint, :route_hint, :item_hint, :receipt_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end
       end
 
     quote do
-      import Corpus.Dispatch.Inventory.Internal.Internal.Archive.Shared.StockChecker.Tagged, only: [dispatch: 2]
+      import Corpus.Dispatch.Inventory.Internal.Internal.Archive.Shared.StockChecker.Tagged,
+        only: [dispatch: 2]
+
       unquote_splicing(accessors)
       def tagged(value), do: {unquote(tag), value}
       defoverridable tagged: 1

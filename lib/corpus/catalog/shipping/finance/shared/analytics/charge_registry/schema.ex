@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Shipping.Finance.Shared.Analytics.ChargeRegistry.Schema
   schema "catalogshippingfinance_charge_registry" do
     field :charge_key, :string
     field :priority, :integer, default: 4
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -20,8 +21,9 @@ defmodule Corpus.Catalog.Shipping.Finance.Shared.Analytics.ChargeRegistry.Schema
     record
     |> cast(attrs, [:charge_key, :priority])
     |> validate_required([:charge_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

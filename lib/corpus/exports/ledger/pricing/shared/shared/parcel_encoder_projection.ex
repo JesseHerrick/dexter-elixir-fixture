@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Pricing.Shared.Shared.ParcelEncoder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Pricing.Shared.Shared.ParcelEncoder.Export, for: Corpus.Ledger.Pricing.Shared.Shared.ParcelEncoder.Schema do
+defimpl Corpus.Ledger.Pricing.Shared.Shared.ParcelEncoder.Export,
+  for: Corpus.Ledger.Pricing.Shared.Shared.ParcelEncoder.Schema do
   def export(%{id: id, parcel_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

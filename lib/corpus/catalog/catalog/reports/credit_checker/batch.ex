@@ -1,6 +1,9 @@
 defmodule Corpus.Catalog.Catalog.Reports.CreditChecker.Batch do
   alias Corpus.Catalog.Catalog.Reports.CreditChecker.Schema
-  alias Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Schema, as: Peer
+
+  alias Corpus.Catalog.Support.Dispatch.Regional.Regional.Analytics.ParcelRegistry.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

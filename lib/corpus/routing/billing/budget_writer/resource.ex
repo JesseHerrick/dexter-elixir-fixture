@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Billing.BudgetWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Billing.BudgetWriter.Resource
   end
 end
 
 defmodule Corpus.Routing.Billing.BudgetWriter.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Billing.BudgetWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Billing.BudgetWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Routing.Billing.BudgetWriter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

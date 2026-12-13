@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.Sales.TicketReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Sales.TicketReader.Resource
   end
@@ -21,7 +22,6 @@ defmodule Corpus.Sales.Sales.TicketReader.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

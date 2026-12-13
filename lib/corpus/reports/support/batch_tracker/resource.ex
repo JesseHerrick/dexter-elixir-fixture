@@ -1,12 +1,15 @@
 defmodule Corpus.Reports.Support.BatchTracker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Support.BatchTracker.Resource
   end
 end
 
 defmodule Corpus.Reports.Support.BatchTracker.Resource do
-  use Ash.Resource, domain: Corpus.Reports.Support.BatchTracker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Reports.Support.BatchTracker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Reports.Support.BatchTracker.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Ledger.ReceiptCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Ledger.ReceiptCache.Resource
   end
 end
 
 defmodule Corpus.Pricing.Ledger.ReceiptCache.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Ledger.ReceiptCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Ledger.ReceiptCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Pricing.Ledger.ReceiptCache.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

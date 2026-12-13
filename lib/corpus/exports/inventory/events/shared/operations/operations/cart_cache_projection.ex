@@ -3,7 +3,8 @@ defprotocol Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.Expor
   def export(record, options)
 end
 
-defimpl Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.Export, for: Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.Schema do
+defimpl Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.Export,
+  for: Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.Schema do
   def export(%{id: id, cart_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.Export.export(record, options)}
+      {id,
+       Corpus.Inventory.Events.Shared.Operations.Operations.CartCache.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

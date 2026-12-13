@@ -1,12 +1,15 @@
 defmodule Corpus.Ledger.Payments.TicketEncoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Ledger.Payments.TicketEncoder.Resource
   end
 end
 
 defmodule Corpus.Ledger.Payments.TicketEncoder.Resource do
-  use Ash.Resource, domain: Corpus.Ledger.Payments.TicketEncoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Ledger.Payments.TicketEncoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Ledger.Payments.TicketEncoder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

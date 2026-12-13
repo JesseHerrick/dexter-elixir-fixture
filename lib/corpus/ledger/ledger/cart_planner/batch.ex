@@ -1,6 +1,9 @@
 defmodule Corpus.Ledger.Ledger.CartPlanner.Batch do
   alias Corpus.Ledger.Ledger.CartPlanner.Schema
-  alias Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.Schema, as: Peer
+
+  alias Corpus.Inventory.Ledger.Operations.Archive.Analytics.Internal.ChargePlanner.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

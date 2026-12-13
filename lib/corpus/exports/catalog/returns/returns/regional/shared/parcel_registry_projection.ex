@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Returns.Returns.Regional.Shared.ParcelRegistry.Export
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Returns.Returns.Regional.Shared.ParcelRegistry.Export, for: Corpus.Catalog.Returns.Returns.Regional.Shared.ParcelRegistry.Schema do
+defimpl Corpus.Catalog.Returns.Returns.Regional.Shared.ParcelRegistry.Export,
+  for: Corpus.Catalog.Returns.Returns.Regional.Shared.ParcelRegistry.Schema do
   def export(%{id: id, parcel_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Catalog.Returns.Returns.Regional.Shared.ParcelRegistry.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Returns.Returns.Regional.Shared.ParcelRegistry.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Returns.Returns.Regional.Shared.ParcelRegistry.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

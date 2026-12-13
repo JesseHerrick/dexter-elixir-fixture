@@ -3,7 +3,8 @@ defprotocol Corpus.Finance.Payments.ChargeStore.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Finance.Payments.ChargeStore.Export, for: Corpus.Finance.Payments.ChargeStore.Schema do
+defimpl Corpus.Finance.Payments.ChargeStore.Export,
+  for: Corpus.Finance.Payments.ChargeStore.Schema do
   def export(%{id: id, charge_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

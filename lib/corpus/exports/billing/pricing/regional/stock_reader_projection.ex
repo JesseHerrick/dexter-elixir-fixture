@@ -3,7 +3,8 @@ defprotocol Corpus.Billing.Pricing.Regional.StockReader.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Billing.Pricing.Regional.StockReader.Export, for: Corpus.Billing.Pricing.Regional.StockReader.Schema do
+defimpl Corpus.Billing.Pricing.Regional.StockReader.Export,
+  for: Corpus.Billing.Pricing.Regional.StockReader.Schema do
   def export(%{id: id, stock_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

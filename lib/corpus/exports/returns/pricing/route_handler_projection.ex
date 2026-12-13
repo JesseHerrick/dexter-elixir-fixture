@@ -3,7 +3,8 @@ defprotocol Corpus.Returns.Pricing.RouteHandler.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Returns.Pricing.RouteHandler.Export, for: Corpus.Returns.Pricing.RouteHandler.Schema do
+defimpl Corpus.Returns.Pricing.RouteHandler.Export,
+  for: Corpus.Returns.Pricing.RouteHandler.Schema do
   def export(%{id: id, route_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

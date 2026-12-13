@@ -1,12 +1,15 @@
 defmodule Corpus.Events.Support.ClaimDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.Support.ClaimDecoder.Resource
   end
 end
 
 defmodule Corpus.Events.Support.ClaimDecoder.Resource do
-  use Ash.Resource, domain: Corpus.Events.Support.ClaimDecoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Events.Support.ClaimDecoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Events.Support.ClaimDecoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

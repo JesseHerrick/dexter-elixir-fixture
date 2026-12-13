@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Returns.BatchRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Returns.BatchRouter.Resource
   end
 end
 
 defmodule Corpus.Pricing.Returns.BatchRouter.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Returns.BatchRouter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Returns.BatchRouter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Pricing.Returns.BatchRouter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

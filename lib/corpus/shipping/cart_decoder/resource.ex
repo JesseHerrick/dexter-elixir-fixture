@@ -1,5 +1,6 @@
 defmodule Corpus.Shipping.CartDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.CartDecoder.Resource
   end
@@ -21,7 +22,6 @@ defmodule Corpus.Shipping.CartDecoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

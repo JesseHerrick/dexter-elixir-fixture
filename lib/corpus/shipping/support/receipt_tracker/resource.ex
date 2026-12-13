@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Support.ReceiptTracker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Support.ReceiptTracker.Resource
   end
 end
 
 defmodule Corpus.Shipping.Support.ReceiptTracker.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Support.ReceiptTracker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Support.ReceiptTracker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Shipping.Support.ReceiptTracker.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -11,8 +11,16 @@ defmodule Corpus.Returns.Support.RouteAdapter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:charge_hint, :address_hint, :record_hint, :parcel_hint, :quote_hint, :credit_hint, ] do
+      for field <- [
+            :charge_hint,
+            :address_hint,
+            :record_hint,
+            :parcel_hint,
+            :quote_hint,
+            :credit_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

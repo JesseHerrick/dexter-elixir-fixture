@@ -1,6 +1,11 @@
 defmodule Corpus.Catalog.Orders.Payments.Internal.Internal.Internal.Regional.ItemHandler.Context do
-  use Corpus.Catalog.Orders.Payments.Internal.Internal.Internal.Regional.ItemHandler.Tagged, tag: :pending
-  alias Corpus.Catalog.Orders.Payments.Internal.Internal.Internal.Regional.ItemHandler.{Resource, Schema}
+  use Corpus.Catalog.Orders.Payments.Internal.Internal.Internal.Regional.ItemHandler.Tagged,
+    tag: :pending
+
+  alias Corpus.Catalog.Orders.Payments.Internal.Internal.Internal.Regional.ItemHandler.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_item_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -10,8 +15,10 @@ defmodule Corpus.Catalog.Orders.Payments.Internal.Internal.Internal.Regional.Ite
 
   def hints(record) do
     for {key, {:ok, value}} <- [
-          {:cart_hint, fetch_cart_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:cart_hint, fetch_cart_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -19,7 +26,8 @@ defmodule Corpus.Catalog.Orders.Payments.Internal.Internal.Internal.Regional.Ite
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.item_key) do
           {:ok, tagged(result)}
         end

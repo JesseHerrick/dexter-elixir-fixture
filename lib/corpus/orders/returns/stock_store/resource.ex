@@ -1,5 +1,6 @@
 defmodule Corpus.Orders.Returns.StockStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Returns.StockStore.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Orders.Returns.StockStore.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

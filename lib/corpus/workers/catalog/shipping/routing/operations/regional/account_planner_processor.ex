@@ -18,5 +18,7 @@ defmodule Corpus.Catalog.Shipping.Routing.Operations.Regional.AccountPlanner.Pro
 
   @impl true
   def handle_call(:snapshot, _from, state), do: {:reply, state.items, state}
-  def handle_call({:export, record}, _from, state), do: {:reply, Export.export(record, %{}), state}
+
+  def handle_call({:export, record}, _from, state),
+    do: {:reply, Export.export(record, %{}), state}
 end

@@ -3,7 +3,8 @@ defprotocol Corpus.Support.Support.Shared.CartResolver.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Support.Support.Shared.CartResolver.Export, for: Corpus.Support.Support.Shared.CartResolver.Schema do
+defimpl Corpus.Support.Support.Shared.CartResolver.Export,
+  for: Corpus.Support.Support.Shared.CartResolver.Schema do
   def export(%{id: id, cart_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Routing.Billing.Analytics.Internal.TicketCache.Export
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Routing.Billing.Analytics.Internal.TicketCache.Export, for: Corpus.Catalog.Routing.Billing.Analytics.Internal.TicketCache.Schema do
+defimpl Corpus.Catalog.Routing.Billing.Analytics.Internal.TicketCache.Export,
+  for: Corpus.Catalog.Routing.Billing.Analytics.Internal.TicketCache.Schema do
   def export(%{id: id, ticket_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Catalog.Routing.Billing.Analytics.Internal.TicketCache.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Routing.Billing.Analytics.Internal.TicketCache.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Routing.Billing.Analytics.Internal.TicketCache.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

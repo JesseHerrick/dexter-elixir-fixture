@@ -1,6 +1,12 @@
 defmodule Corpus.Pricing.Orders.Shared.Regional.Shared.CreditDecoder.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Pricing.Orders.Shared.Regional.Shared.CreditDecoder.{Batch, Context, Export, Schema}
+
+  alias Corpus.Pricing.Orders.Shared.Regional.Shared.CreditDecoder.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("credit_key")

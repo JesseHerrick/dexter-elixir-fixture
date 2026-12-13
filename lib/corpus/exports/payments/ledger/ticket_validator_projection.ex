@@ -3,7 +3,8 @@ defprotocol Corpus.Payments.Ledger.TicketValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Payments.Ledger.TicketValidator.Export, for: Corpus.Payments.Ledger.TicketValidator.Schema do
+defimpl Corpus.Payments.Ledger.TicketValidator.Export,
+  for: Corpus.Payments.Ledger.TicketValidator.Schema do
   def export(%{id: id, ticket_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -3,7 +3,8 @@ defprotocol Corpus.Routing.Events.Analytics.Operations.StockTracker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Routing.Events.Analytics.Operations.StockTracker.Export, for: Corpus.Routing.Events.Analytics.Operations.StockTracker.Schema do
+defimpl Corpus.Routing.Events.Analytics.Operations.StockTracker.Export,
+  for: Corpus.Routing.Events.Analytics.Operations.StockTracker.Schema do
   def export(%{id: id, stock_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

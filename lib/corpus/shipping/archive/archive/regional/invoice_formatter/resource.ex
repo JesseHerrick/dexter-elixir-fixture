@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Archive.Archive.Regional.InvoiceFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Archive.Archive.Regional.InvoiceFormatter.Resource
   end
 end
 
 defmodule Corpus.Shipping.Archive.Archive.Regional.InvoiceFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Archive.Archive.Regional.InvoiceFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Archive.Archive.Regional.InvoiceFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Shipping.Archive.Archive.Regional.InvoiceFormatter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

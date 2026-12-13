@@ -1,5 +1,6 @@
 defmodule Corpus.Sales.Shipping.ItemReader.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Shipping.ItemReader.Resource
   end
@@ -26,7 +27,6 @@ defmodule Corpus.Sales.Shipping.ItemReader.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Routing.Payments.Analytics.AddressEncoder.Schema do
   schema "catalogroutingpayments_address_encoder" do
     field :address_key, :string
     field :priority, :integer, default: 9
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Catalog.Routing.Payments.Analytics.AddressEncoder.Schema do
     record
     |> cast(attrs, [:address_key, :priority])
     |> validate_required([:address_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

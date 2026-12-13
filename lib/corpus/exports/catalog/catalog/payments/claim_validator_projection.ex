@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Catalog.Payments.ClaimValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Catalog.Payments.ClaimValidator.Export, for: Corpus.Catalog.Catalog.Payments.ClaimValidator.Schema do
+defimpl Corpus.Catalog.Catalog.Payments.ClaimValidator.Export,
+  for: Corpus.Catalog.Catalog.Payments.ClaimValidator.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -1,12 +1,15 @@
 defmodule Corpus.Billing.Pricing.RouteHandler.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Billing.Pricing.RouteHandler.Resource
   end
 end
 
 defmodule Corpus.Billing.Pricing.RouteHandler.Resource do
-  use Ash.Resource, domain: Corpus.Billing.Pricing.RouteHandler.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Billing.Pricing.RouteHandler.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Billing.Pricing.RouteHandler.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

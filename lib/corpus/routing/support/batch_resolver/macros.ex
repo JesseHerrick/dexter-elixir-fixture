@@ -11,8 +11,16 @@ defmodule Corpus.Routing.Support.BatchResolver.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:claim_hint, :receipt_hint, :parcel_hint, :shipment_hint, :stock_hint, :route_hint, ] do
+      for field <- [
+            :claim_hint,
+            :receipt_hint,
+            :parcel_hint,
+            :shipment_hint,
+            :stock_hint,
+            :route_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

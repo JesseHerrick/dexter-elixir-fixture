@@ -1,5 +1,6 @@
 defmodule Corpus.Pricing.EntryRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.EntryRouter.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Pricing.EntryRouter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

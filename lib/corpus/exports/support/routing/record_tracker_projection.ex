@@ -3,7 +3,8 @@ defprotocol Corpus.Support.Routing.RecordTracker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Support.Routing.RecordTracker.Export, for: Corpus.Support.Routing.RecordTracker.Schema do
+defimpl Corpus.Support.Routing.RecordTracker.Export,
+  for: Corpus.Support.Routing.RecordTracker.Schema do
   def export(%{id: id, record_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

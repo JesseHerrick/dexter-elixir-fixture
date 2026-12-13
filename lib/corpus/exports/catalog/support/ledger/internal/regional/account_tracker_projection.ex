@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.Expor
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.Export, for: Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.Schema do
+defimpl Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.Export,
+  for: Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

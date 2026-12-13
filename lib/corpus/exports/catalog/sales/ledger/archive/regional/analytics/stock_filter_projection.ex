@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Sales.Ledger.Archive.Regional.Analytics.StockFilter.E
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Sales.Ledger.Archive.Regional.Analytics.StockFilter.Export, for: Corpus.Catalog.Sales.Ledger.Archive.Regional.Analytics.StockFilter.Schema do
+defimpl Corpus.Catalog.Sales.Ledger.Archive.Regional.Analytics.StockFilter.Export,
+  for: Corpus.Catalog.Sales.Ledger.Archive.Regional.Analytics.StockFilter.Schema do
   def export(%{id: id, stock_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Catalog.Sales.Ledger.Archive.Regional.Analytics.StockFilter.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Sales.Ledger.Archive.Regional.Analytics.StockFilter.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Sales.Ledger.Archive.Regional.Analytics.StockFilter.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

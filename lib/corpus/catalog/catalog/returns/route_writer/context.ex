@@ -12,8 +12,10 @@ defmodule Corpus.Catalog.Catalog.Returns.RouteWriter.Context do
     for {key, {:ok, value}} <- [
           {:entry_hint, fetch_entry_hint(record)},
           {:stock_hint, fetch_stock_hint(record)},
-          {:batch_hint, fetch_batch_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:batch_hint, fetch_batch_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +23,8 @@ defmodule Corpus.Catalog.Catalog.Returns.RouteWriter.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.route_key) do
           {:ok, tagged(result)}
         end

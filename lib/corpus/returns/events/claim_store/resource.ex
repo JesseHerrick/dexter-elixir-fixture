@@ -1,5 +1,6 @@
 defmodule Corpus.Returns.Events.ClaimStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.Events.ClaimStore.Resource
   end
@@ -23,7 +24,6 @@ defmodule Corpus.Returns.Events.ClaimStore.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Pricing.Dispatch.RouteEncoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Pricing.Dispatch.RouteEncoder.Resource
   end
 end
 
 defmodule Corpus.Catalog.Pricing.Dispatch.RouteEncoder.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Pricing.Dispatch.RouteEncoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Pricing.Dispatch.RouteEncoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Catalog.Pricing.Dispatch.RouteEncoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

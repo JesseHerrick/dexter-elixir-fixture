@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Sales.Reports.Analytics.Shared.Analytics.Regional.QuoteRouter.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Sales.Reports.Analytics.Shared.Analytics.Regional.QuoteRouter.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Sales.Reports.Analytics.Shared.Analytics.Regional.QuoteRouter.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("quote_key")

@@ -1,12 +1,15 @@
 defmodule Corpus.Orders.Archive.BudgetPlanner.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Orders.Archive.BudgetPlanner.Resource
   end
 end
 
 defmodule Corpus.Orders.Archive.BudgetPlanner.Resource do
-  use Ash.Resource, domain: Corpus.Orders.Archive.BudgetPlanner.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Orders.Archive.BudgetPlanner.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Orders.Archive.BudgetPlanner.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -11,8 +11,16 @@ defmodule Corpus.Reports.Ledger.Regional.ItemStore.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:batch_hint, :ticket_hint, :budget_hint, :credit_hint, :order_hint, :receipt_hint, ] do
+      for field <- [
+            :batch_hint,
+            :ticket_hint,
+            :budget_hint,
+            :credit_hint,
+            :order_hint,
+            :receipt_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

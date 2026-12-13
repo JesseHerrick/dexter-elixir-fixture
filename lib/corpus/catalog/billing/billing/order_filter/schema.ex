@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Billing.Billing.OrderFilter.Schema do
   schema "catalogbillingbilling_order_filter" do
     field :order_key, :string
     field :priority, :integer, default: 6
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -23,8 +24,9 @@ defmodule Corpus.Catalog.Billing.Billing.OrderFilter.Schema do
     record
     |> cast(attrs, [:order_key, :priority])
     |> validate_required([:order_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

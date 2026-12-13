@@ -1,6 +1,11 @@
 defmodule Corpus.Catalog.Catalog.Pricing.Shared.Archive.Regional.Shared.Operations.Shared.ParcelStore.Context do
-  use Corpus.Catalog.Catalog.Pricing.Shared.Archive.Regional.Shared.Operations.Shared.ParcelStore.Tagged, tag: :draft
-  alias Corpus.Catalog.Catalog.Pricing.Shared.Archive.Regional.Shared.Operations.Shared.ParcelStore.{Resource, Schema}
+  use Corpus.Catalog.Catalog.Pricing.Shared.Archive.Regional.Shared.Operations.Shared.ParcelStore.Tagged,
+    tag: :draft
+
+  alias Corpus.Catalog.Catalog.Pricing.Shared.Archive.Regional.Shared.Operations.Shared.ParcelStore.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_parcel_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -11,8 +16,10 @@ defmodule Corpus.Catalog.Catalog.Pricing.Shared.Archive.Regional.Shared.Operatio
   def hints(record) do
     for {key, {:ok, value}} <- [
           {:batch_hint, fetch_batch_hint(record)},
-          {:parcel_hint, fetch_parcel_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:parcel_hint, fetch_parcel_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -20,7 +27,8 @@ defmodule Corpus.Catalog.Catalog.Pricing.Shared.Archive.Regional.Shared.Operatio
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.parcel_key) do
           {:ok, tagged(result)}
         end

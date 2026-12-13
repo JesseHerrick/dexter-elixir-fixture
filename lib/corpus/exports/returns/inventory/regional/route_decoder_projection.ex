@@ -3,7 +3,8 @@ defprotocol Corpus.Returns.Inventory.Regional.RouteDecoder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Returns.Inventory.Regional.RouteDecoder.Export, for: Corpus.Returns.Inventory.Regional.RouteDecoder.Schema do
+defimpl Corpus.Returns.Inventory.Regional.RouteDecoder.Export,
+  for: Corpus.Returns.Inventory.Regional.RouteDecoder.Schema do
   def export(%{id: id, route_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

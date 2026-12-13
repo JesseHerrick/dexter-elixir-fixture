@@ -1,12 +1,15 @@
 defmodule Corpus.Dispatch.Ledger.Operations.RecordFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.Ledger.Operations.RecordFormatter.Resource
   end
 end
 
 defmodule Corpus.Dispatch.Ledger.Operations.RecordFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Dispatch.Ledger.Operations.RecordFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Dispatch.Ledger.Operations.RecordFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Dispatch.Ledger.Operations.RecordFormatter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

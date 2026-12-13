@@ -1,12 +1,15 @@
 defmodule Corpus.Billing.Orders.Archive.OrderChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Billing.Orders.Archive.OrderChecker.Resource
   end
 end
 
 defmodule Corpus.Billing.Orders.Archive.OrderChecker.Resource do
-  use Ash.Resource, domain: Corpus.Billing.Orders.Archive.OrderChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Billing.Orders.Archive.OrderChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Billing.Orders.Archive.OrderChecker.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

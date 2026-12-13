@@ -21,7 +21,6 @@ defmodule Corpus.Catalog.Pricing.Returns.QuoteBuilder.Schema do
     |> cast(attrs, [:quote_key, :priority])
     |> validate_required([:quote_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

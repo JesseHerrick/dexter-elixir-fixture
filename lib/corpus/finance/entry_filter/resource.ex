@@ -1,5 +1,6 @@
 defmodule Corpus.Finance.EntryFilter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Finance.EntryFilter.Resource
   end
@@ -22,7 +23,6 @@ defmodule Corpus.Finance.EntryFilter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

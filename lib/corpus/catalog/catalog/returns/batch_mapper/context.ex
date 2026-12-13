@@ -13,8 +13,10 @@ defmodule Corpus.Catalog.Catalog.Returns.BatchMapper.Context do
           {:budget_hint, fetch_budget_hint(record)},
           {:order_hint, fetch_order_hint(record)},
           {:shipment_hint, fetch_shipment_hint(record)},
-          {:claim_hint, fetch_claim_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:claim_hint, fetch_claim_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Catalog.Catalog.Returns.BatchMapper.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.batch_key) do
           {:ok, tagged(result)}
         end

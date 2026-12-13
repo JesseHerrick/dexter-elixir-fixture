@@ -1,12 +1,15 @@
 defmodule Corpus.Inventory.Shipping.Internal.Internal.ChargeCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.Shipping.Internal.Internal.ChargeCache.Resource
   end
 end
 
 defmodule Corpus.Inventory.Shipping.Internal.Internal.ChargeCache.Resource do
-  use Ash.Resource, domain: Corpus.Inventory.Shipping.Internal.Internal.ChargeCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Inventory.Shipping.Internal.Internal.ChargeCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Inventory.Shipping.Internal.Internal.ChargeCache.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Sales.Ledger.Regional.Internal.RecordDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Sales.Ledger.Regional.Internal.RecordDecoder.Resource
   end
 end
 
 defmodule Corpus.Catalog.Sales.Ledger.Regional.Internal.RecordDecoder.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Sales.Ledger.Regional.Internal.RecordDecoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Sales.Ledger.Regional.Internal.RecordDecoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Catalog.Sales.Ledger.Regional.Internal.RecordDecoder.Resource d
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

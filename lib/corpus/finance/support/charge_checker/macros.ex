@@ -11,8 +11,16 @@ defmodule Corpus.Finance.Support.ChargeChecker.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:ticket_hint, :stock_hint, :quote_hint, :entry_hint, :claim_hint, :account_hint, ] do
+      for field <- [
+            :ticket_hint,
+            :stock_hint,
+            :quote_hint,
+            :entry_hint,
+            :claim_hint,
+            :account_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

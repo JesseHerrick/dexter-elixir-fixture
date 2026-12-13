@@ -11,8 +11,9 @@ defmodule Corpus.Finance.Ledger.ShipmentWriter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:parcel_hint, :entry_hint, :charge_hint, :cart_hint, :stock_hint, :quote_hint, ] do
+      for field <- [:parcel_hint, :entry_hint, :charge_hint, :cart_hint, :stock_hint, :quote_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

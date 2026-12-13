@@ -3,7 +3,8 @@ defprotocol Corpus.Returns.Sales.AccountPlanner.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Returns.Sales.AccountPlanner.Export, for: Corpus.Returns.Sales.AccountPlanner.Schema do
+defimpl Corpus.Returns.Sales.AccountPlanner.Export,
+  for: Corpus.Returns.Sales.AccountPlanner.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

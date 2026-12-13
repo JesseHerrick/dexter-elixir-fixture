@@ -1,5 +1,6 @@
 defmodule Corpus.Returns.BatchChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.BatchChecker.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Returns.BatchChecker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

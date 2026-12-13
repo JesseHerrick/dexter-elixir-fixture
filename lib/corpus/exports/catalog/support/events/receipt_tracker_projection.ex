@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Support.Events.ReceiptTracker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Support.Events.ReceiptTracker.Export, for: Corpus.Catalog.Support.Events.ReceiptTracker.Schema do
+defimpl Corpus.Catalog.Support.Events.ReceiptTracker.Export,
+  for: Corpus.Catalog.Support.Events.ReceiptTracker.Schema do
   def export(%{id: id, receipt_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

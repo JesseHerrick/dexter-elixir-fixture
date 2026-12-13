@@ -11,8 +11,9 @@ defmodule Corpus.Sales.Billing.CreditClient.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:account_hint, :ticket_hint, :charge_hint, :claim_hint, :invoice_hint, ] do
+      for field <- [:account_hint, :ticket_hint, :charge_hint, :claim_hint, :invoice_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

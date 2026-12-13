@@ -1,12 +1,15 @@
 defmodule Corpus.Sales.Finance.Analytics.TicketCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Sales.Finance.Analytics.TicketCache.Resource
   end
 end
 
 defmodule Corpus.Sales.Finance.Analytics.TicketCache.Resource do
-  use Ash.Resource, domain: Corpus.Sales.Finance.Analytics.TicketCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Sales.Finance.Analytics.TicketCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Sales.Finance.Analytics.TicketCache.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -3,7 +3,8 @@ defprotocol Corpus.Orders.Routing.Archive.ParcelFormatter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Orders.Routing.Archive.ParcelFormatter.Export, for: Corpus.Orders.Routing.Archive.ParcelFormatter.Schema do
+defimpl Corpus.Orders.Routing.Archive.ParcelFormatter.Export,
+  for: Corpus.Orders.Routing.Archive.ParcelFormatter.Schema do
   def export(%{id: id, parcel_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

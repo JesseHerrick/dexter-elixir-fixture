@@ -3,7 +3,8 @@ defprotocol Corpus.Finance.Ledger.BatchValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Finance.Ledger.BatchValidator.Export, for: Corpus.Finance.Ledger.BatchValidator.Schema do
+defimpl Corpus.Finance.Ledger.BatchValidator.Export,
+  for: Corpus.Finance.Ledger.BatchValidator.Schema do
   def export(%{id: id, batch_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

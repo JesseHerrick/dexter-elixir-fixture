@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Dispatch.Support.Shared.ClaimCache.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Dispatch.Support.Shared.ClaimCache.Export, for: Corpus.Catalog.Dispatch.Support.Shared.ClaimCache.Schema do
+defimpl Corpus.Catalog.Dispatch.Support.Shared.ClaimCache.Export,
+  for: Corpus.Catalog.Dispatch.Support.Shared.ClaimCache.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

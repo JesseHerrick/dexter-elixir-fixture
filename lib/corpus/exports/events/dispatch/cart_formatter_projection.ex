@@ -3,7 +3,8 @@ defprotocol Corpus.Events.Dispatch.CartFormatter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Events.Dispatch.CartFormatter.Export, for: Corpus.Events.Dispatch.CartFormatter.Schema do
+defimpl Corpus.Events.Dispatch.CartFormatter.Export,
+  for: Corpus.Events.Dispatch.CartFormatter.Schema do
   def export(%{id: id, cart_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

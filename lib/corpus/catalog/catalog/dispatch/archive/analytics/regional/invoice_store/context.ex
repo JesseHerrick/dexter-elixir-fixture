@@ -1,5 +1,7 @@
 defmodule Corpus.Catalog.Catalog.Dispatch.Archive.Analytics.Regional.InvoiceStore.Context do
-  use Corpus.Catalog.Catalog.Dispatch.Archive.Analytics.Regional.InvoiceStore.Tagged, tag: :pending
+  use Corpus.Catalog.Catalog.Dispatch.Archive.Analytics.Regional.InvoiceStore.Tagged,
+    tag: :pending
+
   alias Corpus.Catalog.Catalog.Dispatch.Archive.Analytics.Regional.InvoiceStore.{Resource, Schema}
 
   defdelegate lookup(key), to: Resource, as: :find_invoice_key
@@ -11,8 +13,10 @@ defmodule Corpus.Catalog.Catalog.Dispatch.Archive.Analytics.Regional.InvoiceStor
   def hints(record) do
     for {key, {:ok, value}} <- [
           {:cart_hint, fetch_cart_hint(record)},
-          {:receipt_hint, fetch_receipt_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:receipt_hint, fetch_receipt_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -20,7 +24,8 @@ defmodule Corpus.Catalog.Catalog.Dispatch.Archive.Analytics.Regional.InvoiceStor
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.invoice_key) do
           {:ok, tagged(result)}
         end

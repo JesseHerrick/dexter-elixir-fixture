@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Catalog.Ledger.Regional.CreditMapper.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:parcel_hint, :entry_hint, :order_hint, :record_hint, :stock_hint, ] do
+      for field <- [:parcel_hint, :entry_hint, :order_hint, :record_hint, :stock_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

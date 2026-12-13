@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Shipping.Billing.Operations.Analytics.Shared.StockChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Shipping.Billing.Operations.Analytics.Shared.StockChecker.Resource
   end
 end
 
 defmodule Corpus.Catalog.Shipping.Billing.Operations.Analytics.Shared.StockChecker.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Shipping.Billing.Operations.Analytics.Shared.StockChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Shipping.Billing.Operations.Analytics.Shared.StockChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Catalog.Shipping.Billing.Operations.Analytics.Shared.StockCheck
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Finance.Ledger.QuotePlanner.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:claim_hint, :address_hint, :batch_hint, :ticket_hint, :order_hint, ] do
+      for field <- [:claim_hint, :address_hint, :batch_hint, :ticket_hint, :order_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

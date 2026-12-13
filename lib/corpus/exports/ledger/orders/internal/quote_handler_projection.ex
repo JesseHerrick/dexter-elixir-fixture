@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Orders.Internal.QuoteHandler.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Orders.Internal.QuoteHandler.Export, for: Corpus.Ledger.Orders.Internal.QuoteHandler.Schema do
+defimpl Corpus.Ledger.Orders.Internal.QuoteHandler.Export,
+  for: Corpus.Ledger.Orders.Internal.QuoteHandler.Schema do
   def export(%{id: id, quote_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

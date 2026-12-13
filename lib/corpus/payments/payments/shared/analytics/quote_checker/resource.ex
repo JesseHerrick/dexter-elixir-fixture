@@ -1,12 +1,15 @@
 defmodule Corpus.Payments.Payments.Shared.Analytics.QuoteChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.Payments.Shared.Analytics.QuoteChecker.Resource
   end
 end
 
 defmodule Corpus.Payments.Payments.Shared.Analytics.QuoteChecker.Resource do
-  use Ash.Resource, domain: Corpus.Payments.Payments.Shared.Analytics.QuoteChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Payments.Payments.Shared.Analytics.QuoteChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Payments.Payments.Shared.Analytics.QuoteChecker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

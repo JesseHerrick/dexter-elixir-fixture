@@ -11,8 +11,16 @@ defmodule Corpus.Ledger.Ledger.QuoteFormatter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:claim_hint, :parcel_hint, :charge_hint, :receipt_hint, :entry_hint, :invoice_hint, ] do
+      for field <- [
+            :claim_hint,
+            :parcel_hint,
+            :charge_hint,
+            :receipt_hint,
+            :entry_hint,
+            :invoice_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

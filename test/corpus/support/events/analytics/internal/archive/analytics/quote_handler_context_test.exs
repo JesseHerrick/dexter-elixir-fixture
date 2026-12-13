@@ -1,6 +1,12 @@
 defmodule Corpus.Support.Events.Analytics.Internal.Archive.Analytics.QuoteHandler.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Support.Events.Analytics.Internal.Archive.Analytics.QuoteHandler.{Batch, Context, Export, Schema}
+
+  alias Corpus.Support.Events.Analytics.Internal.Archive.Analytics.QuoteHandler.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("quote_key")

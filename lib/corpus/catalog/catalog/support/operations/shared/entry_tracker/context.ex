@@ -14,8 +14,10 @@ defmodule Corpus.Catalog.Catalog.Support.Operations.Shared.EntryTracker.Context 
           {:record_hint, fetch_record_hint(record)},
           {:receipt_hint, fetch_receipt_hint(record)},
           {:budget_hint, fetch_budget_hint(record)},
-          {:charge_hint, fetch_charge_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:charge_hint, fetch_charge_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -23,7 +25,8 @@ defmodule Corpus.Catalog.Catalog.Support.Operations.Shared.EntryTracker.Context 
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.entry_key) do
           {:ok, tagged(result)}
         end

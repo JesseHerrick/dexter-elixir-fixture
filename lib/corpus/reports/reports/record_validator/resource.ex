@@ -1,12 +1,15 @@
 defmodule Corpus.Reports.Reports.RecordValidator.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Reports.RecordValidator.Resource
   end
 end
 
 defmodule Corpus.Reports.Reports.RecordValidator.Resource do
-  use Ash.Resource, domain: Corpus.Reports.Reports.RecordValidator.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Reports.Reports.RecordValidator.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Reports.Reports.RecordValidator.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

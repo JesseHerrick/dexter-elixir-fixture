@@ -11,8 +11,16 @@ defmodule Corpus.Routing.Support.CartEncoder.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:stock_hint, :cart_hint, :shipment_hint, :order_hint, :address_hint, :item_hint, ] do
+      for field <- [
+            :stock_hint,
+            :cart_hint,
+            :shipment_hint,
+            :order_hint,
+            :address_hint,
+            :item_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

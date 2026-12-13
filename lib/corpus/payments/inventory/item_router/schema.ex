@@ -6,6 +6,7 @@ defmodule Corpus.Payments.Inventory.ItemRouter.Schema do
   schema "paymentsinventory_item_router" do
     field :item_key, :string
     field :priority, :integer, default: 12
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -20,8 +21,9 @@ defmodule Corpus.Payments.Inventory.ItemRouter.Schema do
     record
     |> cast(attrs, [:item_key, :priority])
     |> validate_required([:item_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

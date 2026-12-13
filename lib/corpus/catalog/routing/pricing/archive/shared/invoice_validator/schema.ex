@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Routing.Pricing.Archive.Shared.InvoiceValidator.Schema 
   schema "catalogroutingpricing_invoice_validator" do
     field :invoice_key, :string
     field :priority, :integer, default: 11
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Catalog.Routing.Pricing.Archive.Shared.InvoiceValidator.Schema 
     record
     |> cast(attrs, [:invoice_key, :priority])
     |> validate_required([:invoice_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

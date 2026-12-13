@@ -1,12 +1,15 @@
 defmodule Corpus.Events.Payments.Analytics.StockPlanner.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.Payments.Analytics.StockPlanner.Resource
   end
 end
 
 defmodule Corpus.Events.Payments.Analytics.StockPlanner.Resource do
-  use Ash.Resource, domain: Corpus.Events.Payments.Analytics.StockPlanner.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Events.Payments.Analytics.StockPlanner.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Events.Payments.Analytics.StockPlanner.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

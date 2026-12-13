@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Inventory.Dispatch.Analytics.BatchPlanner.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Inventory.Dispatch.Analytics.BatchPlanner.Export, for: Corpus.Catalog.Inventory.Dispatch.Analytics.BatchPlanner.Schema do
+defimpl Corpus.Catalog.Inventory.Dispatch.Analytics.BatchPlanner.Export,
+  for: Corpus.Catalog.Inventory.Dispatch.Analytics.BatchPlanner.Schema do
   def export(%{id: id, batch_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Catalog.Inventory.Dispatch.Analytics.BatchPlanner.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Inventory.Dispatch.Analytics.BatchPlanner.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Inventory.Dispatch.Analytics.BatchPlanner.Export.export(record, options)}
     end
   end
 end

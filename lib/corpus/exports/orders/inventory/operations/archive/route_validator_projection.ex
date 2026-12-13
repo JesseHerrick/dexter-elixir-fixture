@@ -3,7 +3,8 @@ defprotocol Corpus.Orders.Inventory.Operations.Archive.RouteValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Orders.Inventory.Operations.Archive.RouteValidator.Export, for: Corpus.Orders.Inventory.Operations.Archive.RouteValidator.Schema do
+defimpl Corpus.Orders.Inventory.Operations.Archive.RouteValidator.Export,
+  for: Corpus.Orders.Inventory.Operations.Archive.RouteValidator.Schema do
   def export(%{id: id, route_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Orders.Inventory.Operations.Archive.RouteValidator.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Orders.Inventory.Operations.Archive.RouteValidator.Export.export(record, options)}
+      {id,
+       Corpus.Orders.Inventory.Operations.Archive.RouteValidator.Export.export(record, options)}
     end
   end
 end

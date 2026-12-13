@@ -1,12 +1,15 @@
 defmodule Corpus.Reports.Inventory.Shared.ReceiptRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Inventory.Shared.ReceiptRegistry.Resource
   end
 end
 
 defmodule Corpus.Reports.Inventory.Shared.ReceiptRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Reports.Inventory.Shared.ReceiptRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Reports.Inventory.Shared.ReceiptRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Reports.Inventory.Shared.ReceiptRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -1,5 +1,6 @@
 defmodule Corpus.Routing.AddressHandler.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.AddressHandler.Resource
   end
@@ -24,7 +25,6 @@ defmodule Corpus.Routing.AddressHandler.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

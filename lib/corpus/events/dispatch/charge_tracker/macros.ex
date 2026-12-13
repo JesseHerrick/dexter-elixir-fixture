@@ -11,8 +11,9 @@ defmodule Corpus.Events.Dispatch.ChargeTracker.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:cart_hint, :address_hint, :order_hint, :route_hint, :credit_hint, ] do
+      for field <- [:cart_hint, :address_hint, :order_hint, :route_hint, :credit_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

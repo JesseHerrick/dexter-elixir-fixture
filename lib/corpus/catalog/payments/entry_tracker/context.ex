@@ -13,8 +13,10 @@ defmodule Corpus.Catalog.Payments.EntryTracker.Context do
           {:batch_hint, fetch_batch_hint(record)},
           {:quote_hint, fetch_quote_hint(record)},
           {:shipment_hint, fetch_shipment_hint(record)},
-          {:credit_hint, fetch_credit_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:credit_hint, fetch_credit_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Catalog.Payments.EntryTracker.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.entry_key) do
           {:ok, tagged(result)}
         end

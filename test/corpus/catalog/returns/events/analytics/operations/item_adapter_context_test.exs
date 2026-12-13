@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Returns.Events.Analytics.Operations.ItemAdapter.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Returns.Events.Analytics.Operations.ItemAdapter.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Returns.Events.Analytics.Operations.ItemAdapter.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("item_key")

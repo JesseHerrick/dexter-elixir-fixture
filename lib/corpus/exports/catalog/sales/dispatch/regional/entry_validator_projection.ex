@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Sales.Dispatch.Regional.EntryValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Sales.Dispatch.Regional.EntryValidator.Export, for: Corpus.Catalog.Sales.Dispatch.Regional.EntryValidator.Schema do
+defimpl Corpus.Catalog.Sales.Dispatch.Regional.EntryValidator.Export,
+  for: Corpus.Catalog.Sales.Dispatch.Regional.EntryValidator.Schema do
   def export(%{id: id, entry_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

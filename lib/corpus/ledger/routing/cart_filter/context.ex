@@ -14,8 +14,10 @@ defmodule Corpus.Ledger.Routing.CartFilter.Context do
           {:budget_hint, fetch_budget_hint(record)},
           {:record_hint, fetch_record_hint(record)},
           {:quote_hint, fetch_quote_hint(record)},
-          {:address_hint, fetch_address_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:address_hint, fetch_address_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -23,7 +25,8 @@ defmodule Corpus.Ledger.Routing.CartFilter.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.cart_key) do
           {:ok, tagged(result)}
         end

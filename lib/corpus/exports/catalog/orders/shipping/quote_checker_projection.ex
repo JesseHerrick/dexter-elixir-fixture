@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Orders.Shipping.QuoteChecker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Orders.Shipping.QuoteChecker.Export, for: Corpus.Catalog.Orders.Shipping.QuoteChecker.Schema do
+defimpl Corpus.Catalog.Orders.Shipping.QuoteChecker.Export,
+  for: Corpus.Catalog.Orders.Shipping.QuoteChecker.Schema do
   def export(%{id: id, quote_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

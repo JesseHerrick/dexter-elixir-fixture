@@ -1,12 +1,15 @@
 defmodule Corpus.Support.Pricing.QuotePlanner.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Pricing.QuotePlanner.Resource
   end
 end
 
 defmodule Corpus.Support.Pricing.QuotePlanner.Resource do
-  use Ash.Resource, domain: Corpus.Support.Pricing.QuotePlanner.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Support.Pricing.QuotePlanner.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Support.Pricing.QuotePlanner.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

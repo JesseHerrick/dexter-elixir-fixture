@@ -11,8 +11,16 @@ defmodule Corpus.Ledger.Support.RouteTracker.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:entry_hint, :quote_hint, :account_hint, :receipt_hint, :cart_hint, :item_hint, ] do
+      for field <- [
+            :entry_hint,
+            :quote_hint,
+            :account_hint,
+            :receipt_hint,
+            :cart_hint,
+            :item_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Reports.Support.ShipmentResolver.Schema do
   schema "catalogreportssupport_shipment_resolver" do
     field :shipment_key, :string
     field :priority, :integer, default: 8
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -22,8 +23,9 @@ defmodule Corpus.Catalog.Reports.Support.ShipmentResolver.Schema do
     record
     |> cast(attrs, [:shipment_key, :priority])
     |> validate_required([:shipment_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

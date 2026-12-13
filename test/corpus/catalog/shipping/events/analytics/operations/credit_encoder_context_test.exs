@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Shipping.Events.Analytics.Operations.CreditEncoder.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Shipping.Events.Analytics.Operations.CreditEncoder.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Shipping.Events.Analytics.Operations.CreditEncoder.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("credit_key")

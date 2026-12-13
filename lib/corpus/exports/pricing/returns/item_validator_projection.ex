@@ -3,7 +3,8 @@ defprotocol Corpus.Pricing.Returns.ItemValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Pricing.Returns.ItemValidator.Export, for: Corpus.Pricing.Returns.ItemValidator.Schema do
+defimpl Corpus.Pricing.Returns.ItemValidator.Export,
+  for: Corpus.Pricing.Returns.ItemValidator.Schema do
   def export(%{id: id, item_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

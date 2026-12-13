@@ -11,8 +11,16 @@ defmodule Corpus.Dispatch.Orders.AccountMapper.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:ticket_hint, :address_hint, :route_hint, :order_hint, :batch_hint, :parcel_hint, ] do
+      for field <- [
+            :ticket_hint,
+            :address_hint,
+            :route_hint,
+            :order_hint,
+            :batch_hint,
+            :parcel_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

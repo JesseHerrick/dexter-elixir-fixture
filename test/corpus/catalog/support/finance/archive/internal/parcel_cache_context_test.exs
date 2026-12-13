@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Support.Finance.Archive.Internal.ParcelCache.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Support.Finance.Archive.Internal.ParcelCache.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Support.Finance.Archive.Internal.ParcelCache.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("parcel_key")

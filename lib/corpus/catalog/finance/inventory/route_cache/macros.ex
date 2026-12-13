@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Finance.Inventory.RouteCache.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:charge_hint, :claim_hint, :account_hint, :budget_hint, :stock_hint, ] do
+      for field <- [:charge_hint, :claim_hint, :account_hint, :budget_hint, :stock_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

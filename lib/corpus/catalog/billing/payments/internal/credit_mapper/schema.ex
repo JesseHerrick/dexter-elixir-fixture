@@ -20,7 +20,6 @@ defmodule Corpus.Catalog.Billing.Payments.Internal.CreditMapper.Schema do
     |> cast(attrs, [:credit_key, :priority])
     |> validate_required([:credit_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

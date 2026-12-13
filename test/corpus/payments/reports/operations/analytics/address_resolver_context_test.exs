@@ -1,6 +1,12 @@
 defmodule Corpus.Payments.Reports.Operations.Analytics.AddressResolver.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Payments.Reports.Operations.Analytics.AddressResolver.{Batch, Context, Export, Schema}
+
+  alias Corpus.Payments.Reports.Operations.Analytics.AddressResolver.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("address_key")

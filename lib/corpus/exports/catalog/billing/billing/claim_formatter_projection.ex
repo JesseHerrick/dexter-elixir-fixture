@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Billing.Billing.ClaimFormatter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Billing.Billing.ClaimFormatter.Export, for: Corpus.Catalog.Billing.Billing.ClaimFormatter.Schema do
+defimpl Corpus.Catalog.Billing.Billing.ClaimFormatter.Export,
+  for: Corpus.Catalog.Billing.Billing.ClaimFormatter.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

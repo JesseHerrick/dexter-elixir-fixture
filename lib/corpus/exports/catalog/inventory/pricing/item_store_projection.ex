@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Inventory.Pricing.ItemStore.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Inventory.Pricing.ItemStore.Export, for: Corpus.Catalog.Inventory.Pricing.ItemStore.Schema do
+defimpl Corpus.Catalog.Inventory.Pricing.ItemStore.Export,
+  for: Corpus.Catalog.Inventory.Pricing.ItemStore.Schema do
   def export(%{id: id, item_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

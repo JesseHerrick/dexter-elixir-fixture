@@ -1,5 +1,6 @@
 defmodule Corpus.Ledger.ClaimDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Ledger.ClaimDecoder.Resource
   end
@@ -23,7 +24,6 @@ defmodule Corpus.Ledger.ClaimDecoder.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

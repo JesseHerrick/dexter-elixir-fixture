@@ -1,12 +1,15 @@
 defmodule Corpus.Dispatch.Ledger.RouteChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.Ledger.RouteChecker.Resource
   end
 end
 
 defmodule Corpus.Dispatch.Ledger.RouteChecker.Resource do
-  use Ash.Resource, domain: Corpus.Dispatch.Ledger.RouteChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Dispatch.Ledger.RouteChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Dispatch.Ledger.RouteChecker.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

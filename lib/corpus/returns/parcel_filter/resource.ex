@@ -1,5 +1,6 @@
 defmodule Corpus.Returns.ParcelFilter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Returns.ParcelFilter.Resource
   end
@@ -26,7 +27,6 @@ defmodule Corpus.Returns.ParcelFilter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

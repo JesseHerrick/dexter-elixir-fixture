@@ -1,12 +1,15 @@
 defmodule Corpus.Reports.Inventory.Internal.Analytics.RecordFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Inventory.Internal.Analytics.RecordFormatter.Resource
   end
 end
 
 defmodule Corpus.Reports.Inventory.Internal.Analytics.RecordFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Reports.Inventory.Internal.Analytics.RecordFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Reports.Inventory.Internal.Analytics.RecordFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Reports.Inventory.Internal.Analytics.RecordFormatter.Resource d
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

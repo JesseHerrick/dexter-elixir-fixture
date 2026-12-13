@@ -11,8 +11,16 @@ defmodule Corpus.Finance.Reports.Regional.Shared.QuoteFilter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:quote_hint, :address_hint, :shipment_hint, :receipt_hint, :route_hint, :credit_hint, ] do
+      for field <- [
+            :quote_hint,
+            :address_hint,
+            :shipment_hint,
+            :receipt_hint,
+            :route_hint,
+            :credit_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

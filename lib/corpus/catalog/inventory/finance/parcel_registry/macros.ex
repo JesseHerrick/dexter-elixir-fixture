@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Inventory.Finance.ParcelRegistry.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:stock_hint, :parcel_hint, :order_hint, :charge_hint, :route_hint, :account_hint, ] do
+      for field <- [
+            :stock_hint,
+            :parcel_hint,
+            :order_hint,
+            :charge_hint,
+            :route_hint,
+            :account_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

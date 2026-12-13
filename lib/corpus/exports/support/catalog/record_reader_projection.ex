@@ -3,7 +3,8 @@ defprotocol Corpus.Support.Catalog.RecordReader.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Support.Catalog.RecordReader.Export, for: Corpus.Support.Catalog.RecordReader.Schema do
+defimpl Corpus.Support.Catalog.RecordReader.Export,
+  for: Corpus.Support.Catalog.RecordReader.Schema do
   def export(%{id: id, record_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Shipping.Returns.Regional.Archive.InvoiceMapper.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Shipping.Returns.Regional.Archive.InvoiceMapper.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Shipping.Returns.Regional.Archive.InvoiceMapper.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("invoice_key")

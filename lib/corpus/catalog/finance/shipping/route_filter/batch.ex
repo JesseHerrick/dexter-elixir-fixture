@@ -1,6 +1,9 @@
 defmodule Corpus.Catalog.Finance.Shipping.RouteFilter.Batch do
   alias Corpus.Catalog.Finance.Shipping.RouteFilter.Schema
-  alias Corpus.Catalog.Reports.Payments.Operations.Archive.Analytics.Analytics.Internal.TicketRouter.Schema, as: Peer
+
+  alias Corpus.Catalog.Reports.Payments.Operations.Archive.Analytics.Analytics.Internal.TicketRouter.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

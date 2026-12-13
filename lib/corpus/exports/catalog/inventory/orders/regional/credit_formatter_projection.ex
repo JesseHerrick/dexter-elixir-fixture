@@ -3,7 +3,8 @@ defprotocol Corpus.Catalog.Inventory.Orders.Regional.CreditFormatter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Catalog.Inventory.Orders.Regional.CreditFormatter.Export, for: Corpus.Catalog.Inventory.Orders.Regional.CreditFormatter.Schema do
+defimpl Corpus.Catalog.Inventory.Orders.Regional.CreditFormatter.Export,
+  for: Corpus.Catalog.Inventory.Orders.Regional.CreditFormatter.Schema do
   def export(%{id: id, credit_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Catalog.Inventory.Orders.Regional.CreditFormatter.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Catalog.Inventory.Orders.Regional.CreditFormatter.Export.export(record, options)}
+      {id,
+       Corpus.Catalog.Inventory.Orders.Regional.CreditFormatter.Export.export(record, options)}
     end
   end
 end

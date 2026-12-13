@@ -3,7 +3,8 @@ defprotocol Corpus.Events.Shipping.TicketWriter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Events.Shipping.TicketWriter.Export, for: Corpus.Events.Shipping.TicketWriter.Schema do
+defimpl Corpus.Events.Shipping.TicketWriter.Export,
+  for: Corpus.Events.Shipping.TicketWriter.Schema do
   def export(%{id: id, ticket_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

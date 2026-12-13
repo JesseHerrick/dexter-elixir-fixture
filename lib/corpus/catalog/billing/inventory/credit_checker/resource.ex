@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Billing.Inventory.CreditChecker.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Billing.Inventory.CreditChecker.Resource
   end
 end
 
 defmodule Corpus.Catalog.Billing.Inventory.CreditChecker.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Billing.Inventory.CreditChecker.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Billing.Inventory.CreditChecker.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Catalog.Billing.Inventory.CreditChecker.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

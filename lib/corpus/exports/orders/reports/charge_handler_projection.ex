@@ -3,7 +3,8 @@ defprotocol Corpus.Orders.Reports.ChargeHandler.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Orders.Reports.ChargeHandler.Export, for: Corpus.Orders.Reports.ChargeHandler.Schema do
+defimpl Corpus.Orders.Reports.ChargeHandler.Export,
+  for: Corpus.Orders.Reports.ChargeHandler.Schema do
   def export(%{id: id, charge_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

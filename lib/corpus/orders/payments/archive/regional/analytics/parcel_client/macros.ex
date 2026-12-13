@@ -11,15 +11,18 @@ defmodule Corpus.Orders.Payments.Archive.Regional.Analytics.ParcelClient.Tagged 
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:claim_hint, :receipt_hint, :entry_hint, :invoice_hint, ] do
+      for field <- [:claim_hint, :receipt_hint, :entry_hint, :invoice_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end
       end
 
     quote do
-      import Corpus.Orders.Payments.Archive.Regional.Analytics.ParcelClient.Tagged, only: [dispatch: 2]
+      import Corpus.Orders.Payments.Archive.Regional.Analytics.ParcelClient.Tagged,
+        only: [dispatch: 2]
+
       unquote_splicing(accessors)
       def tagged(value), do: {unquote(tag), value}
       defoverridable tagged: 1

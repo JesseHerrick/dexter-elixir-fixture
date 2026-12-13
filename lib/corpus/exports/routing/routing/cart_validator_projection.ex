@@ -3,7 +3,8 @@ defprotocol Corpus.Routing.Routing.CartValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Routing.Routing.CartValidator.Export, for: Corpus.Routing.Routing.CartValidator.Schema do
+defimpl Corpus.Routing.Routing.CartValidator.Export,
+  for: Corpus.Routing.Routing.CartValidator.Schema do
   def export(%{id: id, cart_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

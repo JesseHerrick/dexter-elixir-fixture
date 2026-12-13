@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Catalog.Finance.Analytics.ChargeTracker.Schema do
   schema "catalogcatalogfinance_charge_tracker" do
     field :charge_key, :string
     field :priority, :integer, default: 18
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Catalog.Catalog.Finance.Analytics.ChargeTracker.Schema do
     record
     |> cast(attrs, [:charge_key, :priority])
     |> validate_required([:charge_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

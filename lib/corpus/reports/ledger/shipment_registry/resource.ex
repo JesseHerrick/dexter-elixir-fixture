@@ -1,12 +1,15 @@
 defmodule Corpus.Reports.Ledger.ShipmentRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Reports.Ledger.ShipmentRegistry.Resource
   end
 end
 
 defmodule Corpus.Reports.Ledger.ShipmentRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Reports.Ledger.ShipmentRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Reports.Ledger.ShipmentRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Reports.Ledger.ShipmentRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

@@ -3,7 +3,8 @@ defprotocol Corpus.Support.Events.AccountDecoder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Support.Events.AccountDecoder.Export, for: Corpus.Support.Events.AccountDecoder.Schema do
+defimpl Corpus.Support.Events.AccountDecoder.Export,
+  for: Corpus.Support.Events.AccountDecoder.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

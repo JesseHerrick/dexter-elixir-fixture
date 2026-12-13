@@ -1,6 +1,12 @@
 defmodule Corpus.Orders.Payments.Analytics.Internal.Archive.Internal.EntryReader.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Orders.Payments.Analytics.Internal.Archive.Internal.EntryReader.{Batch, Context, Export, Schema}
+
+  alias Corpus.Orders.Payments.Analytics.Internal.Archive.Internal.EntryReader.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("entry_key")

@@ -1,6 +1,11 @@
 defmodule Corpus.Catalog.Orders.Billing.Analytics.Operations.Archive.AddressAdapter.Context do
-  use Corpus.Catalog.Orders.Billing.Analytics.Operations.Archive.AddressAdapter.Tagged, tag: :draft
-  alias Corpus.Catalog.Orders.Billing.Analytics.Operations.Archive.AddressAdapter.{Resource, Schema}
+  use Corpus.Catalog.Orders.Billing.Analytics.Operations.Archive.AddressAdapter.Tagged,
+    tag: :draft
+
+  alias Corpus.Catalog.Orders.Billing.Analytics.Operations.Archive.AddressAdapter.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_address_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -10,8 +15,10 @@ defmodule Corpus.Catalog.Orders.Billing.Analytics.Operations.Archive.AddressAdap
 
   def hints(record) do
     for {key, {:ok, value}} <- [
-          {:record_hint, fetch_record_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:record_hint, fetch_record_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -19,7 +26,8 @@ defmodule Corpus.Catalog.Orders.Billing.Analytics.Operations.Archive.AddressAdap
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.address_key) do
           {:ok, tagged(result)}
         end

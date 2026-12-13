@@ -1,5 +1,7 @@
 defmodule Corpus.Catalog.Catalog.Inventory.Internal.Archive.Operations.QuoteStore.Context do
-  use Corpus.Catalog.Catalog.Inventory.Internal.Archive.Operations.QuoteStore.Tagged, tag: :pending
+  use Corpus.Catalog.Catalog.Inventory.Internal.Archive.Operations.QuoteStore.Tagged,
+    tag: :pending
+
   alias Corpus.Catalog.Catalog.Inventory.Internal.Archive.Operations.QuoteStore.{Resource, Schema}
 
   defdelegate lookup(key), to: Resource, as: :find_quote_key
@@ -14,8 +16,10 @@ defmodule Corpus.Catalog.Catalog.Inventory.Internal.Archive.Operations.QuoteStor
           {:cart_hint, fetch_cart_hint(record)},
           {:charge_hint, fetch_charge_hint(record)},
           {:route_hint, fetch_route_hint(record)},
-          {:ticket_hint, fetch_ticket_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:ticket_hint, fetch_ticket_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -23,7 +27,8 @@ defmodule Corpus.Catalog.Catalog.Inventory.Internal.Archive.Operations.QuoteStor
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.quote_key) do
           {:ok, tagged(result)}
         end

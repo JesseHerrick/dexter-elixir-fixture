@@ -3,7 +3,8 @@ defprotocol Corpus.Dispatch.Routing.QuoteHandler.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Dispatch.Routing.QuoteHandler.Export, for: Corpus.Dispatch.Routing.QuoteHandler.Schema do
+defimpl Corpus.Dispatch.Routing.QuoteHandler.Export,
+  for: Corpus.Dispatch.Routing.QuoteHandler.Schema do
   def export(%{id: id, quote_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

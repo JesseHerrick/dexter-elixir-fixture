@@ -3,7 +3,8 @@ defprotocol Corpus.Routing.Events.Shared.ItemValidator.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Routing.Events.Shared.ItemValidator.Export, for: Corpus.Routing.Events.Shared.ItemValidator.Schema do
+defimpl Corpus.Routing.Events.Shared.ItemValidator.Export,
+  for: Corpus.Routing.Events.Shared.ItemValidator.Schema do
   def export(%{id: id, item_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

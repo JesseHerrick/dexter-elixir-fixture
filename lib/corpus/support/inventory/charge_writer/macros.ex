@@ -11,8 +11,16 @@ defmodule Corpus.Support.Inventory.ChargeWriter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:batch_hint, :account_hint, :credit_hint, :invoice_hint, :entry_hint, :order_hint, ] do
+      for field <- [
+            :batch_hint,
+            :account_hint,
+            :credit_hint,
+            :invoice_hint,
+            :entry_hint,
+            :order_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

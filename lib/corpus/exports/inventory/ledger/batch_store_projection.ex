@@ -3,7 +3,8 @@ defprotocol Corpus.Inventory.Ledger.BatchStore.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Inventory.Ledger.BatchStore.Export, for: Corpus.Inventory.Ledger.BatchStore.Schema do
+defimpl Corpus.Inventory.Ledger.BatchStore.Export,
+  for: Corpus.Inventory.Ledger.BatchStore.Schema do
   def export(%{id: id, batch_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

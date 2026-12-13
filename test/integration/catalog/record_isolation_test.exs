@@ -8,7 +8,10 @@ defmodule CorpusWeb.Catalog.RecordIsolationTest do
 
     assert %{"id" => cart_id} = conn |> post(cart, %{"cart_key" => key}) |> json_response(201)
     assert %{"error" => _} = conn |> get(ticket <> "/" <> key) |> json_response(404)
-    assert %{"id" => ticket_id} = conn |> post(ticket, %{"ticket_key" => key}) |> json_response(201)
+
+    assert %{"id" => ticket_id} =
+             conn |> post(ticket, %{"ticket_key" => key}) |> json_response(201)
+
     refute ticket_id == cart_id
     assert %{"id" => ^cart_id} = conn |> get(cart <> "/" <> key) |> json_response(200)
   end

@@ -1,6 +1,11 @@
 defmodule Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRouter.Context do
-  use Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRouter.Tagged, tag: :queued
-  alias Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRouter.{Resource, Schema}
+  use Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRouter.Tagged,
+    tag: :queued
+
+  alias Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRouter.{
+    Resource,
+    Schema
+  }
 
   defdelegate lookup(key), to: Resource, as: :find_shipment_key
   defdelegate search(key, floor), to: Schema, as: :matching
@@ -12,8 +17,10 @@ defmodule Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRou
     for {key, {:ok, value}} <- [
           {:claim_hint, fetch_claim_hint(record)},
           {:address_hint, fetch_address_hint(record)},
-          {:cart_hint, fetch_cart_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:cart_hint, fetch_cart_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -21,7 +28,8 @@ defmodule Corpus.Catalog.Orders.Routing.Regional.Internal.Operations.ShipmentRou
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.shipment_key) do
           {:ok, tagged(result)}
         end

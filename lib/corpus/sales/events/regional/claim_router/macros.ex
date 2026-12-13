@@ -11,8 +11,9 @@ defmodule Corpus.Sales.Events.Regional.ClaimRouter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:address_hint, :ticket_hint, :invoice_hint, :budget_hint, :batch_hint, ] do
+      for field <- [:address_hint, :ticket_hint, :invoice_hint, :budget_hint, :batch_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

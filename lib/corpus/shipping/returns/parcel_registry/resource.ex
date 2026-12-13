@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Returns.ParcelRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Returns.ParcelRegistry.Resource
   end
 end
 
 defmodule Corpus.Shipping.Returns.ParcelRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Returns.ParcelRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Returns.ParcelRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Shipping.Returns.ParcelRegistry.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -1,12 +1,15 @@
 defmodule Corpus.Dispatch.Pricing.ClaimWriter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.Pricing.ClaimWriter.Resource
   end
 end
 
 defmodule Corpus.Dispatch.Pricing.ClaimWriter.Resource do
-  use Ash.Resource, domain: Corpus.Dispatch.Pricing.ClaimWriter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Dispatch.Pricing.ClaimWriter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Dispatch.Pricing.ClaimWriter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

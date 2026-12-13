@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Orders.Catalog.BatchPlanner.Schema do
   schema "catalogorderscatalog_batch_planner" do
     field :batch_key, :string
     field :priority, :integer, default: 3
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -22,8 +23,9 @@ defmodule Corpus.Catalog.Orders.Catalog.BatchPlanner.Schema do
     record
     |> cast(attrs, [:batch_key, :priority])
     |> validate_required([:batch_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Reports.Inventory.AccountRouter.Schema do
   schema "catalogreportsinventory_account_router" do
     field :account_key, :string
     field :priority, :integer, default: 4
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -22,8 +23,9 @@ defmodule Corpus.Catalog.Reports.Inventory.AccountRouter.Schema do
     record
     |> cast(attrs, [:account_key, :priority])
     |> validate_required([:account_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

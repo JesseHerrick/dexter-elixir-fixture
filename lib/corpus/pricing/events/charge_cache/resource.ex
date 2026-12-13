@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Events.ChargeCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Events.ChargeCache.Resource
   end
 end
 
 defmodule Corpus.Pricing.Events.ChargeCache.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Events.ChargeCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Events.ChargeCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Pricing.Events.ChargeCache.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

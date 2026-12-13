@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Finance.Regional.StockRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Finance.Regional.StockRegistry.Resource
   end
 end
 
 defmodule Corpus.Shipping.Finance.Regional.StockRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Finance.Regional.StockRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Finance.Regional.StockRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Shipping.Finance.Regional.StockRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

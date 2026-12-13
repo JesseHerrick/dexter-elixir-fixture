@@ -1,12 +1,15 @@
 defmodule Corpus.Inventory.Sales.RouteRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.Sales.RouteRegistry.Resource
   end
 end
 
 defmodule Corpus.Inventory.Sales.RouteRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Inventory.Sales.RouteRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Inventory.Sales.RouteRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Inventory.Sales.RouteRegistry.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

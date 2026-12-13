@@ -3,7 +3,8 @@ defprotocol Corpus.Dispatch.Sales.Analytics.Shared.Analytics.BatchBuilder.Export
   def export(record, options)
 end
 
-defimpl Corpus.Dispatch.Sales.Analytics.Shared.Analytics.BatchBuilder.Export, for: Corpus.Dispatch.Sales.Analytics.Shared.Analytics.BatchBuilder.Schema do
+defimpl Corpus.Dispatch.Sales.Analytics.Shared.Analytics.BatchBuilder.Export,
+  for: Corpus.Dispatch.Sales.Analytics.Shared.Analytics.BatchBuilder.Schema do
   def export(%{id: id, batch_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Dispatch.Sales.Analytics.Shared.Analytics.BatchBuilder.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Dispatch.Sales.Analytics.Shared.Analytics.BatchBuilder.Export.export(record, options)}
+      {id,
+       Corpus.Dispatch.Sales.Analytics.Shared.Analytics.BatchBuilder.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

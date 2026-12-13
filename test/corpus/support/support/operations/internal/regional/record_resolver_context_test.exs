@@ -1,6 +1,12 @@
 defmodule Corpus.Support.Support.Operations.Internal.Regional.RecordResolver.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Support.Support.Operations.Internal.Regional.RecordResolver.{Batch, Context, Export, Schema}
+
+  alias Corpus.Support.Support.Operations.Internal.Regional.RecordResolver.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("record_key")

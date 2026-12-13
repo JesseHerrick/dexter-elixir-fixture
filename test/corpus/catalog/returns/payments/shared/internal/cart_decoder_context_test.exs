@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Returns.Payments.Shared.Internal.CartDecoder.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Returns.Payments.Shared.Internal.CartDecoder.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Returns.Payments.Shared.Internal.CartDecoder.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("cart_key")

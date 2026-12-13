@@ -11,8 +11,16 @@ defmodule Corpus.Catalog.Dispatch.Routing.Shared.OrderFormatter.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:item_hint, :parcel_hint, :shipment_hint, :claim_hint, :budget_hint, :entry_hint, ] do
+      for field <- [
+            :item_hint,
+            :parcel_hint,
+            :shipment_hint,
+            :claim_hint,
+            :budget_hint,
+            :entry_hint
+          ] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

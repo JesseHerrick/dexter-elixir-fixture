@@ -3,7 +3,8 @@ defprotocol Corpus.Payments.Catalog.Regional.Operations.ReceiptMapper.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Payments.Catalog.Regional.Operations.ReceiptMapper.Export, for: Corpus.Payments.Catalog.Regional.Operations.ReceiptMapper.Schema do
+defimpl Corpus.Payments.Catalog.Regional.Operations.ReceiptMapper.Export,
+  for: Corpus.Payments.Catalog.Regional.Operations.ReceiptMapper.Schema do
   def export(%{id: id, receipt_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,8 @@ end
 defimpl Corpus.Payments.Catalog.Regional.Operations.ReceiptMapper.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Payments.Catalog.Regional.Operations.ReceiptMapper.Export.export(record, options)}
+      {id,
+       Corpus.Payments.Catalog.Regional.Operations.ReceiptMapper.Export.export(record, options)}
     end
   end
 end

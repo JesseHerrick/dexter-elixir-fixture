@@ -1,12 +1,15 @@
 defmodule Corpus.Inventory.Inventory.ReceiptDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Inventory.Inventory.ReceiptDecoder.Resource
   end
 end
 
 defmodule Corpus.Inventory.Inventory.ReceiptDecoder.Resource do
-  use Ash.Resource, domain: Corpus.Inventory.Inventory.ReceiptDecoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Inventory.Inventory.ReceiptDecoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -21,7 +24,6 @@ defmodule Corpus.Inventory.Inventory.ReceiptDecoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

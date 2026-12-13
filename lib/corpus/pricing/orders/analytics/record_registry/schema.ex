@@ -6,6 +6,7 @@ defmodule Corpus.Pricing.Orders.Analytics.RecordRegistry.Schema do
   schema "pricingorders_record_registry" do
     field :record_key, :string
     field :priority, :integer, default: 9
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -22,8 +23,9 @@ defmodule Corpus.Pricing.Orders.Analytics.RecordRegistry.Schema do
     record
     |> cast(attrs, [:record_key, :priority])
     |> validate_required([:record_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Payments.Dispatch.Internal.Regional.Shared.BudgetWriter.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Payments.Dispatch.Internal.Regional.Shared.BudgetWriter.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Payments.Dispatch.Internal.Regional.Shared.BudgetWriter.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("budget_key")

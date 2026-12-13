@@ -3,7 +3,8 @@ defprotocol Corpus.Events.Orders.Archive.Archive.ChargeFilter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Events.Orders.Archive.Archive.ChargeFilter.Export, for: Corpus.Events.Orders.Archive.Archive.ChargeFilter.Schema do
+defimpl Corpus.Events.Orders.Archive.Archive.ChargeFilter.Export,
+  for: Corpus.Events.Orders.Archive.Archive.ChargeFilter.Schema do
   def export(%{id: id, charge_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

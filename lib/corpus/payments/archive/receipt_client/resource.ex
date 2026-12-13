@@ -1,12 +1,15 @@
 defmodule Corpus.Payments.Archive.ReceiptClient.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.Archive.ReceiptClient.Resource
   end
 end
 
 defmodule Corpus.Payments.Archive.ReceiptClient.Resource do
-  use Ash.Resource, domain: Corpus.Payments.Archive.ReceiptClient.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Payments.Archive.ReceiptClient.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Payments.Archive.ReceiptClient.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

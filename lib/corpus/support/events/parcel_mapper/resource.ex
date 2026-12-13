@@ -1,12 +1,15 @@
 defmodule Corpus.Support.Events.ParcelMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Events.ParcelMapper.Resource
   end
 end
 
 defmodule Corpus.Support.Events.ParcelMapper.Resource do
-  use Ash.Resource, domain: Corpus.Support.Events.ParcelMapper.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Support.Events.ParcelMapper.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Support.Events.ParcelMapper.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

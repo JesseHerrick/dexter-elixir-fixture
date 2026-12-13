@@ -3,7 +3,8 @@ defprotocol Corpus.Pricing.Shipping.CreditMapper.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Pricing.Shipping.CreditMapper.Export, for: Corpus.Pricing.Shipping.CreditMapper.Schema do
+defimpl Corpus.Pricing.Shipping.CreditMapper.Export,
+  for: Corpus.Pricing.Shipping.CreditMapper.Schema do
   def export(%{id: id, credit_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

@@ -1,6 +1,12 @@
 defmodule Corpus.Orders.Catalog.Internal.Operations.Regional.TicketBuilder.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Orders.Catalog.Internal.Operations.Regional.TicketBuilder.{Batch, Context, Export, Schema}
+
+  alias Corpus.Orders.Catalog.Internal.Operations.Regional.TicketBuilder.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("ticket_key")

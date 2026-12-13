@@ -1,12 +1,15 @@
 defmodule Corpus.Dispatch.Finance.QuoteDecoder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.Finance.QuoteDecoder.Resource
   end
 end
 
 defmodule Corpus.Dispatch.Finance.QuoteDecoder.Resource do
-  use Ash.Resource, domain: Corpus.Dispatch.Finance.QuoteDecoder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Dispatch.Finance.QuoteDecoder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -24,7 +27,6 @@ defmodule Corpus.Dispatch.Finance.QuoteDecoder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

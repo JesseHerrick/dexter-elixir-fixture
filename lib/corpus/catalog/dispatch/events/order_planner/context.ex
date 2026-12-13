@@ -15,8 +15,10 @@ defmodule Corpus.Catalog.Dispatch.Events.OrderPlanner.Context do
           {:batch_hint, fetch_batch_hint(record)},
           {:receipt_hint, fetch_receipt_hint(record)},
           {:stock_hint, fetch_stock_hint(record)},
-          {:cart_hint, fetch_cart_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:cart_hint, fetch_cart_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -24,7 +26,8 @@ defmodule Corpus.Catalog.Dispatch.Events.OrderPlanner.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.order_key) do
           {:ok, tagged(result)}
         end

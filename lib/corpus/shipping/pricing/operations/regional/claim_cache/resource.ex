@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Pricing.Operations.Regional.ClaimCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Pricing.Operations.Regional.ClaimCache.Resource
   end
 end
 
 defmodule Corpus.Shipping.Pricing.Operations.Regional.ClaimCache.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Pricing.Operations.Regional.ClaimCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Pricing.Operations.Regional.ClaimCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Shipping.Pricing.Operations.Regional.ClaimCache.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

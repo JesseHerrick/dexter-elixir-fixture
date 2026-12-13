@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Payments.Payments.ClaimHandler.Schema do
   schema "catalogpaymentspayments_claim_handler" do
     field :claim_key, :string
     field :priority, :integer, default: 15
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -23,8 +24,9 @@ defmodule Corpus.Catalog.Payments.Payments.ClaimHandler.Schema do
     record
     |> cast(attrs, [:claim_key, :priority])
     |> validate_required([:claim_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

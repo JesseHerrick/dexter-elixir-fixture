@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Orders.Shipping.QuoteChecker.Schema do
   schema "catalogordersshipping_quote_checker" do
     field :quote_key, :string
     field :priority, :integer, default: 5
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -21,8 +22,9 @@ defmodule Corpus.Catalog.Orders.Shipping.QuoteChecker.Schema do
     record
     |> cast(attrs, [:quote_key, :priority])
     |> validate_required([:quote_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

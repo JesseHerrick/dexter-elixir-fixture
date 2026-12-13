@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Inventory.Payments.Internal.AddressValidator.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Inventory.Payments.Internal.AddressValidator.Resource
   end
 end
 
 defmodule Corpus.Catalog.Inventory.Payments.Internal.AddressValidator.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Inventory.Payments.Internal.AddressValidator.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Inventory.Payments.Internal.AddressValidator.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -27,7 +30,6 @@ defmodule Corpus.Catalog.Inventory.Payments.Internal.AddressValidator.Resource d
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

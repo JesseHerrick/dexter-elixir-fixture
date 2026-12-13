@@ -3,7 +3,8 @@ defprotocol Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Expor
   def export(record, options)
 end
 
-defimpl Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Export, for: Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Schema do
+defimpl Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Export,
+  for: Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Schema do
   def export(%{id: id, receipt_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
@@ -13,7 +14,11 @@ end
 defimpl Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Export, for: List do
   def export(records, options) do
     for %{id: id} = record <- records, into: %{} do
-      {id, Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Export.export(record, options)}
+      {id,
+       Corpus.Sales.Routing.Analytics.Internal.Regional.ReceiptRouter.Export.export(
+         record,
+         options
+       )}
     end
   end
 end

@@ -1,12 +1,15 @@
 defmodule Corpus.Catalog.Billing.Billing.AccountCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Catalog.Billing.Billing.AccountCache.Resource
   end
 end
 
 defmodule Corpus.Catalog.Billing.Billing.AccountCache.Resource do
-  use Ash.Resource, domain: Corpus.Catalog.Billing.Billing.AccountCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Catalog.Billing.Billing.AccountCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -23,7 +26,6 @@ defmodule Corpus.Catalog.Billing.Billing.AccountCache.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

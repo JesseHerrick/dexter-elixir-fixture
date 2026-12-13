@@ -16,7 +16,6 @@ defmodule Corpus.Orders.Billing.Regional.CartWriter.Schema do
     |> cast(attrs, [:cart_key, :priority])
     |> validate_required([:cart_key])
     |> Ecto.Changeset.validate_number(:priority, greater_than_or_equal_to: 0)
-
   end
 
   def matching(key, floor) do

@@ -13,8 +13,10 @@ defmodule Corpus.Catalog.Finance.Returns.Operations.ItemMapper.Context do
           {:order_hint, fetch_order_hint(record)},
           {:item_hint, fetch_item_hint(record)},
           {:ticket_hint, fetch_ticket_hint(record)},
-          {:stock_hint, fetch_stock_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:stock_hint, fetch_stock_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Catalog.Finance.Returns.Operations.ItemMapper.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.item_key) do
           {:ok, tagged(result)}
         end

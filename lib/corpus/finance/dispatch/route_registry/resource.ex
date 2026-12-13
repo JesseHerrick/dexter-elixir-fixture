@@ -1,12 +1,15 @@
 defmodule Corpus.Finance.Dispatch.RouteRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Finance.Dispatch.RouteRegistry.Resource
   end
 end
 
 defmodule Corpus.Finance.Dispatch.RouteRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Finance.Dispatch.RouteRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Finance.Dispatch.RouteRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Finance.Dispatch.RouteRegistry.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Payments.Sales.Analytics.RouteRegistry.Schema do
   schema "catalogpaymentssales_route_registry" do
     field :route_key, :string
     field :priority, :integer, default: 18
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -19,8 +20,9 @@ defmodule Corpus.Catalog.Payments.Sales.Analytics.RouteRegistry.Schema do
     record
     |> cast(attrs, [:route_key, :priority])
     |> validate_required([:route_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

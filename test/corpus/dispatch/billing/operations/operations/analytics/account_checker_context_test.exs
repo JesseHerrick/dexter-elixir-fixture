@@ -1,6 +1,12 @@
 defmodule Corpus.Dispatch.Billing.Operations.Operations.Analytics.AccountChecker.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Dispatch.Billing.Operations.Operations.Analytics.AccountChecker.{Batch, Context, Export, Schema}
+
+  alias Corpus.Dispatch.Billing.Operations.Operations.Analytics.AccountChecker.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("account_key")

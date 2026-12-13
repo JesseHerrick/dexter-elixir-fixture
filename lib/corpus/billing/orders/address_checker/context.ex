@@ -13,8 +13,10 @@ defmodule Corpus.Billing.Orders.AddressChecker.Context do
           {:stock_hint, fetch_stock_hint(record)},
           {:charge_hint, fetch_charge_hint(record)},
           {:cart_hint, fetch_cart_hint(record)},
-          {:item_hint, fetch_item_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:item_hint, fetch_item_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -22,7 +24,8 @@ defmodule Corpus.Billing.Orders.AddressChecker.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.address_key) do
           {:ok, tagged(result)}
         end

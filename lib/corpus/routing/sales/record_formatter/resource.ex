@@ -1,12 +1,15 @@
 defmodule Corpus.Routing.Sales.RecordFormatter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Routing.Sales.RecordFormatter.Resource
   end
 end
 
 defmodule Corpus.Routing.Sales.RecordFormatter.Resource do
-  use Ash.Resource, domain: Corpus.Routing.Sales.RecordFormatter.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Routing.Sales.RecordFormatter.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Routing.Sales.RecordFormatter.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

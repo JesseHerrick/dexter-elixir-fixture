@@ -1,12 +1,15 @@
 defmodule Corpus.Payments.Returns.Regional.EntryStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.Returns.Regional.EntryStore.Resource
   end
 end
 
 defmodule Corpus.Payments.Returns.Regional.EntryStore.Resource do
-  use Ash.Resource, domain: Corpus.Payments.Returns.Regional.EntryStore.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Payments.Returns.Regional.EntryStore.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Payments.Returns.Regional.EntryStore.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

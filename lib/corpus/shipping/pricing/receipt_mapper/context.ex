@@ -15,8 +15,10 @@ defmodule Corpus.Shipping.Pricing.ReceiptMapper.Context do
           {:parcel_hint, fetch_parcel_hint(record)},
           {:quote_hint, fetch_quote_hint(record)},
           {:claim_hint, fetch_claim_hint(record)},
-          {:receipt_hint, fetch_receipt_hint(record)},
-        ], into: %{}, do: {key, value}
+          {:receipt_hint, fetch_receipt_hint(record)}
+        ],
+        into: %{},
+        do: {key, value}
   end
 
   def submit(attrs), do: dispatch_event({:ok, attrs})
@@ -24,7 +26,8 @@ defmodule Corpus.Shipping.Pricing.ReceiptMapper.Context do
   def dispatch_event(event) do
     dispatch event do
       fn input ->
-        with {:ok, record} <- Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
+        with {:ok, record} <-
+               Schema.changeset(%Schema{}, input) |> Ecto.Changeset.apply_action(:insert),
              {:ok, result} <- Resource.create_record(record.receipt_key) do
           {:ok, tagged(result)}
         end

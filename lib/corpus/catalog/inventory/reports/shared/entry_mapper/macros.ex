@@ -11,8 +11,9 @@ defmodule Corpus.Catalog.Inventory.Reports.Shared.EntryMapper.Tagged do
 
   defmacro __using__(opts) do
     tag = Keyword.fetch!(opts, :tag)
+
     accessors =
-      for field <- [:credit_hint, :shipment_hint, :cart_hint, :entry_hint, :batch_hint, ] do
+      for field <- [:credit_hint, :shipment_hint, :cart_hint, :entry_hint, :batch_hint] do
         quote do
           def unquote(:"fetch_#{field}")(record), do: Map.fetch(record, unquote(field))
         end

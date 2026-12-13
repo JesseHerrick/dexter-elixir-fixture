@@ -3,7 +3,8 @@ defprotocol Corpus.Support.Events.Internal.OrderWriter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Support.Events.Internal.OrderWriter.Export, for: Corpus.Support.Events.Internal.OrderWriter.Schema do
+defimpl Corpus.Support.Events.Internal.OrderWriter.Export,
+  for: Corpus.Support.Events.Internal.OrderWriter.Schema do
   def export(%{id: id, order_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

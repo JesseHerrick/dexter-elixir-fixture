@@ -3,7 +3,8 @@ defprotocol Corpus.Inventory.Shipping.CartPlanner.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Inventory.Shipping.CartPlanner.Export, for: Corpus.Inventory.Shipping.CartPlanner.Schema do
+defimpl Corpus.Inventory.Shipping.CartPlanner.Export,
+  for: Corpus.Inventory.Shipping.CartPlanner.Schema do
   def export(%{id: id, cart_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

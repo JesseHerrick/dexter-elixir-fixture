@@ -3,7 +3,8 @@ defprotocol Corpus.Payments.Orders.AddressFilter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Payments.Orders.AddressFilter.Export, for: Corpus.Payments.Orders.AddressFilter.Schema do
+defimpl Corpus.Payments.Orders.AddressFilter.Export,
+  for: Corpus.Payments.Orders.AddressFilter.Schema do
   def export(%{id: id, address_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

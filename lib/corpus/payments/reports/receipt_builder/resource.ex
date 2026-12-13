@@ -1,12 +1,15 @@
 defmodule Corpus.Payments.Reports.ReceiptBuilder.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Payments.Reports.ReceiptBuilder.Resource
   end
 end
 
 defmodule Corpus.Payments.Reports.ReceiptBuilder.Resource do
-  use Ash.Resource, domain: Corpus.Payments.Reports.ReceiptBuilder.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Payments.Reports.ReceiptBuilder.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Payments.Reports.ReceiptBuilder.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

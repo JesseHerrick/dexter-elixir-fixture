@@ -1,12 +1,15 @@
 defmodule Corpus.Dispatch.Finance.AddressRegistry.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.Finance.AddressRegistry.Resource
   end
 end
 
 defmodule Corpus.Dispatch.Finance.AddressRegistry.Resource do
-  use Ash.Resource, domain: Corpus.Dispatch.Finance.AddressRegistry.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Dispatch.Finance.AddressRegistry.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Dispatch.Finance.AddressRegistry.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

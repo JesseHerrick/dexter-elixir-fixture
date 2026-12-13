@@ -1,12 +1,15 @@
 defmodule Corpus.Pricing.Dispatch.Analytics.OrderResolver.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Pricing.Dispatch.Analytics.OrderResolver.Resource
   end
 end
 
 defmodule Corpus.Pricing.Dispatch.Analytics.OrderResolver.Resource do
-  use Ash.Resource, domain: Corpus.Pricing.Dispatch.Analytics.OrderResolver.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Pricing.Dispatch.Analytics.OrderResolver.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Pricing.Dispatch.Analytics.OrderResolver.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

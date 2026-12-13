@@ -1,12 +1,15 @@
 defmodule Corpus.Billing.Reports.OrderMapper.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Billing.Reports.OrderMapper.Resource
   end
 end
 
 defmodule Corpus.Billing.Reports.OrderMapper.Resource do
-  use Ash.Resource, domain: Corpus.Billing.Reports.OrderMapper.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Billing.Reports.OrderMapper.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -25,7 +28,6 @@ defmodule Corpus.Billing.Reports.OrderMapper.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

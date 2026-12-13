@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Finance.AccountRouter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Finance.AccountRouter.Export, for: Corpus.Ledger.Finance.AccountRouter.Schema do
+defimpl Corpus.Ledger.Finance.AccountRouter.Export,
+  for: Corpus.Ledger.Finance.AccountRouter.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

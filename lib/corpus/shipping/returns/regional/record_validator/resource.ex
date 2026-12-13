@@ -1,12 +1,15 @@
 defmodule Corpus.Shipping.Returns.Regional.RecordValidator.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Shipping.Returns.Regional.RecordValidator.Resource
   end
 end
 
 defmodule Corpus.Shipping.Returns.Regional.RecordValidator.Resource do
-  use Ash.Resource, domain: Corpus.Shipping.Returns.Regional.RecordValidator.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Shipping.Returns.Regional.RecordValidator.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -22,7 +25,6 @@ defmodule Corpus.Shipping.Returns.Regional.RecordValidator.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

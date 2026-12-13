@@ -1,6 +1,12 @@
 defmodule Corpus.Shipping.Support.Archive.Internal.Archive.QuotePlanner.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Shipping.Support.Archive.Internal.Archive.QuotePlanner.{Batch, Context, Export, Schema}
+
+  alias Corpus.Shipping.Support.Archive.Internal.Archive.QuotePlanner.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("quote_key")

@@ -3,7 +3,8 @@ defprotocol Corpus.Returns.Routing.AccountChecker.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Returns.Routing.AccountChecker.Export, for: Corpus.Returns.Routing.AccountChecker.Schema do
+defimpl Corpus.Returns.Routing.AccountChecker.Export,
+  for: Corpus.Returns.Routing.AccountChecker.Schema do
   def export(%{id: id, account_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

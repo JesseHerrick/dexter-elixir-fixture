@@ -3,7 +3,8 @@ defprotocol Corpus.Support.Support.ChargeBuilder.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Support.Support.ChargeBuilder.Export, for: Corpus.Support.Support.ChargeBuilder.Schema do
+defimpl Corpus.Support.Support.ChargeBuilder.Export,
+  for: Corpus.Support.Support.ChargeBuilder.Schema do
   def export(%{id: id, charge_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))

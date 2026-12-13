@@ -6,6 +6,7 @@ defmodule Corpus.Catalog.Payments.Billing.RouteClient.Schema do
   schema "catalogpaymentsbilling_route_client" do
     field :route_key, :string
     field :priority, :integer, default: 4
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -19,8 +20,9 @@ defmodule Corpus.Catalog.Payments.Billing.RouteClient.Schema do
     record
     |> cast(attrs, [:route_key, :priority])
     |> validate_required([:route_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

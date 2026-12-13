@@ -1,5 +1,6 @@
 defmodule Corpus.Events.Finance.BatchStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.Finance.BatchStore.Resource
   end
@@ -27,7 +28,6 @@ defmodule Corpus.Events.Finance.BatchStore.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

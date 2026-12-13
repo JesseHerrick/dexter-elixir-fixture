@@ -1,5 +1,6 @@
 defmodule Corpus.Events.OrderRouter.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Events.OrderRouter.Resource
   end
@@ -25,7 +26,6 @@ defmodule Corpus.Events.OrderRouter.Resource do
     read :ready do
       filter expr(status == :ready)
     end
-
   end
 
   code_interface do

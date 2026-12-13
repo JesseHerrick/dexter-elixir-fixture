@@ -1,5 +1,6 @@
 defmodule Corpus.Support.Pricing.CartStore.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Support.Pricing.CartStore.Resource
   end
@@ -27,7 +28,6 @@ defmodule Corpus.Support.Pricing.CartStore.Resource do
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

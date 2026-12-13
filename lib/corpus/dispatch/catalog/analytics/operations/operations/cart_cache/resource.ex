@@ -1,12 +1,15 @@
 defmodule Corpus.Dispatch.Catalog.Analytics.Operations.Operations.CartCache.Domain do
   use Ash.Domain, validate_config_inclusion?: false
+
   resources do
     resource Corpus.Dispatch.Catalog.Analytics.Operations.Operations.CartCache.Resource
   end
 end
 
 defmodule Corpus.Dispatch.Catalog.Analytics.Operations.Operations.CartCache.Resource do
-  use Ash.Resource, domain: Corpus.Dispatch.Catalog.Analytics.Operations.Operations.CartCache.Domain, data_layer: Ash.DataLayer.Ets
+  use Ash.Resource,
+    domain: Corpus.Dispatch.Catalog.Analytics.Operations.Operations.CartCache.Domain,
+    data_layer: Ash.DataLayer.Ets
 
   attributes do
     uuid_primary_key :id
@@ -26,7 +29,6 @@ defmodule Corpus.Dispatch.Catalog.Analytics.Operations.Operations.CartCache.Reso
       accept []
       change set_attribute(:status, :ready)
     end
-
   end
 
   code_interface do

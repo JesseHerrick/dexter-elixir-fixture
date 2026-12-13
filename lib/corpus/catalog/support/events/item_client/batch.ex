@@ -1,6 +1,9 @@
 defmodule Corpus.Catalog.Support.Events.ItemClient.Batch do
   alias Corpus.Catalog.Support.Events.ItemClient.Schema
-  alias Corpus.Catalog.Sales.Billing.Analytics.Archive.Analytics.Archive.ClaimStore.Schema, as: Peer
+
+  alias Corpus.Catalog.Sales.Billing.Analytics.Archive.Analytics.Archive.ClaimStore.Schema,
+    as: Peer
+
   @type entry :: {atom(), map()}
 
   @spec select([entry()], atom()) :: [Ecto.Changeset.t()]

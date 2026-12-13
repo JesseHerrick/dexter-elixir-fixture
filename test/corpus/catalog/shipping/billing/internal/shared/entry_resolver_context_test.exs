@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Shipping.Billing.Internal.Shared.EntryResolver.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Shipping.Billing.Internal.Shared.EntryResolver.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Shipping.Billing.Internal.Shared.EntryResolver.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("entry_key")

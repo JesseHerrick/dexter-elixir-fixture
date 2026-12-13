@@ -1,6 +1,12 @@
 defmodule Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.ContextTest do
   use ExUnit.Case, async: true
-  alias Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.{Batch, Context, Export, Schema}
+
+  alias Corpus.Catalog.Support.Ledger.Internal.Regional.AccountTracker.{
+    Batch,
+    Context,
+    Export,
+    Schema
+  }
 
   test "validates the batch and exports the selected records" do
     attrs = Corpus.Fixtures.attrs("account_key")

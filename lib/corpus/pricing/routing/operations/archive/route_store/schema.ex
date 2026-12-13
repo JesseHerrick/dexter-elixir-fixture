@@ -6,6 +6,7 @@ defmodule Corpus.Pricing.Routing.Operations.Archive.RouteStore.Schema do
   schema "pricingrouting_route_store" do
     field :route_key, :string
     field :priority, :integer, default: 13
+
     embeds_one :audit, Audit, primary_key: false do
       field :source, :string
       field :revision, :integer
@@ -20,8 +21,9 @@ defmodule Corpus.Pricing.Routing.Operations.Archive.RouteStore.Schema do
     record
     |> cast(attrs, [:route_key, :priority])
     |> validate_required([:route_key])
-    |> Ecto.Changeset.cast_embed(:audit, with: fn audit, values -> cast(audit, values, [:source, :revision]) end)
-
+    |> Ecto.Changeset.cast_embed(:audit,
+      with: fn audit, values -> cast(audit, values, [:source, :revision]) end
+    )
   end
 
   def matching(key, floor) do

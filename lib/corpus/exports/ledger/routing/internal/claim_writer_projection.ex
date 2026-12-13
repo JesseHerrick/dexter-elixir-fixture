@@ -3,7 +3,8 @@ defprotocol Corpus.Ledger.Routing.Internal.ClaimWriter.Export do
   def export(record, options)
 end
 
-defimpl Corpus.Ledger.Routing.Internal.ClaimWriter.Export, for: Corpus.Ledger.Routing.Internal.ClaimWriter.Schema do
+defimpl Corpus.Ledger.Routing.Internal.ClaimWriter.Export,
+  for: Corpus.Ledger.Routing.Internal.ClaimWriter.Schema do
   def export(%{id: id, claim_key: key} = record, options) do
     %{id: id, key: key}
     |> Map.merge(Map.take(record, Map.get(options, :include, [:priority])))
