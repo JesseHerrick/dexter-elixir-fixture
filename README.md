@@ -83,7 +83,11 @@ Dependency compilation is separate: locked third-party packages may emit warning
 
 ## Smoke test and CI
 
-CI checks formatting across the entire corpus and runs the standalone navigation script. It also extracts the checked-in `/api/v0` router shard, its 64 features and tests, and the schemas those features reference. This smaller project runs on stock OTP and checks real HTTP routing, Ash ETS persistence, and the hand-written tests, but does not replace a full-scale compile and test run.
+On pushes and pull requests, CI checks formatting across the entire corpus and runs the standalone navigation script. It also extracts the checked-in `/api/v0` router shard, its 64 features and tests, and the schemas those features reference. This smaller project runs on stock OTP and checks real HTTP routing, Ash ETS persistence, and the hand-written tests.
+
+To verify the entire application on GitHub, run **Full corpus** manually from the Actions tab. It uses patched OTP and saves the toolchain cache before compiling the fixture, so a failed full build does not require rebuilding OTP on the next run.
+
+Both workflows cache OTP, Elixir, Hex, Rebar, and downloaded Hex packages. They do not cache `_build`: the application under test is compiled from scratch each run.
 
 To run the same application check locally with stock OTP 29.2 and Elixir 1.20.5, leave `ERL_FLAGS` unset and run:
 

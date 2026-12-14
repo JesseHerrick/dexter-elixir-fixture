@@ -16,14 +16,35 @@ jobs:
     env:
       MIX_ENV: test
       ERL_CRASH_DUMP_SECONDS: '0'
+      OTP_VERSION: '29.2'
+      ELIXIR_VERSION: '1.20.5'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+      - name: Cache stock OTP, Elixir, Hex, and Rebar
+        id: toolchain
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          otp-version: '29.2'
-          elixir-version: '1.20.5'
+          path: |
+            ${{ runner.temp }}/.setup-beam
+            ~/.mix/archives
+            ~/.mix/elixir
+          key: smoke-beam-ubuntu24.04-${{ runner.arch }}-${{ env.OTP_VERSION }}-${{ env.ELIXIR_VERSION }}-setup-beam-v1.24.1
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        if: steps.toolchain.outputs.cache-hit != 'true'
+        with:
+          otp-version: ${{ env.OTP_VERSION }}
+          elixir-version: ${{ env.ELIXIR_VERSION }}
+      - name: Activate the cached toolchain
+        if: steps.toolchain.outputs.cache-hit == 'true'
+        run: printf '%s\n' "$RUNNER_TEMP/.setup-beam/otp/bin" "$RUNNER_TEMP/.setup-beam/elixir/bin" >> "$GITHUB_PATH"
+      - name: Cache Hex package downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.hex/packages
+          key: hex-packages-v1-${{ hashFiles('mix.lock') }}
+          restore-keys: hex-packages-v1-
       - name: Check formatting across the full corpus
         run: |
           mix deps.get --check-locked
