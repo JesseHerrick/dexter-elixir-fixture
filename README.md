@@ -1,6 +1,6 @@
 # Dexter Elixir fixture
 
-This is a synthetic Phoenix API corpus for benchmarking Dexter, other language servers, and the Elixir compiler at the scale of a large Elixir application. This codebase is so large that it only compiles against a patched Erlang version with a change allowing increasing the max module and function exports.
+This is a synthetic Phoenix API corpus with over 100,000 Elixir source and test files, built for benchmarking Dexter, other language servers, and the Elixir compiler. Full compilation on OTP 29.2 requires raised module and export table limits.
 
 ## Benchmarking
 
@@ -45,17 +45,38 @@ dexter references Corpus.Navigation.Dispatch.Preview submit
 
 Start go-to-definition or rename on the function name at either call. Definition should land on the same row's declaration. A rename preview should edit exactly the three sites on that row. Keep the line breaks before and after the dot when editing this file. They exercise two different ways a remote call can span lines.
 
-## Compiling and testing the full corpus
+## Install the benchmark toolchain
 
-Full compilation deliberately requires a patched Erlang/OTP build with raised module and export table limits. The reference toolchain is Elixir 1.20.5 on patched OTP 29.2. The VM flags below are understood by that patch, not by stock OTP. Source-only indexing does not require the patch.
+For compilation benchmarks and the full test suite, use Elixir 1.20.5 and OTP 29.2 with the module and export table flags backported from [Erlang/OTP PR #11264](https://github.com/erlang/otp/pull/11264). Skip this setup if you only want to index the source.
+
+Install [mise](https://mise.jdx.dev/) and the OTP build prerequisites:
+
+- macOS: Xcode Command Line Tools and `brew install autoconf openssl@3`.
+- Debian/Ubuntu: `sudo apt-get install build-essential autoconf libncurses-dev libssl-dev ca-certificates curl patch`.
+
+Then run from the repository root:
 
 ```sh
-export ERL_FLAGS='+zmml 262144 +zmel 4194304'
+mise trust
+./scripts/bootstrap_otp.sh
+mise install
+mise exec -- elixir --version
+mise exec -- mix local.hex --force
+mise exec -- mix local.rebar --force
+```
+
+The bootstrap verifies the SHA-256 checksums of the upstream OTP tarball and patch, then builds OTP under `${XDG_DATA_HOME:-$HOME/.local/share}/dexter-elixir-fixture` and registers it as `erlang@29.2-large` in mise. If that version is already linked, the script verifies it instead of replacing it. Set `OTP_BUILD_JOBS=4` (or lower) to limit build parallelism.
+
+## Compiling and testing the full corpus
+
+Use `mise exec` so the compiler gets the patched runtime and VM flags from `mise.toml`.
+
+```sh
 export MIX_ENV=test
-mix deps.get --check-locked
-mix deps.compile
-mix compile --warnings-as-errors
-mix test --warnings-as-errors
+mise exec -- mix deps.get --check-locked
+mise exec -- mix deps.compile
+mise exec -- mix compile --warnings-as-errors
+mise exec -- mix test --warnings-as-errors
 ```
 
 Dependency compilation is separate: locked third-party packages may emit warnings even when fixture compilation is clean. For a cold fixture compile benchmark, run `mix clean` after compiling the dependencies and time `mix compile --warnings-as-errors` separately from the tests. Record the revision, toolchain, VM flags, and Mix environment with results. Even running one test file requires compiling the full application first.

@@ -1,7 +1,9 @@
 [tools]
 elixir = "1.20.5-otp-29"
+# Registered by scripts/bootstrap_otp.sh until stock OTP ships the flags below.
 erlang = "29.2-large"
-pi = "latest"
 
 [env]
 ERL_FLAGS = "+zmml 262144 +zmel 4194304"
+# Crash dumps from the full corpus can be several gigabytes.
+ERL_CRASH_DUMP_SECONDS = "0"
