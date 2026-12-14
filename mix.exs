@@ -6,7 +6,9 @@ defmodule Corpus.MixProject do
       app: :corpus,
       version: "0.1.0",
       elixir: "~> 1.15",
+      elixirc_options: elixirc_options(),
       elixirc_paths: elixirc_paths(Mix.env()),
+      consolidate_protocols: Mix.env() == :prod,
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
       deps: deps(),
@@ -28,6 +30,13 @@ defmodule Corpus.MixProject do
     [
       preferred_envs: [precommit: :test]
     ]
+  end
+
+  # Avoid loading a temporary compiler module for each generated definition.
+  defp elixirc_options do
+    if Version.match?(System.version(), ">= 1.20.0"),
+      do: [module_definition: :interpreted],
+      else: []
   end
 
   # Specifies which paths to compile per environment.

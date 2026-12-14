@@ -1,8 +1,6 @@
 # Dexter Elixir fixture
 
-This is a synthetic Phoenix API corpus for benchmarking Dexter, other language servers, and the Elixir compiler at the scale of a large Elixir application.
-
-The initial snapshot used the Dexter benchmark generator's application mode with seed 67 and a target of 100,019 Elixir source files. The application features come from generator templates, the scaffold comes from Phoenix 1.8.3, and the sample records are synthetic. File, route, and test counts describe this fixture.
+This is a synthetic Phoenix API corpus for benchmarking Dexter, other language servers, and the Elixir compiler at the scale of a large Elixir application. This codebase is so large that it only compiles against a patched Erlang version with a change allowing increasing the max module and function exports.
 
 ## Benchmarking
 
