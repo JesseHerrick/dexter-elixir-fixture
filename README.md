@@ -45,6 +45,20 @@ dexter references Corpus.Navigation.Dispatch.Preview submit
 
 Start go-to-definition or rename on the function name at either call. Definition should land on the same row's declaration. A rename preview should edit exactly the three sites on that row. Keep the line breaks before and after the dot when editing this file. They exercise two different ways a remote call can span lines.
 
+## Guard calls and captures
+
+Run `elixir benchmarks/guard_calls.exs` for three standalone checks. The [fixture](benchmarks/guard_calls.exs) keeps the line breaks in a capture and two declarations on one line deliberately. After indexing, expand `Corpus.Navigation.Guards.dispatch/1`. Expect the private guard `ready/1` on line 18, `Corpus.Navigation.Pair.matches/2` on line 19, and `encode/1` on line 20.
+
+| Function | Declaration | Import key | Calls and captures |
+| --- | ---: | ---: | --- |
+| `Single.matches/1` | 4 | 12 | 15, 24 |
+| `Pair.matches/2` | 8 | 13 | 19, 25 |
+| `Guards.ready/1` | 15 | | 18 |
+| `Guards.encode/1` | 35 | | 20, 26, 31, 33 (left) |
+| `Guards.encode/2` | 36 | | 27, 33 (right) |
+
+An import key belongs in references and rename, and only actual calls and captures belong in the call hierarchy. A rename of either `matches` guard should leave the other row unchanged.
+
 ## Install the benchmark toolchain
 
 For compilation benchmarks and the full test suite, use Elixir 1.20.5 and OTP 29.2 with the module and export table flags backported from [Erlang/OTP PR #11264](https://github.com/erlang/otp/pull/11264). Skip this setup if you only want to index the source.
@@ -69,21 +83,23 @@ The bootstrap verifies the SHA-256 checksums of the upstream OTP tarball and pat
 
 ## Compiling and testing the full corpus
 
-Use `mise exec` so the compiler gets the patched runtime and VM flags from `mise.toml`.
+Use `mise exec` so the compiler gets the patched runtime and VM flags from `mise.toml`. Compile once, then run all eight test partitions. Mix distributes the test files across the partitions so each VM loads fewer modules and stays within its literal memory limit.
 
 ```sh
 export MIX_ENV=test
 mise exec -- mix deps.get --check-locked
 mise exec -- mix deps.compile
 mise exec -- mix compile --warnings-as-errors
-mise exec -- mix test --warnings-as-errors
+for part in 1 2 3 4 5 6 7 8; do
+  MIX_TEST_PARTITION="$part" mise exec -- mix test --no-compile --warnings-as-errors --partitions 8 || exit 1
+done
 ```
 
 Dependency compilation is separate: locked third-party packages may emit warnings even when fixture compilation is clean. For a cold fixture compile benchmark, run `mix clean` after compiling the dependencies and time `mix compile --warnings-as-errors` separately from the tests. Record the revision, toolchain, VM flags, and Mix environment with results. Even running one test file requires compiling the full application first.
 
 ## Smoke test and CI
 
-On pushes and pull requests, CI checks formatting across the entire corpus and runs the standalone navigation script. It also extracts the checked-in `/api/v0` router shard, its 64 features and tests, and the schemas those features reference. This smaller project runs on stock OTP and checks real HTTP routing, Ash ETS persistence, and the hand-written tests.
+On pushes and pull requests, CI checks formatting across the entire corpus and runs the standalone navigation scripts. It also extracts the checked-in `/api/v0` router shard, its 64 features and tests, and the schemas those features reference. This smaller project runs on stock OTP and checks real HTTP routing, Ash ETS persistence, and the hand-written tests.
 
 To verify the entire application on GitHub, run **Full corpus** manually from the Actions tab. It uses patched OTP and saves the toolchain cache before compiling the fixture, so a failed full build does not require rebuilding OTP on the next run.
 
