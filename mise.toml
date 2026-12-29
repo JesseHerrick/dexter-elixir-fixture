@@ -4,6 +4,6 @@ elixir = "1.20.5-otp-29"
 erlang = "29.2-large"
 
 [env]
-ERL_FLAGS = "+zmml 262144 +zmel 4194304"
+ERL_FLAGS = "+zmml 262144 +zmel 4194304 +MIscs 2048"
 # Crash dumps from the full corpus can be several gigabytes.
 ERL_CRASH_DUMP_SECONDS = "0"

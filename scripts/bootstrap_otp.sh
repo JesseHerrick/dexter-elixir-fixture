@@ -14,7 +14,7 @@ fail() {
 }
 
 verify_otp() {
-  "$1/bin/erl" +zmml 262144 +zmel 4194304 -noshell -noinput -eval '
+  "$1/bin/erl" +zmml 262144 +zmel 4194304 +MIscs 2048 -noshell -noinput -eval '
     [Version] = init:get_plain_arguments(),
     Expected = iolist_to_binary([Version, "\n"]),
     {ok, Expected} = file:read_file(filename:join(
