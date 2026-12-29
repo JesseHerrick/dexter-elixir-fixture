@@ -69,7 +69,7 @@ The bootstrap verifies the SHA-256 checksums of the upstream OTP tarball and pat
 
 ## Compiling and testing the full corpus
 
-Use `mise exec` so the compiler gets the patched runtime and VM flags from `mise.toml`.
+Use `mise exec` so compilation and tests use the patched runtime and the VM flags in `mise.toml`. The backport raises the module and export limits. The separate [`+MIscs 2048` setting](https://www.erlang.org/doc/apps/erts/erts_alloc.html#special-flag-for-literal_alloc) reserves 2 GiB of virtual address space for literals. Loading the full suite in one VM can exhaust the default 1 GiB during ExUnit.
 
 ```sh
 export MIX_ENV=test
